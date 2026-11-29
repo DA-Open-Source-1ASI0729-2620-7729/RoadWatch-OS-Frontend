@@ -1,3 +1,4 @@
+import { API_BASE_URL } from '../../shared/config/api.config';
 import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable, map } from 'rxjs';
@@ -16,7 +17,7 @@ interface RequiredDocumentResponse {
 @Injectable({ providedIn: 'root' })
 export class RequiredDocumentHttpAdapter extends RequiredDocumentGateway {
   private readonly http = inject(HttpClient);
-  private readonly apiUrl = 'https://roadwatch-os-backend-production-d328ef14.up.railway.app/api/v1/required-documents';
+  private readonly apiUrl = `${API_BASE_URL}/required-documents`;
 
   listRequiredDocuments(): Observable<RequiredDocument[]> {
     return this.http

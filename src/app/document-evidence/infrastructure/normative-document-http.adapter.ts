@@ -1,3 +1,4 @@
+import { API_BASE_URL } from '../../shared/config/api.config';
 import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable, map } from 'rxjs';
@@ -17,7 +18,7 @@ interface NormativeDocumentResponse {
 @Injectable({ providedIn: 'root' })
 export class NormativeDocumentHttpAdapter extends NormativeDocumentGateway {
   private readonly http = inject(HttpClient);
-  private readonly apiUrl = 'https://roadwatch-os-backend-production-d328ef14.up.railway.app/api/v1/normative-documents';
+  private readonly apiUrl = `${API_BASE_URL}/normative-documents`;
 
   listNormativeDocuments(): Observable<NormativeDocument[]> {
     return this.http

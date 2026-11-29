@@ -1,3 +1,4 @@
+import { HttpErrorResponse } from '@angular/common/http';
 import { Injectable, computed, inject, signal } from '@angular/core';
 import { Observable, catchError, finalize, map, of } from 'rxjs';
 import { AuthGateway } from './auth.gateway';
@@ -23,8 +24,8 @@ export class AuthStore {
         this.token.set(session.token);
         return session.user;
       }),
-      catchError(() => {
-        this.error.set('Correo o contraseña inválidos.');
+      catchError((error: unknown) => {
+        this.error.set(this.resolveLoginError(error));
         return of(null);
       }),
       finalize(() => this.loading.set(false)),
@@ -34,5 +35,44 @@ export class AuthStore {
   logout(): void {
     this.user.set(null);
     this.token.set(null);
+  }
+
+  private resolveLoginError(error: unknown): string {
+    if (!(error instanceof HttpErrorResponse)) {
+      return 'No se pudo iniciar sesión. Inténtalo nuevamente.';
+    }
+
+    if (error.status === 0) {
+      return 'No se pudo conectar con el servidor. Verifica tu conexión e inténtalo nuevamente.';
+    }
+
+    if (error.status === 400) {
+      return 'No se pudo procesar la solicitud de inicio de sesión.';
+    }
+
+    if (error.status === 401) {
+      return this.isAuthenticationRequest(error.url)
+        ? 'Correo o contraseña inválidos.'
+        : 'No se pudo iniciar sesión. Inténtalo nuevamente.';
+    }
+
+    if (error.status === 403) {
+      return 'No tienes autorización para acceder.';
+    }
+
+    if (error.status === 429) {
+      return 'Demasiados intentos. Inténtalo más tarde.';
+    }
+
+    if (error.status >= 500 && error.status <= 599) {
+      return 'El servidor presenta problemas temporales. Inténtalo más tarde.';
+    }
+
+    return 'No se pudo iniciar sesión. Inténtalo nuevamente.';
+  }
+
+  private isAuthenticationRequest(url: string | null): boolean {
+    if (!url) return false;
+    return url.split(/[?#]/)[0].endsWith('/auth/login');
   }
 }

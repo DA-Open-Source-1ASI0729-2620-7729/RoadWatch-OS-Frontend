@@ -1,3 +1,4 @@
+import { API_BASE_URL } from '../../shared/config/api.config';
 import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable, map } from 'rxjs';
@@ -54,7 +55,7 @@ interface ProjectReportResponse {
 @Injectable({ providedIn: 'root' })
 export class ReportsHttpAdapter extends ReportsGateway {
   private readonly http = inject(HttpClient);
-  private readonly apiUrl = 'https://roadwatch-os-backend-production-d328ef14.up.railway.app/api/v1';
+  private readonly apiUrl = API_BASE_URL;
 
   listReports(): Observable<AuditReport[]> {
     return this.http
