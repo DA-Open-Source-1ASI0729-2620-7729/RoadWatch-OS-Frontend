@@ -1,3 +1,4 @@
+import { API_BASE_URL } from '../../shared/config/api.config';
 import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable, map, throwError } from 'rxjs';
@@ -24,7 +25,7 @@ interface EnvironmentalIncidentResponse {
 export class IncidentHttpAdapter extends IncidentGateway {
   private readonly http = inject(HttpClient);
   private readonly auth = inject(AuthStore);
-  private readonly apiUrl = 'https://roadwatch-os-backend-production.up.railway.app/api/v1/incidents';
+  private readonly apiUrl = `${API_BASE_URL}/incidents`;
 
   getAllIncidents(): Observable<EnvironmentalIncident[]> {
     return this.http
