@@ -8,12 +8,17 @@ import { User } from '../domain/model/user';
 @Injectable({ providedIn: 'root' })
 export class AuthStore {
   private readonly gateway = inject(AuthGateway);
+  private readonly sessionKey = 'roadwatch-session';
 
   readonly user = signal<User | null>(null);
   readonly token = signal<AuthToken | null>(null);
   readonly loading = signal(false);
   readonly error = signal('');
   readonly authenticated = computed(() => !!this.user() && !!this.token());
+
+  constructor() {
+    this.restoreSession();
+  }
 
   login(email: string, password: string): Observable<User | null> {
     this.loading.set(true);
@@ -22,6 +27,7 @@ export class AuthStore {
       map((session) => {
         this.user.set(session.user);
         this.token.set(session.token);
+        this.saveSession(session.user, session.token);
         return session.user;
       }),
       catchError((error: unknown) => {
@@ -35,6 +41,29 @@ export class AuthStore {
   logout(): void {
     this.user.set(null);
     this.token.set(null);
+    if (typeof localStorage !== 'undefined') localStorage.removeItem(this.sessionKey);
+  }
+
+  private restoreSession(): void {
+    if (typeof localStorage === 'undefined') return;
+
+    try {
+      const storedSession = localStorage.getItem(this.sessionKey);
+      if (!storedSession) return;
+
+      const session = JSON.parse(storedSession) as { user: User; token: AuthToken };
+      if (!session.user || !session.token) return;
+
+      this.user.set(session.user);
+      this.token.set(session.token);
+    } catch {
+      localStorage.removeItem(this.sessionKey);
+    }
+  }
+
+  private saveSession(user: User, token: AuthToken): void {
+    if (typeof localStorage === 'undefined') return;
+    localStorage.setItem(this.sessionKey, JSON.stringify({ user, token }));
   }
 
   private resolveLoginError(error: unknown): string {
