@@ -34,6 +34,18 @@ export class ProjectManagementStore {
     });
   }
 
+  createMonitoringPoint(
+    projectId: string,
+    name: string,
+    latitude: number,
+    longitude: number,
+    normativeThresholdId: string | null,
+  ): Observable<MonitoringPoint> {
+    return this.gateway
+      .createMonitoringPoint(projectId, name, latitude, longitude, normativeThresholdId)
+      .pipe(tap((point) => this.monitoringPoints.update((points) => [...points, point])));
+  }
+
   getProject(id: string) {
     return this.gateway.getProjectById(id);
   }

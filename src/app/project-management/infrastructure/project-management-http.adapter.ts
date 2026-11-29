@@ -68,6 +68,23 @@ export class ProjectManagementHttpAdapter extends ProjectManagementGateway {
       .pipe(map((points) => points.map((point) => this.toMonitoringPoint(point))));
   }
 
+  createMonitoringPoint(
+    projectId: string,
+    name: string,
+    latitude: number,
+    longitude: number,
+    normativeThresholdId: string | null,
+  ): Observable<MonitoringPoint> {
+    return this.http
+      .post<MonitoringPointResponse>(`${this.apiUrl}/projects/${projectId}/monitoring-points`, {
+        name,
+        latitude,
+        longitude,
+        normativeThresholdId: normativeThresholdId ? Number(normativeThresholdId) : null,
+      })
+      .pipe(map((point) => this.toMonitoringPoint(point)));
+  }
+
   private toProject(response: ProjectResponse): Project {
     return {
       id: String(response.id),

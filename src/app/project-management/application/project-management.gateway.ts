@@ -9,4 +9,11 @@ export abstract class ProjectManagementGateway {
   abstract createProject(name: string, description: string, location: string): Observable<Project>;
   abstract getProjectById(id: string): Observable<Project | undefined>;
   abstract getMonitoringPoints(projectId: string): Observable<MonitoringPoint[]>;
+  abstract createMonitoringPoint(
+    projectId: string,
+    name: string,
+    latitude: number,
+    longitude: number,
+    normativeThresholdId: string | null,
+  ): Observable<MonitoringPoint>;
 }
