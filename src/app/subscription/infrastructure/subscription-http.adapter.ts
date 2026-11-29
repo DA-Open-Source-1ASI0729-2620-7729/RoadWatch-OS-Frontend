@@ -28,7 +28,7 @@ interface SubscriptionResponse {
 export class SubscriptionHttpAdapter extends SubscriptionGateway {
   private readonly http = inject(HttpClient);
   private readonly auth = inject(AuthStore);
-  private readonly apiUrl = 'https://roadwatch-os-backend-production.up.railway.app/api/v1';
+  private readonly apiUrl = 'https://roadwatch-os-backend-production-d328ef14.up.railway.app/api/v1';
 
   plans(): Observable<Plan[]> {
     return this.http.get<PlanResponse[]>(`${this.apiUrl}/plans`).pipe(

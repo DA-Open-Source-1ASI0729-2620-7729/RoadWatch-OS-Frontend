@@ -18,7 +18,7 @@ interface EvidenceResponse {
 @Injectable({ providedIn: 'root' })
 export class EvidenceHttpAdapter extends EvidenceGateway {
   private readonly http = inject(HttpClient);
-  private readonly apiUrl = 'https://roadwatch-os-backend-production.up.railway.app/api/v1/evidences';
+  private readonly apiUrl = 'https://roadwatch-os-backend-production-d328ef14.up.railway.app/api/v1/evidences';
 
   listEvidence(): Observable<Evidence[]> {
     return this.http

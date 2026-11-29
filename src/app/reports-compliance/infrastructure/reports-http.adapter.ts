@@ -54,7 +54,7 @@ interface ProjectReportResponse {
 @Injectable({ providedIn: 'root' })
 export class ReportsHttpAdapter extends ReportsGateway {
   private readonly http = inject(HttpClient);
-  private readonly apiUrl = 'https://roadwatch-os-backend-production.up.railway.app/api/v1';
+  private readonly apiUrl = 'https://roadwatch-os-backend-production-d328ef14.up.railway.app/api/v1';
 
   listReports(): Observable<AuditReport[]> {
     return this.http

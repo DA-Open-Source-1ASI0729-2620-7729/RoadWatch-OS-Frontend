@@ -29,7 +29,7 @@ interface MonitoringPointResponse {
 @Injectable({ providedIn: 'root' })
 export class ProjectManagementHttpAdapter extends ProjectManagementGateway {
   private readonly http = inject(HttpClient);
-  private readonly apiUrl = 'https://roadwatch-os-backend-production.up.railway.app/api/v1';
+  private readonly apiUrl = 'https://roadwatch-os-backend-production-d328ef14.up.railway.app/api/v1';
 
   getProjects(): Observable<Project[]> {
     return this.http

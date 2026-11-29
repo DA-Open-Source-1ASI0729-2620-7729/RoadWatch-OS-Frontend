@@ -39,7 +39,7 @@ interface EnvironmentalAlertResponse {
 @Injectable({ providedIn: 'root' })
 export class EnvironmentalMonitoringHttpAdapter extends EnvironmentalMonitoringGateway {
   private readonly http = inject(HttpClient);
-  private readonly apiUrl = 'https://roadwatch-os-backend-production.up.railway.app/api/v1';
+  private readonly apiUrl = 'https://roadwatch-os-backend-production-d328ef14.up.railway.app/api/v1';
 
   listMeasurements(): Observable<EnvironmentalMeasurement[]> {
     return forkJoin({

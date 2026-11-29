@@ -24,7 +24,7 @@ interface EnvironmentalIncidentResponse {
 export class IncidentHttpAdapter extends IncidentGateway {
   private readonly http = inject(HttpClient);
   private readonly auth = inject(AuthStore);
-  private readonly apiUrl = 'https://roadwatch-os-backend-production.up.railway.app/api/v1/incidents';
+  private readonly apiUrl = 'https://roadwatch-os-backend-production-d328ef14.up.railway.app/api/v1/incidents';
 
   getAllIncidents(): Observable<EnvironmentalIncident[]> {
     return this.http
