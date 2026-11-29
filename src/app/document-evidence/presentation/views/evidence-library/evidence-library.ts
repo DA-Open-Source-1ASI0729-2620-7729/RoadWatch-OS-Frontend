@@ -31,5 +31,19 @@ export class EvidenceLibrary {
 
   protected download(item: EvidenceViewModel): void {
     this.notification.set(`Preparando la descarga de ${item.name}.`);
+    this.store.downloadEvidence(item.id).subscribe({
+      next: (file) => {
+        const url = URL.createObjectURL(file);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = item.name;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        window.setTimeout(() => URL.revokeObjectURL(url), 100);
+        this.notification.set(`${item.name} fue descargado correctamente.`);
+      },
+      error: () => this.notification.set('No se pudo descargar la evidencia.'),
+    });
   }
 }
