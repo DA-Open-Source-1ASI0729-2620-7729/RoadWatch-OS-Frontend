@@ -1,12 +1,14 @@
-import { Component, computed, inject, OnInit } from '@angular/core';
+import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { DragDropModule, CdkDragDrop } from '@angular/cdk/drag-drop';
-import { RouterLink } from '@angular/router';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 import { AppNavigation } from '../../../app-navigation';
 import { AppShell } from '../../../shared/layout/app-shell/app-shell';
 import { IncidentStore } from '../../application/incident.store';
 import { EnvironmentalIncident, IncidentStatus } from '../../domain/model/incident.model';
 import { AuthStore } from '../../../identity-access/application/auth.store';
+import { EnvironmentalMonitoringStore } from '../../../environmental-monitoring/application/environmental-monitoring.store';
+import { ProjectManagementStore } from '../../../project-management/application/project-management.store';
 
 @Component({
   selector: 'app-incident-kanban',
@@ -21,6 +23,12 @@ import { AuthStore } from '../../../identity-access/application/auth.store';
         </div>
         <a routerLink="/incidents/list">Incidencias críticas</a>
       </header>
+      @if (projectId()) {
+        <p class="scope">
+          Mostrando incidencias vinculadas al proyecto seleccionado.
+          <a routerLink="/incidents" class="clear-filter">Ver todas</a>
+        </p>
+      }
       @if (store.loading()) {
         <p>Cargando incidencias...</p>
       } @else {
@@ -94,6 +102,11 @@ import { AuthStore } from '../../../identity-access/application/auth.store';
         border-left: 4px solid #64748b;
         padding: 10px 13px;
         font-size: 13px;
+      }
+      .clear-filter {
+        margin-left: 8px;
+        color: #187a59;
+        font-weight: 700;
       }
       .page > a,
       header a {
@@ -199,7 +212,11 @@ import { AuthStore } from '../../../identity-access/application/auth.store';
 export class IncidentKanbanComponent implements OnInit {
   protected readonly navigation = inject(AppNavigation).items;
   protected readonly store = inject(IncidentStore);
+  private readonly route = inject(ActivatedRoute);
+  private readonly projectStore = inject(ProjectManagementStore);
+  private readonly environmentalStore = inject(EnvironmentalMonitoringStore);
   private readonly auth = inject(AuthStore);
+  protected readonly projectId = signal<string | null>(null);
   protected readonly canWrite = computed(() =>
     this.auth.user()?.role?.permissions.some((permission) => permission.code === 'incidents.write'),
   );
@@ -208,10 +225,26 @@ export class IncidentKanbanComponent implements OnInit {
     { status: IncidentStatus.IN_PROGRESS, label: 'En revisión' },
     { status: IncidentStatus.RESOLVED, label: 'Resueltas' },
   ];
+  protected readonly projectMeasurementIds = computed(() => {
+    const pointIds = new Set(this.projectStore.monitoringPoints().map((point) => point.id));
+    return new Set(
+      this.environmentalStore
+        .measurements()
+        .filter((measurement) => pointIds.has(measurement.monitoringPointId))
+        .map((measurement) => measurement.id),
+    );
+  });
   protected readonly items = (status: IncidentStatus) =>
-    this.store.incidents().filter((item) => item.status === status);
+    this.store.incidents().filter(
+      (item) =>
+        item.status === status &&
+        (!this.projectId() || this.projectMeasurementIds().has(item.measurementId)),
+    );
   ngOnInit(): void {
+    const projectId = this.route.snapshot.queryParamMap.get('projectId');
+    this.projectId.set(projectId);
     this.store.loadIncidents();
+    if (projectId) this.projectStore.loadMonitoringPoints(projectId);
   }
   protected onDrop(event: CdkDragDrop<EnvironmentalIncident[]>): void {
     if (!this.canWrite()) return;
