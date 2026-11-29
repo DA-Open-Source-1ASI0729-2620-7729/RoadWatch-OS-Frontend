@@ -1,4 +1,5 @@
 import { Injectable, signal, inject } from '@angular/core';
+import { Observable, tap } from 'rxjs';
 import { ProjectManagementGateway } from './project-management.gateway';
 import { MonitoringPoint } from '../domain/model/monitoring-point';
 import { Project } from '../domain/model/project';
@@ -17,6 +18,12 @@ export class ProjectManagementStore {
       this.projects.set(data);
       this.loading.set(false);
     });
+  }
+
+  createProject(name: string, description: string, location: string): Observable<Project> {
+    return this.gateway.createProject(name, description, location).pipe(
+      tap((project) => this.projects.update((projects) => [...projects, project])),
+    );
   }
 
   loadMonitoringPoints(projectId: string): void {

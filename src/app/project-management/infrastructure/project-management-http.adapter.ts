@@ -1,8 +1,9 @@
 import { API_BASE_URL } from '../../shared/config/api.config';
 import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
-import { Observable, map } from 'rxjs';
+import { Observable, map, of, switchMap } from 'rxjs';
 import { ProjectManagementGateway } from '../application/project-management.gateway';
+import { AuthStore } from '../../identity-access/application/auth.store';
 import { MonitoringPoint } from '../domain/model/monitoring-point';
 import { Project, ProjectStatus } from '../domain/model/project';
 
@@ -30,12 +31,29 @@ interface MonitoringPointResponse {
 @Injectable({ providedIn: 'root' })
 export class ProjectManagementHttpAdapter extends ProjectManagementGateway {
   private readonly http = inject(HttpClient);
+  private readonly auth = inject(AuthStore);
   private readonly apiUrl = API_BASE_URL;
 
   getProjects(): Observable<Project[]> {
     return this.http
       .get<ProjectResponse[]>(`${this.apiUrl}/projects`, { params: { status: 'ACTIVE' } })
       .pipe(map((projects) => projects.map((project) => this.toProject(project))));
+  }
+
+  createProject(name: string, description: string, location: string): Observable<Project> {
+    return this.http
+      .post<ProjectResponse>(`${this.apiUrl}/projects`, { name, description, location })
+      .pipe(
+        switchMap((project) => {
+          const userId = Number(this.auth.user()?.id);
+          if (!Number.isInteger(userId) || userId <= 0) return of(project);
+
+          return this.http.put<ProjectResponse>(`${this.apiUrl}/projects/${project.id}/responsible`, {
+            userId,
+          });
+        }),
+        map((project) => this.toProject(project)),
+      );
   }
 
   getProjectById(id: string): Observable<Project | undefined> {

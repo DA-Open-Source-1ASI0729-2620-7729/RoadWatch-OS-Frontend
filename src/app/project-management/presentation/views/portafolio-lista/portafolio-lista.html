@@ -9,6 +9,11 @@
         </div>
       </div>
       <div class="header-actions">
+        @if (canCreateProjects()) {
+          <button mat-flat-button color="primary" routerLink="/projects/new">
+            <mat-icon>add</mat-icon> Nuevo proyecto
+          </button>
+        }
         <mat-form-field appearance="outline" class="search-field">
           <mat-label>Buscar</mat-label>
           <mat-icon matPrefix>search</mat-icon>
