@@ -1,6 +1,7 @@
-import { Component, computed, inject, OnInit } from '@angular/core';
+import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { ActivatedRoute, RouterLink } from '@angular/router';
+import { FormsModule } from '@angular/forms';
 import { AppNavigation } from '../../../app-navigation';
 import { AppShell } from '../../../shared/layout/app-shell/app-shell';
 import { IncidentStore } from '../../application/incident.store';
@@ -9,7 +10,7 @@ import { AuthStore } from '../../../identity-access/application/auth.store';
 @Component({
   selector: 'app-incident-detail',
   standalone: true,
-  imports: [RouterLink, AppShell, DatePipe],
+  imports: [RouterLink, AppShell, DatePipe, FormsModule],
   template: `<app-shell [navigation]="navigation()" breadcrumb="Operación › Incidencias › Detalle"
     ><div class="page">
       <a routerLink="/incidents" class="back">← Volver al tablero</a>
@@ -37,7 +38,18 @@ import { AuthStore } from '../../../identity-access/application/auth.store';
               </div>
             </dl>
             @if (canWrite()) {
-              <button>Registrar acción de mitigación</button>
+              <div class="action-form">
+                <label>
+                  Acción de mitigación
+                  <input [(ngModel)]="actionDescription" placeholder="Describe la acción a realizar" />
+                </label>
+                <button [disabled]="savingAction()" (click)="registerAction()">
+                  {{ savingAction() ? 'Registrando...' : 'Registrar acción de mitigación' }}
+                </button>
+                @if (actionMessage()) {
+                  <p class="action-message">{{ actionMessage() }}</p>
+                }
+              </div>
             }
           </section>
           <aside>
@@ -141,6 +153,30 @@ import { AuthStore } from '../../../identity-access/application/auth.store';
         color: #fff;
         font-weight: 700;
       }
+      .action-form {
+        display: grid;
+        gap: 10px;
+        margin-top: 17px;
+      }
+      .action-form label {
+        color: #1e3844;
+        display: grid;
+        font-weight: 700;
+        gap: 6px;
+      }
+      .action-form input {
+        border: 1px solid #cbd5e1;
+        border-radius: 7px;
+        font: inherit;
+        padding: 9px;
+      }
+      .action-form button {
+        margin-top: 0;
+      }
+      .action-message {
+        color: #23a277;
+        margin: 0;
+      }
       aside strong {
         font-size: 28px;
         color: #1e3844;
@@ -164,8 +200,36 @@ export class IncidentDetailComponent implements OnInit {
   protected readonly canWrite = computed(() =>
     this.auth.user()?.role?.permissions.some((permission) => permission.code === 'incidents.write'),
   );
+  protected actionDescription = '';
+  protected readonly savingAction = signal(false);
+  protected readonly actionMessage = signal('');
   private readonly route = inject(ActivatedRoute);
   ngOnInit(): void {
     this.store.loadIncidentById(this.route.snapshot.paramMap.get('id') ?? '');
+  }
+
+  protected registerAction(): void {
+    const incident = this.store.selectedIncident();
+    const responsibleUserId = this.auth.user()?.id;
+    if (!incident || !responsibleUserId || !this.actionDescription.trim()) {
+      this.actionMessage.set('Describe la acción de mitigación para registrarla.');
+      return;
+    }
+
+    this.savingAction.set(true);
+    this.actionMessage.set('');
+    this.store
+      .registerMitigationAction(incident.id, this.actionDescription.trim(), responsibleUserId)
+      .subscribe({
+        next: () => {
+          this.actionDescription = '';
+          this.savingAction.set(false);
+          this.actionMessage.set('Acción de mitigación registrada.');
+        },
+        error: () => {
+          this.savingAction.set(false);
+          this.actionMessage.set('No se pudo registrar la acción. Inténtalo nuevamente.');
+        },
+      });
   }
 }

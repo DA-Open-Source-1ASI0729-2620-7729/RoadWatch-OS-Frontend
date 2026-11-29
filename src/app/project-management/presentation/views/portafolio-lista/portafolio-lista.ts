@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild, AfterViewInit, inject } from '@angular/core';
+import { Component, OnInit, ViewChild, AfterViewInit, computed, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { MatTableModule, MatTableDataSource } from '@angular/material/table';
@@ -16,6 +16,7 @@ import { ProjectDashboardViewModel } from '../../model/project-dashboard.vm';
 import { ProjectPortfolioHttpService } from '../../../infrastructure/project-portfolio-http.service';
 import { AppShell } from '../../../../shared/layout/app-shell/app-shell';
 import { AppNavigation } from '../../../../app-navigation';
+import { AuthStore } from '../../../../identity-access/application/auth.store';
 
 @Component({
   selector: 'app-portafolio-lista',
@@ -44,7 +45,11 @@ export class PortafolioLista implements OnInit, AfterViewInit {
   @ViewChild(MatPaginator) paginator!: MatPaginator;
 
   private readonly portfolio = inject(ProjectPortfolioHttpService);
+  private readonly auth = inject(AuthStore);
   protected readonly navigation = inject(AppNavigation).items;
+  protected readonly canCreateProjects = computed(() =>
+    this.auth.user()?.role?.permissions.some((permission) => permission.code === 'projects.write'),
+  );
 
   displayedColumns = [
     'id',

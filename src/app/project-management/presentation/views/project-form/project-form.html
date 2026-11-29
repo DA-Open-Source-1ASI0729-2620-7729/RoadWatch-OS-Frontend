@@ -1,0 +1,19 @@
+<app-shell [navigation]="navigation()" breadcrumb="Operación › Nuevo proyecto">
+  <div class="page">
+    <a routerLink="/projects" class="back">← Volver al portafolio</a>
+    <h1>Registrar proyecto</h1>
+    <p>Completa la información básica para incorporar un proyecto al portafolio.</p>
+
+    <section>
+      <label>Nombre<input [(ngModel)]="name" /></label>
+      <label>Ubicación<input [(ngModel)]="location" /></label>
+      <label>Descripción<textarea [(ngModel)]="description" rows="4"></textarea></label>
+      @if (message()) {
+        <p class="message">{{ message() }}</p>
+      }
+      <button [disabled]="saving()" (click)="save()">
+        {{ saving() ? 'Guardando...' : 'Registrar proyecto' }}
+      </button>
+    </section>
+  </div>
+</app-shell>

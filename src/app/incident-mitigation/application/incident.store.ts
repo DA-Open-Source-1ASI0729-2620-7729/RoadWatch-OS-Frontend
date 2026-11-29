@@ -1,6 +1,8 @@
 import { Injectable, inject, signal } from '@angular/core';
 import { IncidentGateway } from '../domain/gateways/incident.gateway';
 import { EnvironmentalIncident, IncidentStatus } from '../domain/model/incident.model';
+import { MitigationAction } from '../domain/model/mitigation-action.model';
+import { Observable } from 'rxjs';
 
 @Injectable()
 export class IncidentStore {
@@ -43,5 +45,13 @@ export class IncidentStore {
         }
       },
     });
+  }
+
+  registerMitigationAction(
+    incidentId: string,
+    description: string,
+    responsibleUserId: string,
+  ): Observable<MitigationAction> {
+    return this.incidentGateway.registerMitigationAction(incidentId, description, responsibleUserId);
   }
 }

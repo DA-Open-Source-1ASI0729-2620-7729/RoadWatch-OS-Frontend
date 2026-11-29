@@ -1,3 +1,4 @@
+import { API_BASE_URL } from '../../shared/config/api.config';
 import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable, map, throwError } from 'rxjs';
@@ -8,6 +9,7 @@ import {
   IncidentSeverity,
   IncidentStatus,
 } from '../domain/model/incident.model';
+import { MitigationAction } from '../domain/model/mitigation-action.model';
 
 interface EnvironmentalIncidentResponse {
   id: number;
@@ -20,11 +22,21 @@ interface EnvironmentalIncidentResponse {
   updatedAt: string;
 }
 
+interface MitigationActionResponse {
+  id: number;
+  incidentId: number;
+  description: string;
+  responsibleUserId: number | null;
+  completed: boolean;
+  createdAt: string;
+  completedAt: string | null;
+}
+
 @Injectable({ providedIn: 'root' })
 export class IncidentHttpAdapter extends IncidentGateway {
   private readonly http = inject(HttpClient);
   private readonly auth = inject(AuthStore);
-  private readonly apiUrl = 'https://roadwatch-os-backend-production.up.railway.app/api/v1/incidents';
+  private readonly apiUrl = `${API_BASE_URL}/incidents`;
 
   getAllIncidents(): Observable<EnvironmentalIncident[]> {
     return this.http
@@ -51,6 +63,19 @@ export class IncidentHttpAdapter extends IncidentGateway {
       .pipe(map((incident) => this.toIncident(incident)));
   }
 
+  registerMitigationAction(
+    incidentId: string,
+    description: string,
+    responsibleUserId: string,
+  ): Observable<MitigationAction> {
+    return this.http
+      .post<MitigationActionResponse>(`${this.apiUrl}/${incidentId}/mitigation-actions`, {
+        description,
+        responsibleUserId: Number(responsibleUserId),
+      })
+      .pipe(map((action) => this.toMitigationAction(action)));
+  }
+
   private toIncident(response: EnvironmentalIncidentResponse): EnvironmentalIncident {
     return {
       id: String(response.id),
@@ -61,6 +86,18 @@ export class IncidentHttpAdapter extends IncidentGateway {
       severity: response.severity,
       createdAt: new Date(response.createdAt),
       updatedAt: new Date(response.updatedAt),
+    };
+  }
+
+  private toMitigationAction(response: MitigationActionResponse): MitigationAction {
+    return {
+      id: String(response.id),
+      incidentId: String(response.incidentId),
+      description: response.description,
+      responsibleUserId: response.responsibleUserId ? String(response.responsibleUserId) : null,
+      completed: response.completed,
+      createdAt: response.createdAt,
+      completedAt: response.completedAt,
     };
   }
 }

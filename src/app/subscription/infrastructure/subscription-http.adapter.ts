@@ -1,3 +1,4 @@
+import { API_BASE_URL } from '../../shared/config/api.config';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable, catchError, forkJoin, map, of } from 'rxjs';
@@ -28,7 +29,7 @@ interface SubscriptionResponse {
 export class SubscriptionHttpAdapter extends SubscriptionGateway {
   private readonly http = inject(HttpClient);
   private readonly auth = inject(AuthStore);
-  private readonly apiUrl = 'https://roadwatch-os-backend-production.up.railway.app/api/v1';
+  private readonly apiUrl = API_BASE_URL;
 
   plans(): Observable<Plan[]> {
     return this.http.get<PlanResponse[]>(`${this.apiUrl}/plans`).pipe(

@@ -1,5 +1,6 @@
 import { Routes } from '@angular/router';
 import { requireAuthenticatedUser } from './identity-access/application/auth.guard';
+import { requirePermission } from './identity-access/application/permission.guard';
 
 const documentEvidenceRoutes = () =>
   import('./document-evidence/document-evidence.routes').then((m) => m.documentEvidenceRoutes);
@@ -33,6 +34,10 @@ const projectDetail = () =>
   import('./project-management/presentation/views/project-detail/project-detail').then(
     (m) => m.ProjectDetail,
   );
+const newProject = () =>
+  import('./project-management/presentation/views/project-form/project-form').then(
+    (m) => m.ProjectForm,
+  );
 
 export const routes: Routes = [
   { path: 'auth', loadChildren: identityAccessRoutes },
@@ -63,6 +68,11 @@ export const routes: Routes = [
   },
   { path: 'projects', loadComponent: projectList, canActivate: [requireAuthenticatedUser] },
   { path: 'projects/cards', loadComponent: projectCards, canActivate: [requireAuthenticatedUser] },
+  {
+    path: 'projects/new',
+    loadComponent: newProject,
+    canActivate: [requireAuthenticatedUser, requirePermission('projects.write')],
+  },
   {
     path: 'projects/:id/monitoring-points',
     loadComponent: monitoringPoints,
