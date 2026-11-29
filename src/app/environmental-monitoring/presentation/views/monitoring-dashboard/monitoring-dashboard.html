@@ -51,7 +51,7 @@
           <tbody>
             @for (measurement of store.recentMeasurements(); track measurement.id) {
               <tr>
-                <td>{{ store.pointLabel(measurement.monitoringPointId) }}</td>
+                <td>{{ measurement.monitoringPointId }}</td>
                 <td>{{ measurement.indicatorName }}</td>
                 <td>{{ measurement.value }} {{ measurement.unit }}</td>
                 <td>
@@ -79,7 +79,7 @@
           @for (alert of store.alerts(); track alert.id) {
             <div [class.critical]="alert.status === 'NON_COMPLIANT'">
               <span>{{ alert.status === 'NON_COMPLIANT' ? 'Crítico' : 'Advertencia' }}</span
-              ><strong>{{ alert.indicatorName }} · {{ store.pointLabel(alert.monitoringPointId) }}</strong>
+              ><strong>{{ alert.indicatorName }} · {{ alert.monitoringPointId }}</strong>
               <p>{{ alert.message }}</p>
             </div>
           } @empty {
