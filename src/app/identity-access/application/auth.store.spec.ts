@@ -201,9 +201,7 @@ describe('AuthStore', () => {
 
       store.login('user@example.test', 'fake-password').subscribe();
 
-      expect(store.error()).toBe(
-        'El servidor presenta problemas temporales. Inténtalo más tarde.',
-      );
+      expect(store.error()).toBe('El servidor presenta problemas temporales. Inténtalo más tarde.');
       expect(store.loading()).toBe(false);
     });
   }
@@ -286,23 +284,21 @@ describe('AuthStore', () => {
     expect(store.loading()).toBe(false);
     expect(store.authenticated()).toBe(true);
   });
-  
+
   it('should set generic error on HTTP 401 without request URL', () => {
-  loginHandler = () =>
-    throwError(
-      () =>
-        new HttpErrorResponse({
-          status: 401,
-          statusText: 'Unauthorized',
-        }),
-    );
+    loginHandler = () =>
+      throwError(
+        () =>
+          new HttpErrorResponse({
+            status: 401,
+            statusText: 'Unauthorized',
+          }),
+      );
 
-  store.login('user@example.test', 'fake-password').subscribe();
+    store.login('user@example.test', 'fake-password').subscribe();
 
-  expect(store.error()).toBe(
-    'No se pudo iniciar sesión. Inténtalo nuevamente.',
-  );
+    expect(store.error()).toBe('No se pudo iniciar sesión. Inténtalo nuevamente.');
 
-  expect(store.loading()).toBe(false);
-});
+    expect(store.loading()).toBe(false);
+  });
 });

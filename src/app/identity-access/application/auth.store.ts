@@ -51,10 +51,10 @@ export class AuthStore {
     }
 
     if (error.status === 401) {
-  return this.isAuthenticationRequest(error.url)
-    ? 'Correo o contraseña inválidos.'
-    : 'No se pudo iniciar sesión. Inténtalo nuevamente.';
-}
+      return this.isAuthenticationRequest(error.url)
+        ? 'Correo o contraseña inválidos.'
+        : 'No se pudo iniciar sesión. Inténtalo nuevamente.';
+    }
 
     if (error.status === 403) {
       return 'No tienes autorización para acceder.';
@@ -72,7 +72,7 @@ export class AuthStore {
   }
 
   private isAuthenticationRequest(url: string | null): boolean {
-  if (!url) return false;
-  return url.split(/[?#]/)[0].endsWith('/auth/login');
-}
+    if (!url) return false;
+    return url.split(/[?#]/)[0].endsWith('/auth/login');
+  }
 }
