@@ -6,6 +6,7 @@ import { AppNavigation } from '../../../app-navigation';
 import { AppShell } from '../../../shared/layout/app-shell/app-shell';
 import { IncidentStore } from '../../application/incident.store';
 import { AuthStore } from '../../../identity-access/application/auth.store';
+import { MitigationAction } from '../../domain/model/mitigation-action.model';
 
 @Component({
   selector: 'app-incident-detail',
@@ -48,6 +49,17 @@ import { AuthStore } from '../../../identity-access/application/auth.store';
                 </button>
                 @if (actionMessage()) {
                   <p class="action-message">{{ actionMessage() }}</p>
+                }
+              </div>
+            }
+            @if (mitigationActions().length) {
+              <div class="action-list">
+                <h2>Acciones de mitigación registradas</h2>
+                @for (action of mitigationActions(); track action.id) {
+                  <article>
+                    <p>{{ action.description }}</p>
+                    <small>{{ action.createdAt | date: 'dd/MM/yyyy HH:mm' }} · {{ action.completed ? 'Completada' : 'Pendiente' }}</small>
+                  </article>
                 }
               </div>
             }
@@ -177,6 +189,20 @@ import { AuthStore } from '../../../identity-access/application/auth.store';
         color: #23a277;
         margin: 0;
       }
+      .action-list {
+        margin-top: 24px;
+      }
+      .action-list article {
+        border-top: 1px solid #e2e8f0;
+        padding: 12px 0;
+      }
+      .action-list article p {
+        margin: 0 0 6px;
+        color: #1e3844;
+      }
+      .action-list small {
+        color: #64748b;
+      }
       aside strong {
         font-size: 28px;
         color: #1e3844;
@@ -203,6 +229,7 @@ export class IncidentDetailComponent implements OnInit {
   protected actionDescription = '';
   protected readonly savingAction = signal(false);
   protected readonly actionMessage = signal('');
+  protected readonly mitigationActions = signal<MitigationAction[]>([]);
   private readonly route = inject(ActivatedRoute);
   ngOnInit(): void {
     this.store.loadIncidentById(this.route.snapshot.paramMap.get('id') ?? '');
@@ -221,7 +248,8 @@ export class IncidentDetailComponent implements OnInit {
     this.store
       .registerMitigationAction(incident.id, this.actionDescription.trim(), responsibleUserId)
       .subscribe({
-        next: () => {
+        next: (action) => {
+          this.mitigationActions.update((actions) => [action, ...actions]);
           this.actionDescription = '';
           this.savingAction.set(false);
           this.actionMessage.set('Acción de mitigación registrada.');
