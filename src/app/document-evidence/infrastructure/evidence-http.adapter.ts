@@ -37,6 +37,10 @@ export class EvidenceHttpAdapter extends EvidenceGateway {
       .pipe(map((evidence) => this.toEvidence(evidence)));
   }
 
+  downloadEvidenceFile(evidenceId: string): Observable<Blob> {
+    return this.http.get(`${this.apiUrl}/${evidenceId}/file`, { responseType: 'blob' });
+  }
+
   private toEvidence(response: EvidenceResponse): Evidence {
     return {
       id: String(response.id),

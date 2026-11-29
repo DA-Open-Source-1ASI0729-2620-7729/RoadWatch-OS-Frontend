@@ -32,6 +32,10 @@ export class DocumentEvidenceStore {
       .subscribe((item) => this.evidence.update((items) => [item, ...items]));
   }
 
+  downloadEvidence(evidenceId: string): Observable<Blob> {
+    return this.evidenceGateway.downloadEvidenceFile(evidenceId);
+  }
+
   createNormativeDocument(
     projectId: string,
     file: File,

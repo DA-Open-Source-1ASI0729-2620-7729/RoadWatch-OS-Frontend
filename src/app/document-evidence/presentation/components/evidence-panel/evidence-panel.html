@@ -4,12 +4,14 @@
       <h2>Evidencias</h2>
       <p>Archivos asociados a la incidencia, auditoría o proyecto.</p>
     </div>
-    <label class="upload"
-      ><span class="material-symbols-outlined">upload</span>Agregar evidencia<input
-        type="file"
-        accept="image/*,.pdf,.doc,.docx"
-        (change)="selectFile($event)"
-    /></label>
+    @if (canUpload()) {
+      <label class="upload"
+        ><span class="material-symbols-outlined">upload</span>Agregar evidencia<input
+          type="file"
+          accept="image/*,.pdf,.doc,.docx"
+          (change)="selectFile($event)"
+      /></label>
+    }
   </div>
   <div class="evidence-grid">
     @for (item of evidence(); track item.id) {

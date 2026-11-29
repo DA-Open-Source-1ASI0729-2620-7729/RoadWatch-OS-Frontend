@@ -16,6 +16,7 @@ export interface EvidenceItem {
 })
 export class EvidencePanel {
   readonly evidence = input.required<EvidenceItem[]>();
+  readonly canUpload = input(false);
   readonly uploadRequested = output<File>();
   readonly downloadRequested = output<EvidenceItem>();
   protected selectFile(event: Event): void {

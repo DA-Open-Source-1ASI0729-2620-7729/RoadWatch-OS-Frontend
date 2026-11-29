@@ -16,23 +16,25 @@
           ><a routerLink="/documents/required">Requeridos</a>
         </div>
       </div>
-      <label class="primary-button"
-        ><span class="material-symbols-outlined">upload</span>Subir documento<input
-          type="file"
-          accept=".pdf,.doc,.docx,.xlsx"
-          (change)="onFileSelected($event)"
-      /></label>
+      @if (canWrite()) {
+        <label class="primary-button"
+          ><span class="material-symbols-outlined">upload</span>Subir documento<input
+            type="file"
+            accept=".pdf,.doc,.docx,.xlsx"
+            (change)="onFileSelected($event)"
+        /></label>
+      }
     </div>
+    <label class="project-selector"
+      >Proyecto<select [value]="activeProjectId()" (change)="chooseProject($any($event.target).value)">
+        @for (project of projects(); track project.id) {
+          <option [value]="project.id">{{ project.nombre }}</option>
+        }
+      </select></label
+    >
     @if (selectedFile(); as file) {
       <div class="file-ready">
         <span class="material-symbols-outlined">attach_file</span>{{ file.name }}
-        <label
-          >Proyecto ID<input
-            type="number"
-            min="1"
-            [value]="projectId()"
-            (input)="projectId.set($any($event.target).value)"
-        /></label>
         <button class="register-file" (click)="registerSelectedFile()">Registrar documento</button
         ><button (click)="selectedFile.set(null)">Quitar</button>
       </div>
@@ -111,15 +113,20 @@
                     >
                   </td>
                   <td>
+                    <button class="view-document" (click)="openDocument(document)">Ver</button>
                     @if (document.status === 'Falta') {
-                      <input
-                        #missingFile
-                        type="file"
-                        hidden
-                        accept=".pdf,.doc,.docx,.xlsx"
-                        (change)="uploadMissing(document, $event)"
-                      />
-                      <button class="small-action" (click)="missingFile.click()">Subir</button>
+                      @if (canWrite()) {
+                        <input
+                          #missingFile
+                          type="file"
+                          hidden
+                          accept=".pdf,.doc,.docx,.xlsx"
+                          (change)="uploadMissing(document, $event)"
+                        />
+                        <button class="small-action" (click)="missingFile.click()">Subir</button>
+                      } @else {
+                        <span class="read-only">Pendiente de carga</span>
+                      }
                     } @else {
                       <button
                         class="download"
@@ -143,9 +150,6 @@
           </div>
         </div>
         <div class="card-footer">
-          @if (documents()[0]; as firstDocument) {
-            <button class="view-detail" (click)="openDocument(firstDocument)">Ver detalle</button>
-          }
           <button class="close-button" (click)="closeMilestone()">
             <span class="material-symbols-outlined">lock</span>Cerrar hito
           </button>
@@ -193,6 +197,7 @@
           </section>
           <app-evidence-panel
             [evidence]="evidence()"
+            [canUpload]="canWrite()"
             (uploadRequested)="addEvidence($event)"
             (downloadRequested)="downloadEvidence($event)"
           /><button class="detail-download" (click)="download(document)">

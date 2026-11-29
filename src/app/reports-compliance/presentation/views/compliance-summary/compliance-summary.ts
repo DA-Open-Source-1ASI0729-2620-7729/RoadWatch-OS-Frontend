@@ -1,5 +1,5 @@
 import { Component, computed, inject, signal } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { ProjectReport } from '../../../domain/model/project-report';
 import { ComplianceStore } from '../../../application/compliance.store';
 import { AppShell } from '../../../../shared/layout/app-shell/app-shell';
@@ -15,6 +15,7 @@ import { toEnvironmentalKpiViewModels } from '../../models/environmental-kpi-vie
 export class ComplianceSummary {
   protected readonly navigation = inject(AppNavigation).items;
   protected readonly store = inject(ComplianceStore);
+  private readonly router = inject(Router);
   protected readonly selectedFilter = signal<'all' | 'pending' | 'critical'>('all');
   protected readonly notification = signal('');
   protected readonly filteredProjects = computed(() => {
@@ -36,6 +37,7 @@ export class ComplianceSummary {
         : 'En norma';
   protected readonly selectFilter = (filter: 'all' | 'pending' | 'critical'): void =>
     this.selectedFilter.set(filter);
-  protected readonly review = (project: ProjectReport): void =>
-    this.notification.set(`Resumen de ${project.projectName} listo para revisión.`);
+  protected readonly review = (project: ProjectReport): void => {
+    void this.router.navigate(['/projects', project.projectId]);
+  };
 }

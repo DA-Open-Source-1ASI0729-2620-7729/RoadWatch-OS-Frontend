@@ -1,10 +1,12 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { AppShell } from '../../../../shared/layout/app-shell/app-shell';
 import { AppNavigation } from '../../../../app-navigation';
 import { EvidenceItem, EvidencePanel } from '../../components/evidence-panel/evidence-panel';
 import { AuthStore } from '../../../../identity-access/application/auth.store';
 import { DocumentEvidenceStore } from '../../../application/document-evidence.store';
+import { ProjectPortfolioHttpService } from '../../../../project-management/infrastructure/project-portfolio-http.service';
+import { ProjectDashboardViewModel } from '../../../../project-management/presentation/model/project-dashboard.vm';
 import {
   NormativeDocumentViewModel,
   toEvidenceViewModel,
@@ -22,14 +24,21 @@ interface MilestoneDocumentViewModel extends NormativeDocumentViewModel {
   styleUrl: './normative-documents.css',
   templateUrl: './normative-documents.html',
 })
-export class NormativeDocuments {
+export class NormativeDocuments implements OnInit {
   protected readonly navigation = inject(AppNavigation).items;
   private readonly store = inject(DocumentEvidenceStore);
   private readonly auth = inject(AuthStore);
+  private readonly projectPortfolio = inject(ProjectPortfolioHttpService);
   protected readonly selectedMilestone = signal('');
   protected readonly notification = signal('');
   protected readonly selectedFile = signal<File | null>(null);
-  protected readonly projectId = signal('');
+  protected readonly projects = signal<ProjectDashboardViewModel[]>([]);
+  protected readonly selectedProjectId = signal('');
+  protected readonly activeProjectId = computed(() => {
+    const selectedProjectId = this.selectedProjectId();
+    if (selectedProjectId) return selectedProjectId;
+    return this.store.requiredDocuments()[0]?.projectId ?? '';
+  });
   protected readonly pendingCount = computed(
     () =>
       this.documents().filter((document) => document.required && document.status === 'Falta')
@@ -50,18 +59,21 @@ export class NormativeDocuments {
     }),
   );
   protected readonly milestones = computed(() => {
+    const projectId = this.activeProjectId();
     const uploadedDocuments = new Set(
       this.store
         .normativeDocuments()
+        .filter((document) => document.projectId === projectId)
         .filter((document) => document.status === 'UPLOADED')
-        .map((document) => `${document.projectId}:${document.name}`.toLowerCase()),
+        .map((document) => document.name.toLowerCase()),
     );
     const milestones = new Map<string, { total: number; uploaded: number }>();
 
     for (const requirement of this.store.requiredDocuments()) {
+      if (requirement.projectId !== projectId) continue;
       const current = milestones.get(requirement.milestoneName) ?? { total: 0, uploaded: 0 };
       current.total += 1;
-      if (uploadedDocuments.has(`${requirement.projectId}:${requirement.documentName}`.toLowerCase())) {
+      if (uploadedDocuments.has(requirement.documentName.toLowerCase())) {
         current.uploaded += 1;
       }
       milestones.set(requirement.milestoneName, current);
@@ -81,11 +93,15 @@ export class NormativeDocuments {
   });
   protected readonly documents = computed<MilestoneDocumentViewModel[]>(() => {
     const milestone = this.currentMilestone();
+    const projectId = this.activeProjectId();
     const documents = this.store.normativeDocuments();
 
     return this.store
       .requiredDocuments()
-      .filter((requirement) => requirement.milestoneName === milestone)
+      .filter(
+        (requirement) =>
+          requirement.projectId === projectId && requirement.milestoneName === milestone,
+      )
       .map((requirement) => {
         const source = documents.find(
           (document) =>
@@ -118,6 +134,20 @@ export class NormativeDocuments {
     const roleType = this.auth.user()?.role?.type;
     return roleType === 'ADMIN' || roleType === 'MANAGER' || roleType === 'ENVIRONMENTAL_OFFICER';
   });
+  ngOnInit(): void {
+    this.projectPortfolio.load().subscribe({
+      next: (projects) => {
+        this.projects.set(projects);
+        if (!this.selectedProjectId() && projects[0]) {
+          this.selectedProjectId.set(projects[0].id);
+        }
+      },
+    });
+  }
+  protected chooseProject(projectId: string): void {
+    this.selectedProjectId.set(projectId);
+    this.selectedMilestone.set('');
+  }
   protected chooseMilestone(name: string): void {
     this.selectedMilestone.set(name);
   }
@@ -131,12 +161,12 @@ export class NormativeDocuments {
   protected registerSelectedFile(): void {
     const file = this.selectedFile();
     const uploadedByUserId = this.auth.user()?.id;
-    if (!file || !this.projectId() || !uploadedByUserId || !this.canWrite()) return;
+    const projectId = this.activeProjectId();
+    if (!file || !projectId || !uploadedByUserId || !this.canWrite()) return;
 
-    this.store.createNormativeDocument(this.projectId(), file, uploadedByUserId).subscribe({
+    this.store.createNormativeDocument(projectId, file, uploadedByUserId).subscribe({
       next: () => {
         this.selectedFile.set(null);
-        this.projectId.set('');
         this.notification.set(`${file.name} fue registrado correctamente.`);
       },
       error: () => this.notification.set('No se pudo registrar el documento.'),
@@ -164,12 +194,7 @@ export class NormativeDocuments {
   protected download(document: NormativeDocumentViewModel): void {
     this.store.downloadNormativeDocument(document.id).subscribe({
       next: (file) => {
-        const url = URL.createObjectURL(file);
-        const link = window.document.createElement('a');
-        link.href = url;
-        link.download = document.name;
-        link.click();
-        URL.revokeObjectURL(url);
+        this.saveFile(file, document.name);
         this.notification.set(`${document.name} fue descargado correctamente.`);
       },
       error: () => this.notification.set('No se pudo descargar el documento.'),
@@ -187,7 +212,13 @@ export class NormativeDocuments {
     this.notification.set(`Evidencia “${file.name}” agregada para revisión.`);
   }
   protected downloadEvidence(item: EvidenceItem): void {
-    this.notification.set(`Preparando la descarga de ${item.name}.`);
+    this.store.downloadEvidence(item.id).subscribe({
+      next: (file) => {
+        this.saveFile(file, item.name);
+        this.notification.set(`${item.name} fue descargado correctamente.`);
+      },
+      error: () => this.notification.set('No se pudo descargar la evidencia.'),
+    });
   }
   protected closeMilestone(): void {
     this.notification.set(
@@ -195,5 +226,15 @@ export class NormativeDocuments {
         ? 'Completa los documentos requeridos antes de cerrar este hito.'
         : 'El hito está listo para cerrarse.',
     );
+  }
+  private saveFile(file: Blob, fileName: string): void {
+    const url = URL.createObjectURL(file);
+    const link = window.document.createElement('a');
+    link.href = url;
+    link.download = fileName;
+    window.document.body.appendChild(link);
+    link.click();
+    link.remove();
+    window.setTimeout(() => URL.revokeObjectURL(url), 100);
   }
 }

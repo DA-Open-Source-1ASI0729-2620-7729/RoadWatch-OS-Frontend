@@ -66,6 +66,23 @@ h2 {
 .primary-button span {
   font-size: 18px;
 }
+.project-selector {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+  color: #53616a;
+  font-size: 12px;
+  font-weight: 600;
+}
+.project-selector select {
+  min-width: 230px;
+  border: 1px solid #dfe4e1;
+  border-radius: 6px;
+  background: #fff;
+  color: #40515a;
+  padding: 8px 10px;
+}
 .toast,
 .file-ready {
   display: flex;
@@ -259,6 +276,19 @@ tbody tr:last-child td {
   font-size: 11px;
   padding: 6px 11px;
   cursor: pointer;
+}
+.view-document {
+  border: 0;
+  background: transparent;
+  color: #187a59;
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 700;
+  margin-right: 8px;
+}
+.read-only {
+  color: #849095;
+  font-size: 10px;
 }
 .download {
   display: grid;
