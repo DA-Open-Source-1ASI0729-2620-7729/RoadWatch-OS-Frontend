@@ -1,3 +1,4 @@
+import { API_BASE_URL } from '../../shared/config/api.config';
 import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable, map } from 'rxjs';
@@ -29,7 +30,7 @@ interface MonitoringPointResponse {
 @Injectable({ providedIn: 'root' })
 export class ProjectManagementHttpAdapter extends ProjectManagementGateway {
   private readonly http = inject(HttpClient);
-  private readonly apiUrl = 'https://roadwatch-os-backend-production.up.railway.app/api/v1';
+  private readonly apiUrl = API_BASE_URL;
 
   getProjects(): Observable<Project[]> {
     return this.http
