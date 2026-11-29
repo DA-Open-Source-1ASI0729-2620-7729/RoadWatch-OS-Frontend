@@ -32,7 +32,7 @@
           @for (item of filtered(); track item.id) {
             <tr>
               <td>{{ item.measuredAt | date: 'dd/MM/yyyy HH:mm' }}</td>
-              <td>{{ item.monitoringPointId }}</td>
+              <td>{{ store.pointLabel(item.monitoringPointId) }}</td>
               <td>{{ item.indicatorName }}</td>
               <td>{{ item.value }} {{ item.unit }}</td>
               <td>

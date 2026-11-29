@@ -40,7 +40,7 @@
       @for (item of history(); track item.id) {
         <div>
           <strong>{{ item.measuredAt | date: 'dd/MM HH:mm' }}</strong
-          ><span>{{ item.monitoringPointId }} · {{ item.indicatorName }}</span
+          ><span>{{ store.pointLabel(item.monitoringPointId) }} · {{ item.indicatorName }}</span
           ><b>{{ item.value }} {{ item.unit }}</b>
         </div>
       }

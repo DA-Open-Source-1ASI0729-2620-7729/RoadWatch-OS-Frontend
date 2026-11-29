@@ -1,4 +1,6 @@
+import { HttpClient } from '@angular/common/http';
 import { computed, inject, Injectable, signal } from '@angular/core';
+import { catchError, forkJoin, map, of, switchMap } from 'rxjs';
 import { EnvironmentalMonitoringGateway } from './environmental-monitoring.gateway';
 import { EnvironmentalAlert } from '../domain/model/environmental-alert';
 import {
@@ -11,6 +13,9 @@ import { MeasurementStatus } from '../domain/model/measurement-status';
 @Injectable({ providedIn: 'root' })
 export class EnvironmentalMonitoringStore {
   private readonly gateway = inject(EnvironmentalMonitoringGateway);
+  private readonly http = inject(HttpClient);
+  private readonly apiUrl = 'https://roadwatch-os-backend-production.up.railway.app/api/v1';
+  readonly pointNames = signal<Record<string, string>>({});
   readonly measurements = signal<EnvironmentalMeasurement[]>([]);
   readonly thresholds = signal<NormativeThreshold[]>([]);
   readonly alerts = signal<EnvironmentalAlert[]>([]);
@@ -24,6 +29,9 @@ export class EnvironmentalMonitoringStore {
   constructor() {
     this.refresh();
   }
+  pointLabel(id: string): string {
+    return this.pointNames()[id] ?? (id === '—' ? id : `Punto ${id}`);
+  }
   refresh(): void {
     this.loading.set(true);
     this.gateway
@@ -34,6 +42,19 @@ export class EnvironmentalMonitoringStore {
       this.alerts.set(alerts);
       this.loading.set(false);
     });
+    this.http.get<{ content: { id: number }[] }>(`${this.apiUrl}/projects`, {
+      params: { status: 'ACTIVE', size: 100 },
+    }).pipe(
+      switchMap((page) => page.content.length ? forkJoin(page.content.map((project) =>
+        this.http.get<{ content: { id: number; name: string }[] }>(
+          `${this.apiUrl}/projects/${project.id}/monitoring-points`, { params: { size: 100 } },
+        ).pipe(catchError(() => of({ content: [] as { id: number; name: string }[] }))),
+      )) : of([])),
+      map((pages) => Object.fromEntries(pages.flatMap((page) => page.content.map((point) =>
+        [String(point.id), point.name],
+      )))),
+      catchError(() => of({} as Record<string, string>)),
+    ).subscribe((names) => this.pointNames.set(names));
   }
   registerMeasurement(draft: EnvironmentalMeasurementDraft): void {
     this.gateway.registerMeasurement(draft).subscribe((measurement) => {
