@@ -30,12 +30,6 @@ import { ProjectDashboardViewModel } from '../../../project-management/presentat
         </div>
         <a routerLink="/incidents/list">Incidencias críticas</a>
       </header>
-      @if (projectId()) {
-        <p class="scope">
-          Mostrando incidencias vinculadas al proyecto seleccionado.
-          <button class="clear-filter" (click)="selectProject('')">Ver todas</button>
-        </p>
-      }
       <section class="filters">
         <label
           >Proyecto<select [ngModel]="projectId() ?? ''" (ngModelChange)="selectProject($event)">
@@ -125,20 +119,6 @@ import { ProjectDashboardViewModel } from '../../../project-management/presentat
       .incident p,
       footer {
         color: #64748b;
-      }
-      .scope {
-        background: #f6f5ee;
-        border-left: 4px solid #64748b;
-        padding: 10px 13px;
-        font-size: 13px;
-      }
-      .clear-filter {
-        margin-left: 8px;
-        border: 0;
-        background: transparent;
-        color: #187a59;
-        cursor: pointer;
-        font-weight: 700;
       }
       .filters {
         display: flex;
