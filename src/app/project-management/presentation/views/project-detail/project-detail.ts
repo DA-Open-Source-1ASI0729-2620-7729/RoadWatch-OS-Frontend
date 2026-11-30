@@ -63,7 +63,6 @@ import { ProjectDashboardViewModel } from '../../model/project-dashboard.vm';
         <section class="actions">
           <a [routerLink]="['/projects', item.id, 'monitoring-points']">Ver puntos de monitoreo</a
           ><a routerLink="/incidents" [queryParams]="{ projectId: item.id }">Ver incidencias</a
-          ><a routerLink="/documents/normative">Ver documentos</a
           ><a routerLink="/reports">Ver reportes</a>
         </section>
       } @else {
