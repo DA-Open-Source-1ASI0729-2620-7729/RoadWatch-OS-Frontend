@@ -103,6 +103,14 @@ td span {
   color: #187a59;
   font-size: 10px;
 }
+.linked-incident {
+  display: inline-flex;
+  border-radius: 14px;
+  background: #e4f5ed;
+  padding: 4px 8px;
+  color: #187a59;
+  font-size: 10px;
+}
 .review {
   background: #fff4d8;
   color: #9a6e08;

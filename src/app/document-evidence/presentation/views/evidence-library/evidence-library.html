@@ -45,10 +45,12 @@
                 ><small>{{ item.id }} · {{ item.date }}</small>
               </td>
               <td>
-                @if (canWrite()) {
+                @if (item.incidentId) {
+                  <span class="linked-incident">{{ item.relation }}</span>
+                } @else if (canWrite()) {
                   <div class="association">
                     <select
-                      [value]="selectedIncidentId(item)"
+                      [ngModel]="selectedIncidentId(item)"
                       (change)="setIncidentAssociation(item.id, $any($event.target).value)"
                     >
                       <option value="">Sin asociar</option>
@@ -61,7 +63,7 @@
                     }
                   </div>
                 } @else {
-                  {{ item.relation }}
+                  Sin asociar
                 }
               </td>
               <td>{{ item.type }}</td>
