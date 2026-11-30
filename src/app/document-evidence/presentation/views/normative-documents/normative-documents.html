@@ -195,12 +195,7 @@
             <p><strong>{{ document.version }}</strong> · versión actual</p>
             <p>Las versiones anteriores permanecen registradas en el servicio documental.</p>
           </section>
-          <app-evidence-panel
-            [evidence]="evidence()"
-            [canUpload]="canWrite()"
-            (uploadRequested)="addEvidence($event)"
-            (downloadRequested)="downloadEvidence($event)"
-          /><button class="detail-download" (click)="download(document)">
+          <button class="detail-download" (click)="download(document)">
             <span class="material-symbols-outlined">download</span>Descargar documento
           </button>
         </aside>

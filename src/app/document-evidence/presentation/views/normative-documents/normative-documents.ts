@@ -2,14 +2,12 @@ import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { AppShell } from '../../../../shared/layout/app-shell/app-shell';
 import { AppNavigation } from '../../../../app-navigation';
-import { EvidenceItem, EvidencePanel } from '../../components/evidence-panel/evidence-panel';
 import { AuthStore } from '../../../../identity-access/application/auth.store';
 import { DocumentEvidenceStore } from '../../../application/document-evidence.store';
 import { ProjectPortfolioHttpService } from '../../../../project-management/infrastructure/project-portfolio-http.service';
 import { ProjectDashboardViewModel } from '../../../../project-management/presentation/model/project-dashboard.vm';
 import {
   NormativeDocumentViewModel,
-  toEvidenceViewModel,
   toNormativeDocumentViewModel,
 } from '../../models/document-view-models';
 
@@ -20,7 +18,7 @@ interface MilestoneDocumentViewModel extends NormativeDocumentViewModel {
 
 @Component({
   selector: 'app-normative-documents',
-  imports: [EvidencePanel, RouterLink, RouterLinkActive, AppShell],
+  imports: [RouterLink, RouterLinkActive, AppShell],
   styleUrl: './normative-documents.css',
   templateUrl: './normative-documents.html',
 })
@@ -45,19 +43,6 @@ export class NormativeDocuments implements OnInit {
         .length,
   );
   protected readonly selectedDocument = signal<NormativeDocumentViewModel | null>(null);
-  protected readonly evidence = computed<EvidenceItem[]>(() =>
-    this.store.evidence().map((item) => {
-      const viewModel = toEvidenceViewModel(item);
-      return {
-        id: viewModel.id,
-        name: viewModel.name,
-        type: viewModel.type === 'Fotografía' ? 'image' : 'document',
-        author: viewModel.author,
-        createdAt: viewModel.date,
-        status: viewModel.status,
-      };
-    }),
-  );
   protected readonly milestones = computed(() => {
     const projectId = this.activeProjectId();
     const uploadedDocuments = new Set(
@@ -186,10 +171,12 @@ export class NormativeDocuments implements OnInit {
       return;
     }
 
-    this.store.createNormativeDocument(document.projectId, file, uploadedByUserId).subscribe({
-      next: () => this.notification.set(`${document.name} fue cargado correctamente.`),
-      error: () => this.notification.set('No se pudo registrar el documento.'),
-    });
+    this.store
+      .uploadRequiredNormativeDocument(document.projectId, document.name, file, uploadedByUserId)
+      .subscribe({
+        next: () => this.notification.set(`${document.name} fue cargado correctamente.`),
+        error: () => this.notification.set('No se pudo registrar el documento.'),
+      });
   }
   protected download(document: NormativeDocumentViewModel): void {
     this.store.downloadNormativeDocument(document.id).subscribe({
@@ -205,22 +192,6 @@ export class NormativeDocuments implements OnInit {
   }
   protected closeDocument(): void {
     this.selectedDocument.set(null);
-  }
-  protected addEvidence(file: File): void {
-    if (!this.canWrite()) return;
-    this.store.uploadEvidence(file, this.auth.user()?.id ?? '').subscribe({
-      next: () => this.notification.set(`Evidencia “${file.name}” agregada para revisión.`),
-      error: () => this.notification.set('No se pudo registrar la evidencia.'),
-    });
-  }
-  protected downloadEvidence(item: EvidenceItem): void {
-    this.store.downloadEvidence(item.id).subscribe({
-      next: (file) => {
-        this.saveFile(file, item.name);
-        this.notification.set(`${item.name} fue descargado correctamente.`);
-      },
-      error: () => this.notification.set('No se pudo descargar la evidencia.'),
-    });
   }
   protected closeMilestone(): void {
     this.notification.set(

@@ -63,6 +63,22 @@ export class DocumentEvidenceStore {
       );
   }
 
+  uploadRequiredNormativeDocument(
+    projectId: string,
+    documentName: string,
+    file: File,
+    uploadedByUserId: string,
+  ): Observable<NormativeDocument> {
+    return this.normativeDocumentGateway
+      .createNormativeDocument(projectId, documentName)
+      .pipe(
+        switchMap((document) =>
+          this.normativeDocumentGateway.uploadDocumentVersion(document.id, file, uploadedByUserId),
+        ),
+        tap((document) => this.normativeDocuments.update((items) => [document, ...items])),
+      );
+  }
+
   uploadNormativeDocumentVersion(
     documentId: string,
     file: File,
