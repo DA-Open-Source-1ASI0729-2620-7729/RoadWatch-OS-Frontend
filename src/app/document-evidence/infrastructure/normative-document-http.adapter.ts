@@ -2,7 +2,10 @@ import { API_BASE_URL } from '../../shared/config/api.config';
 import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable, map } from 'rxjs';
-import { NormativeDocumentGateway } from '../application/normative-document.gateway';
+import {
+  DownloadedNormativeDocument,
+  NormativeDocumentGateway,
+} from '../application/normative-document.gateway';
 import { NormativeDocument } from '../domain/model/normative-document';
 import { DocumentStatus } from '../domain/model/document-status';
 
@@ -46,8 +49,23 @@ export class NormativeDocumentHttpAdapter extends NormativeDocumentGateway {
       .pipe(map((document) => this.toDocument(document)));
   }
 
-  downloadDocumentFile(documentId: string): Observable<Blob> {
-    return this.http.get(`${this.apiUrl}/${documentId}/file`, { responseType: 'blob' });
+  downloadDocumentFile(documentId: string): Observable<DownloadedNormativeDocument> {
+    return this.http
+      .get(`${this.apiUrl}/${documentId}/file`, { observe: 'response', responseType: 'blob' })
+      .pipe(
+        map((response) => ({
+          file: response.body as Blob,
+          fileName: this.fileNameFrom(response.headers.get('content-disposition')),
+        })),
+      );
+  }
+
+  private fileNameFrom(contentDisposition: string | null): string {
+    const encoded = contentDisposition?.match(/filename\*=UTF-8''([^;]+)/i)?.[1];
+    if (encoded) return decodeURIComponent(encoded);
+
+    const quoted = contentDisposition?.match(/filename="?([^";]+)"?/i)?.[1];
+    return quoted ?? 'documento';
   }
 
   private toDocument(response: NormativeDocumentResponse): NormativeDocument {

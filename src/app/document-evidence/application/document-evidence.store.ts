@@ -4,7 +4,10 @@ import { Evidence } from '../domain/model/evidence';
 import { NormativeDocument } from '../domain/model/normative-document';
 import { RequiredDocument } from '../domain/model/required-document';
 import { EvidenceGateway } from './evidence.gateway';
-import { NormativeDocumentGateway } from './normative-document.gateway';
+import {
+  DownloadedNormativeDocument,
+  NormativeDocumentGateway,
+} from './normative-document.gateway';
 import { RequiredDocumentGateway } from './required-document.gateway';
 
 @Injectable({ providedIn: 'root' })
@@ -95,7 +98,7 @@ export class DocumentEvidenceStore {
       );
   }
 
-  downloadNormativeDocument(documentId: string): Observable<Blob> {
+  downloadNormativeDocument(documentId: string): Observable<DownloadedNormativeDocument> {
     return this.normativeDocumentGateway.downloadDocumentFile(documentId);
   }
 

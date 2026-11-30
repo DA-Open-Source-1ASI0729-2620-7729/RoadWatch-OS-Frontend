@@ -180,9 +180,9 @@ export class NormativeDocuments implements OnInit {
   }
   protected download(document: NormativeDocumentViewModel): void {
     this.store.downloadNormativeDocument(document.id).subscribe({
-      next: (file) => {
-        this.saveFile(file, document.name);
-        this.notification.set(`${document.name} fue descargado correctamente.`);
+      next: (download) => {
+        this.saveFile(download.file, download.fileName);
+        this.notification.set(`${download.fileName} fue descargado correctamente.`);
       },
       error: () => this.notification.set('No se pudo descargar el documento.'),
     });
