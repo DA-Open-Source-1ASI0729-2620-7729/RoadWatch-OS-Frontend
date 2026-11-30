@@ -1,19 +1,26 @@
 import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { DragDropModule, CdkDragDrop } from '@angular/cdk/drag-drop';
-import { ActivatedRoute, RouterLink } from '@angular/router';
+import { FormsModule } from '@angular/forms';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { AppNavigation } from '../../../app-navigation';
 import { AppShell } from '../../../shared/layout/app-shell/app-shell';
 import { IncidentStore } from '../../application/incident.store';
-import { EnvironmentalIncident, IncidentStatus } from '../../domain/model/incident.model';
+import {
+  EnvironmentalIncident,
+  IncidentSeverity,
+  IncidentStatus,
+} from '../../domain/model/incident.model';
 import { AuthStore } from '../../../identity-access/application/auth.store';
 import { EnvironmentalMonitoringStore } from '../../../environmental-monitoring/application/environmental-monitoring.store';
 import { ProjectManagementStore } from '../../../project-management/application/project-management.store';
+import { ProjectPortfolioHttpService } from '../../../project-management/infrastructure/project-portfolio-http.service';
+import { ProjectDashboardViewModel } from '../../../project-management/presentation/model/project-dashboard.vm';
 
 @Component({
   selector: 'app-incident-kanban',
   standalone: true,
-  imports: [CommonModule, DragDropModule, RouterLink, AppShell],
+  imports: [CommonModule, DragDropModule, FormsModule, RouterLink, AppShell],
   template: `<app-shell [navigation]="navigation()" breadcrumb="Operación › Incidencias"
     ><div class="page">
       <header>
@@ -26,9 +33,31 @@ import { ProjectManagementStore } from '../../../project-management/application/
       @if (projectId()) {
         <p class="scope">
           Mostrando incidencias vinculadas al proyecto seleccionado.
-          <a routerLink="/incidents" class="clear-filter">Ver todas</a>
+          <button class="clear-filter" (click)="selectProject('')">Ver todas</button>
         </p>
       }
+      <section class="filters">
+        <label
+          >Proyecto<select [ngModel]="projectId() ?? ''" (ngModelChange)="selectProject($event)">
+            <option value="">Todos los proyectos</option>
+            @for (project of projects(); track project.id) {
+              <option [value]="project.id">{{ project.nombre }}</option>
+            }
+          </select></label
+        >
+        <label
+          >Severidad<select
+            [ngModel]="severityFilter()"
+            (ngModelChange)="severityFilter.set($event)"
+          >
+            <option value="ALL">Todas las severidades</option>
+            <option value="LOW">Baja</option>
+            <option value="MEDIUM">Media</option>
+            <option value="HIGH">Alta</option>
+            <option value="CRITICAL">Crítica</option>
+          </select></label
+        >
+      </section>
       @if (store.loading()) {
         <p>Cargando incidencias...</p>
       } @else {
@@ -105,8 +134,32 @@ import { ProjectManagementStore } from '../../../project-management/application/
       }
       .clear-filter {
         margin-left: 8px;
+        border: 0;
+        background: transparent;
         color: #187a59;
+        cursor: pointer;
         font-weight: 700;
+      }
+      .filters {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 14px;
+      }
+      .filters label {
+        display: grid;
+        gap: 5px;
+        color: #52626a;
+        font-size: 11px;
+        font-weight: 700;
+      }
+      .filters select {
+        min-width: 220px;
+        border: 1px solid #d7e0de;
+        border-radius: 6px;
+        background: #fff;
+        color: #40515a;
+        padding: 8px 10px;
       }
       .page > a,
       header a {
@@ -213,10 +266,14 @@ export class IncidentKanbanComponent implements OnInit {
   protected readonly navigation = inject(AppNavigation).items;
   protected readonly store = inject(IncidentStore);
   private readonly route = inject(ActivatedRoute);
+  private readonly router = inject(Router);
   private readonly projectStore = inject(ProjectManagementStore);
   private readonly environmentalStore = inject(EnvironmentalMonitoringStore);
+  private readonly projectPortfolio = inject(ProjectPortfolioHttpService);
   private readonly auth = inject(AuthStore);
   protected readonly projectId = signal<string | null>(null);
+  protected readonly projects = signal<ProjectDashboardViewModel[]>([]);
+  protected readonly severityFilter = signal<'ALL' | IncidentSeverity>('ALL');
   protected readonly canWrite = computed(() =>
     this.auth.user()?.role?.permissions.some((permission) => permission.code === 'incidents.write'),
   );
@@ -238,6 +295,7 @@ export class IncidentKanbanComponent implements OnInit {
     this.store.incidents().filter(
       (item) =>
         item.status === status &&
+        this.matchesSeverity(item) &&
         (!this.projectId() || this.projectMeasurementIds().has(item.measurementId)),
     );
   ngOnInit(): void {
@@ -245,6 +303,20 @@ export class IncidentKanbanComponent implements OnInit {
     this.projectId.set(projectId);
     this.store.loadIncidents();
     if (projectId) this.projectStore.loadMonitoringPoints(projectId);
+    this.projectPortfolio.load().subscribe((projects) => this.projects.set(projects));
+  }
+  protected selectProject(projectId: string): void {
+    const selectedProjectId = projectId || null;
+    this.projectId.set(selectedProjectId);
+    if (selectedProjectId) this.projectStore.loadMonitoringPoints(selectedProjectId);
+    void this.router.navigate([], {
+      relativeTo: this.route,
+      queryParams: { projectId: selectedProjectId },
+    });
+  }
+  protected readonly matchesSeverity = (incident: EnvironmentalIncident): boolean => {
+    const severity = this.severityFilter();
+    return severity === 'ALL' || incident.severity === severity;
   }
   protected onDrop(event: CdkDragDrop<EnvironmentalIncident[]>): void {
     if (!this.canWrite()) return;
