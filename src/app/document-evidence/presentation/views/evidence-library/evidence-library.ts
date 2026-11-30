@@ -1,5 +1,6 @@
 import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { RouterLink } from '@angular/router';
 import { AppShell } from '../../../../shared/layout/app-shell/app-shell';
 import { AppNavigation } from '../../../../app-navigation';
 import { AuthStore } from '../../../../identity-access/application/auth.store';
@@ -10,7 +11,7 @@ import { EnvironmentalIncident } from '../../../../incident-mitigation/domain/mo
 
 @Component({
   selector: 'app-evidence-library',
-  imports: [FormsModule, AppShell],
+  imports: [FormsModule, RouterLink, AppShell],
   styleUrl: './evidence-library.css',
   templateUrl: './evidence-library.html',
 })

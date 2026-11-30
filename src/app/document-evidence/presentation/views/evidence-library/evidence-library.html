@@ -6,12 +6,15 @@
         <p>Archivos asociados a incidencias, proyectos y auditorías.</p>
       </div>
       @if (canWrite()) {
-        <label class="upload"
-          >Subir evidencia<input
-            type="file"
-            accept="image/*,.pdf,.doc,.docx"
-            (change)="upload($event)"
-        /></label>
+        <div class="actions">
+          <a class="requirements-link" routerLink="/documents/required">Documentos requeridos</a>
+          <label class="upload"
+            >Subir evidencia<input
+              type="file"
+              accept="image/*,.pdf,.doc,.docx"
+              (change)="upload($event)"
+          /></label>
+        </div>
       }
     </div>
     @if (notification()) {
