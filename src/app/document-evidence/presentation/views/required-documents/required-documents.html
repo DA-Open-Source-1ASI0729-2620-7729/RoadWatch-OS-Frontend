@@ -1,0 +1,86 @@
+<app-shell [navigation]="navigation()" breadcrumb="Fiscalización › Documentos requeridos"
+  ><div class="page">
+    <h1>Documentos requeridos</h1>
+    <p class="subtitle">Control de entregables obligatorios por hito de auditoría.</p>
+    @if (notification()) {
+      <p class="notice">{{ notification() }}</p>
+    }
+    @if (canWrite()) {
+      <section class="create card">
+        <h2>Definir documento requerido</h2>
+        <div class="fields">
+          <label
+            >Proyecto ID<input
+              type="number"
+              min="1"
+              [value]="projectId()"
+              (input)="projectId.set($any($event.target).value)"
+          /></label>
+          <label
+            >Hito<input
+              [value]="milestoneName()"
+              (input)="milestoneName.set($any($event.target).value)"
+          /></label>
+          <label
+            >Documento<input
+              [value]="documentName()"
+              (input)="documentName.set($any($event.target).value)"
+          /></label>
+          <label
+            >Fecha límite<input
+              type="date"
+              [value]="dueDate()"
+              (input)="dueDate.set($any($event.target).value)"
+          /></label>
+          <label class="mandatory"
+            ><input
+              type="checkbox"
+              [checked]="mandatory()"
+              (change)="mandatory.set($any($event.target).checked)"
+            />Obligatorio</label
+          >
+          <button (click)="createRequirement()">Registrar</button>
+        </div>
+      </section>
+    }
+    <div class="filters">
+      <button [class.active]="filter() === 'Todos'" (click)="setFilter('Todos')">Todos</button
+      ><button [class.active]="filter() === 'Obligatorio'" (click)="setFilter('Obligatorio')">
+        Obligatorios
+      </button>
+    </div>
+    <div class="card">
+      <table>
+        <thead>
+          <tr>
+            <th>DOCUMENTO</th>
+            <th>HITO</th>
+            <th>TIPO</th>
+            <th>FECHA LÍMITE</th>
+            <th>REQUISITO</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (document of visibleDocuments(); track document.name) {
+            <tr>
+              <td>
+                <strong>{{ document.name }}</strong>
+              </td>
+              <td>{{ document.milestone }}</td>
+              <td>{{ document.type }}</td>
+              <td>{{ document.dueDate }}</td>
+              <td>
+                <span [class.pending]="document.status === 'Obligatorio'">{{ document.status }}</span>
+              </td>
+            </tr>
+          }
+          @if (!visibleDocuments().length) {
+            <tr>
+              <td colspan="5" class="empty">No hay documentos requeridos.</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div></app-shell
+>

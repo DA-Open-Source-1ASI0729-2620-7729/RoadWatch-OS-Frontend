@@ -1,0 +1,12 @@
+:host { display: block; }
+.page { max-width: 720px; }
+.back { color: #23a277; font-weight: 700; text-decoration: none; }
+h1 { color: #1e3844; margin-bottom: 6px; }
+.page > p { color: #64748b; }
+section { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; display: grid; gap: 16px; margin-top: 20px; padding: 24px; }
+label { color: #1e3844; display: grid; font-weight: 700; gap: 7px; }
+input, textarea { border: 1px solid #cbd5e1; border-radius: 7px; font: inherit; padding: 10px; }
+textarea { resize: vertical; }
+button { background: #23a277; border: 0; border-radius: 7px; color: #fff; font-weight: 700; padding: 11px; }
+button:disabled { opacity: .6; }
+.message { color: #b42318; margin: 0; }

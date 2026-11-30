@@ -1,0 +1,85 @@
+<app-shell [navigation]="navigation()" breadcrumb="Fiscalización › Evidencias"
+  ><div class="page">
+    <div class="title">
+      <div>
+        <h1>Evidencias</h1>
+        <p>Archivos asociados a incidencias, proyectos y auditorías.</p>
+      </div>
+      @if (canWrite()) {
+        <div class="actions">
+          <a class="requirements-link" routerLink="/documents/normative">Documentos normativos</a>
+          <a class="requirements-link" routerLink="/documents/required">Documentos requeridos</a>
+          <label class="upload"
+            >Subir evidencia<input
+              type="file"
+              accept="image/*,.pdf,.doc,.docx"
+              (change)="upload($event)"
+          /></label>
+        </div>
+      }
+    </div>
+    @if (notification()) {
+      <p class="notice">{{ notification() }}</p>
+    }
+    <div class="summary">
+      <article>
+        <strong>{{ evidence().length }}</strong
+        ><span>Evidencias registradas</span>
+      </article>
+      <article><strong>{{ evidence().length - associatedEvidenceCount() }}</strong><span>Sin asociar</span></article>
+      <article><strong>{{ associatedEvidenceCount() }}</strong><span>Incidencias vinculadas</span></article>
+    </div>
+    <div class="card">
+      <table>
+        <thead>
+          <tr>
+            <th>EVIDENCIA</th>
+            <th>ASOCIADA A</th>
+            <th>TIPO</th>
+            <th>SUBIDA POR</th>
+            <th>ESTADO</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (item of evidence(); track item.id) {
+            <tr>
+              <td>
+                <strong>{{ item.name }}</strong
+                ><small>{{ item.id }} · {{ item.date }}</small>
+              </td>
+              <td>
+                @if (item.incidentId) {
+                  <span class="linked-incident">{{ item.relation }}</span>
+                } @else if (canWrite()) {
+                  <div class="association">
+                    <select
+                      [ngModel]="selectedIncidentId(item)"
+                      (change)="setIncidentAssociation(item.id, $any($event.target).value)"
+                    >
+                      <option value="">Sin asociar</option>
+                      @for (incident of incidents(); track incident.id) {
+                        <option [value]="incident.id">#{{ incident.id }} · {{ incident.title }}</option>
+                      }
+                    </select>
+                    @if (selectedIncidentId(item) && selectedIncidentId(item) !== item.incidentId) {
+                      <button (click)="associateWithIncident(item)">Asociar</button>
+                    }
+                  </div>
+                } @else {
+                  Sin asociar
+                }
+              </td>
+              <td>{{ item.type }}</td>
+              <td>{{ item.author }}</td>
+              <td>
+                <span [class.review]="item.status === 'En revisión'">{{ item.status }}</span>
+              </td>
+              <td><button (click)="download(item)">Descargar</button></td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div></app-shell
+>

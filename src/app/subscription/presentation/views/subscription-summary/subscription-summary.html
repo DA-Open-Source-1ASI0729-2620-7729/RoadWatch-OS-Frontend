@@ -1,0 +1,28 @@
+<app-shell [navigation]="navigation()" breadcrumb="Cuenta › Suscripción"
+  ><div class="page">
+    @if (store.subscription(); as subscription) {
+      <h1>Tu suscripción</h1>
+      <p>Administra tu plan y sus límites operativos.</p>
+      <section>
+        <div>
+          <small>PLAN ACTUAL</small>
+          <h2>{{ subscription.plan.name }}</h2>
+          <span>{{ subscription.status === 'ACTIVE' ? 'Activa' : subscription.status }}</span>
+          <p>Actualizada el {{ subscription.updatedAt }}</p>
+          <a routerLink="/subscription/plans">Ver planes</a>
+        </div>
+      </section>
+    } @else {
+      <h1>Tu suscripción</h1>
+      <p>La suscripción de la cuenta estará disponible cuando se complete su vinculación.</p>
+      <section>
+        <div>
+          <small>SUSCRIPCIÓN</small>
+          <h2>Información no disponible</h2>
+          <p>Mientras tanto, puedes consultar los planes disponibles.</p>
+          <a routerLink="/subscription/plans">Ver planes</a>
+        </div>
+      </section>
+    }
+  </div></app-shell
+>
