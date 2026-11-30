@@ -4,6 +4,7 @@ import { RequiredDocument } from '../../domain/model/required-document';
 
 export interface EvidenceViewModel {
   id: string;
+  incidentId?: string;
   name: string;
   relation: string;
   type: 'Fotografía' | 'Documento';
@@ -33,6 +34,7 @@ export interface RequiredDocumentViewModel {
 
 export const toEvidenceViewModel = (evidence: Evidence): EvidenceViewModel => ({
   id: evidence.id,
+  incidentId: evidence.incidentId,
   name: evidence.fileName,
   relation: evidence.incidentId ? `Incidencia ${evidence.incidentId}` : 'Sin asociación',
   type: evidence.fileType.startsWith('image/') ? 'Fotografía' : 'Documento',

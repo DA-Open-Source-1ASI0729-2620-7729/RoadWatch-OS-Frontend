@@ -26,10 +26,22 @@ export class DocumentEvidenceStore {
       .subscribe((items) => this.requiredDocuments.set(items));
   }
 
-  uploadEvidence(file: File, uploadedByUserId: string): void {
-    this.evidenceGateway
-      .uploadEvidence(file, uploadedByUserId)
-      .subscribe((item) => this.evidence.update((items) => [item, ...items]));
+  uploadEvidence(file: File, uploadedByUserId: string, incidentId?: string): Observable<Evidence> {
+    return this.evidenceGateway
+      .uploadEvidence(file, uploadedByUserId, incidentId)
+      .pipe(tap((item) => this.evidence.update((items) => [item, ...items])));
+  }
+
+  associateEvidenceWithIncident(evidenceId: string, incidentId: string): Observable<Evidence> {
+    return this.evidenceGateway
+      .associateWithIncident(evidenceId, incidentId)
+      .pipe(
+        tap((evidence) =>
+          this.evidence.update((items) =>
+            items.map((current) => (current.id === evidence.id ? evidence : current)),
+          ),
+        ),
+      );
   }
 
   downloadEvidence(evidenceId: string): Observable<Blob> {

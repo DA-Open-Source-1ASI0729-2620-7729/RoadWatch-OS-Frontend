@@ -114,6 +114,23 @@ td button {
   padding: 7px 9px;
   color: #1e3844;
 }
+.association {
+  display: grid;
+  gap: 6px;
+}
+.association select {
+  min-width: 210px;
+  border: 1px solid #d7e0de;
+  border-radius: 6px;
+  background: #fff;
+  color: #40515a;
+  padding: 7px;
+}
+.association button {
+  width: max-content;
+  color: #187a59;
+  cursor: pointer;
+}
 @media (max-width: 650px) {
   .summary {
     grid-template-columns: 1fr;

@@ -7,6 +7,7 @@ import { AppShell } from '../../../shared/layout/app-shell/app-shell';
 import { IncidentStore } from '../../application/incident.store';
 import { AuthStore } from '../../../identity-access/application/auth.store';
 import { MitigationAction } from '../../domain/model/mitigation-action.model';
+import { DocumentEvidenceStore } from '../../../document-evidence/application/document-evidence.store';
 
 @Component({
   selector: 'app-incident-detail',
@@ -63,6 +64,32 @@ import { MitigationAction } from '../../domain/model/mitigation-action.model';
                 }
               </div>
             }
+            <div class="evidence-section">
+              <h2>Evidencias de la incidencia</h2>
+              @if (canWrite()) {
+                <label class="evidence-upload"
+                  ><span class="material-symbols-outlined">attach_file</span>Adjuntar evidencia<input
+                    type="file"
+                    accept="image/*,.pdf,.doc,.docx"
+                    (change)="attachEvidence($event)"
+                /></label>
+              }
+              @if (savingEvidence()) {
+                <p class="empty-evidence">Adjuntando evidencia...</p>
+              }
+              @if (evidenceMessage()) {
+                <p class="action-message">{{ evidenceMessage() }}</p>
+              }
+              @if (incidentEvidence().length) {
+                <ul class="evidence-list">
+                  @for (evidence of incidentEvidence(); track evidence.id) {
+                    <li>{{ evidence.fileName }} · {{ evidence.uploadedAt | date: 'dd/MM/yyyy HH:mm' }}</li>
+                  }
+                </ul>
+              } @else {
+                <p class="empty-evidence">Aún no hay evidencias adjuntas a esta incidencia.</p>
+              }
+            </div>
           </section>
           <aside>
             <h2>Seguimiento</h2>
@@ -203,6 +230,43 @@ import { MitigationAction } from '../../domain/model/mitigation-action.model';
       .action-list small {
         color: #64748b;
       }
+      .evidence-section {
+        margin-top: 24px;
+        border-top: 1px solid #e2e8f0;
+        padding-top: 18px;
+      }
+      .evidence-upload {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        border-radius: 7px;
+        background: #65706f;
+        color: #fff;
+        cursor: pointer;
+        font-size: 12px;
+        font-weight: 700;
+        padding: 9px 12px;
+      }
+      .evidence-upload input {
+        display: none;
+      }
+      .evidence-upload span {
+        font-size: 17px;
+      }
+      .evidence-list {
+        margin: 12px 0 0;
+        padding-left: 18px;
+        color: #52626a;
+        font-size: 12px;
+      }
+      .evidence-list li + li {
+        margin-top: 7px;
+      }
+      .empty-evidence {
+        margin: 12px 0 0;
+        color: #64748b;
+        font-size: 12px;
+      }
       aside strong {
         font-size: 28px;
         color: #1e3844;
@@ -222,6 +286,7 @@ import { MitigationAction } from '../../domain/model/mitigation-action.model';
 export class IncidentDetailComponent implements OnInit {
   protected readonly navigation = inject(AppNavigation).items;
   protected readonly store = inject(IncidentStore);
+  private readonly evidenceStore = inject(DocumentEvidenceStore);
   private readonly auth = inject(AuthStore);
   protected readonly canWrite = computed(() =>
     this.auth.user()?.role?.permissions.some((permission) => permission.code === 'incidents.write'),
@@ -230,6 +295,14 @@ export class IncidentDetailComponent implements OnInit {
   protected readonly savingAction = signal(false);
   protected readonly actionMessage = signal('');
   protected readonly mitigationActions = signal<MitigationAction[]>([]);
+  protected readonly savingEvidence = signal(false);
+  protected readonly evidenceMessage = signal('');
+  protected readonly incidentEvidence = computed(() => {
+    const incidentId = this.store.selectedIncident()?.id;
+    return incidentId
+      ? this.evidenceStore.evidence().filter((evidence) => evidence.incidentId === incidentId)
+      : [];
+  });
   private readonly route = inject(ActivatedRoute);
   ngOnInit(): void {
     this.store.loadIncidentById(this.route.snapshot.paramMap.get('id') ?? '');
@@ -259,5 +332,25 @@ export class IncidentDetailComponent implements OnInit {
           this.actionMessage.set('No se pudo registrar la acción. Inténtalo nuevamente.');
         },
       });
+  }
+
+  protected attachEvidence(event: Event): void {
+    const file = (event.target as HTMLInputElement).files?.[0];
+    const incident = this.store.selectedIncident();
+    const uploadedByUserId = this.auth.user()?.id;
+    if (!file || !incident || !uploadedByUserId || !this.canWrite()) return;
+
+    this.savingEvidence.set(true);
+    this.evidenceMessage.set('');
+    this.evidenceStore.uploadEvidence(file, uploadedByUserId, incident.id).subscribe({
+      next: () => {
+        this.savingEvidence.set(false);
+        this.evidenceMessage.set(`${file.name} fue adjuntada a esta incidencia.`);
+      },
+      error: () => {
+        this.savingEvidence.set(false);
+        this.evidenceMessage.set('No se pudo adjuntar la evidencia.');
+      },
+    });
   }
 }

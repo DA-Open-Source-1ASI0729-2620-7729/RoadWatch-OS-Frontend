@@ -5,12 +5,14 @@
         <h1>Evidencias</h1>
         <p>Archivos asociados a incidencias, proyectos y auditorías.</p>
       </div>
-      <label class="upload"
-        >Subir evidencia<input
-          type="file"
-          accept="image/*,.pdf,.doc,.docx"
-          (change)="upload($event)"
-      /></label>
+      @if (canWrite()) {
+        <label class="upload"
+          >Subir evidencia<input
+            type="file"
+            accept="image/*,.pdf,.doc,.docx"
+            (change)="upload($event)"
+        /></label>
+      }
     </div>
     @if (notification()) {
       <p class="notice">{{ notification() }}</p>
@@ -20,8 +22,8 @@
         <strong>{{ evidence().length }}</strong
         ><span>Evidencias registradas</span>
       </article>
-      <article><strong>2</strong><span>En revisión</span></article>
-      <article><strong>2</strong><span>Incidencias vinculadas</span></article>
+      <article><strong>{{ evidence().length - associatedEvidenceCount() }}</strong><span>Sin asociar</span></article>
+      <article><strong>{{ associatedEvidenceCount() }}</strong><span>Incidencias vinculadas</span></article>
     </div>
     <div class="card">
       <table>
@@ -42,7 +44,26 @@
                 <strong>{{ item.name }}</strong
                 ><small>{{ item.id }} · {{ item.date }}</small>
               </td>
-              <td>{{ item.relation }}</td>
+              <td>
+                @if (canWrite()) {
+                  <div class="association">
+                    <select
+                      [value]="selectedIncidentId(item)"
+                      (change)="setIncidentAssociation(item.id, $any($event.target).value)"
+                    >
+                      <option value="">Sin asociar</option>
+                      @for (incident of incidents(); track incident.id) {
+                        <option [value]="incident.id">#{{ incident.id }} · {{ incident.title }}</option>
+                      }
+                    </select>
+                    @if (selectedIncidentId(item) && selectedIncidentId(item) !== item.incidentId) {
+                      <button (click)="associateWithIncident(item)">Asociar</button>
+                    }
+                  </div>
+                } @else {
+                  {{ item.relation }}
+                }
+              </td>
               <td>{{ item.type }}</td>
               <td>{{ item.author }}</td>
               <td>

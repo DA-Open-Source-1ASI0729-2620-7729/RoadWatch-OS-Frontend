@@ -23,6 +23,8 @@ import { NormativeDocumentGateway } from './document-evidence/application/normat
 import { NormativeDocumentHttpAdapter } from './document-evidence/infrastructure/normative-document-http.adapter';
 import { RequiredDocumentGateway } from './document-evidence/application/required-document.gateway';
 import { RequiredDocumentHttpAdapter } from './document-evidence/infrastructure/required-document-http.adapter';
+import { IncidentGateway } from './incident-mitigation/domain/gateways/incident.gateway';
+import { IncidentHttpAdapter } from './incident-mitigation/infrastructure/incident-http.adapter';
 import { AuthStore } from './identity-access/application/auth.store';
 import { User } from './identity-access/domain/model/user';
 import { APP_SHELL_PROFILE, AppShellProfile } from './shared/model/app-shell-profile';
@@ -88,6 +90,10 @@ export const appConfig: ApplicationConfig = {
     {
       provide: RequiredDocumentGateway,
       useClass: RequiredDocumentHttpAdapter,
+    },
+    {
+      provide: IncidentGateway,
+      useClass: IncidentHttpAdapter,
     },
   ],
 };

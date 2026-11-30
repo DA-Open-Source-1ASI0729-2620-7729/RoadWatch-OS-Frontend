@@ -208,8 +208,10 @@ export class NormativeDocuments implements OnInit {
   }
   protected addEvidence(file: File): void {
     if (!this.canWrite()) return;
-    this.store.uploadEvidence(file, this.auth.user()?.id ?? '');
-    this.notification.set(`Evidencia “${file.name}” agregada para revisión.`);
+    this.store.uploadEvidence(file, this.auth.user()?.id ?? '').subscribe({
+      next: () => this.notification.set(`Evidencia “${file.name}” agregada para revisión.`),
+      error: () => this.notification.set('No se pudo registrar la evidencia.'),
+    });
   }
   protected downloadEvidence(item: EvidenceItem): void {
     this.store.downloadEvidence(item.id).subscribe({

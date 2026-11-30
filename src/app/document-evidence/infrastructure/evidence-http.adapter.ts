@@ -27,13 +27,22 @@ export class EvidenceHttpAdapter extends EvidenceGateway {
       .pipe(map((evidences) => evidences.map((evidence) => this.toEvidence(evidence))));
   }
 
-  uploadEvidence(file: File, uploadedByUserId: string): Observable<Evidence> {
+  uploadEvidence(file: File, uploadedByUserId: string, incidentId?: string): Observable<Evidence> {
     const formData = new FormData();
     formData.append('file', file);
     formData.append('uploadedByUserId', uploadedByUserId);
+    if (incidentId) formData.append('incidentId', incidentId);
 
     return this.http
       .post<EvidenceResponse>(this.apiUrl, formData)
+      .pipe(map((evidence) => this.toEvidence(evidence)));
+  }
+
+  associateWithIncident(evidenceId: string, incidentId: string): Observable<Evidence> {
+    return this.http
+      .patch<EvidenceResponse>(`${this.apiUrl}/${evidenceId}/incident`, null, {
+        params: { incidentId },
+      })
       .pipe(map((evidence) => this.toEvidence(evidence)));
   }
 
