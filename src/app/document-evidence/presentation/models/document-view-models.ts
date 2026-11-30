@@ -45,15 +45,25 @@ export const toEvidenceViewModel = (evidence: Evidence): EvidenceViewModel => ({
 
 export const toNormativeDocumentViewModel = (
   document: NormativeDocument,
-): NormativeDocumentViewModel => ({
-  id: document.id,
-  name: document.name,
-  type: 'Documento',
-  version: document.currentVersion ? `v${document.currentVersion}` : '—',
-  uploadedBy: document.status === 'UPLOADED' ? `RoadWatch · ${document.createdAt}` : '—',
-  required: true,
-  status: document.status === 'MISSING' ? 'Falta' : 'Cargado',
-});
+): NormativeDocumentViewModel => {
+  const uploadedAt = document.uploadedAt
+    ? new Intl.DateTimeFormat('es-PE', { dateStyle: 'short', timeStyle: 'short' }).format(
+        new Date(document.uploadedAt),
+      )
+    : '';
+
+  return {
+    id: document.id,
+    name: document.name,
+    type: 'Documento',
+    version: document.currentVersion ? `v${document.currentVersion}` : '—',
+    uploadedBy: document.uploadedByName
+      ? `${document.uploadedByName}${uploadedAt ? ` · ${uploadedAt}` : ''}`
+      : '—',
+    required: true,
+    status: document.status === 'MISSING' ? 'Falta' : 'Cargado',
+  };
+};
 
 export const toRequiredDocumentViewModel = (
   document: RequiredDocument,

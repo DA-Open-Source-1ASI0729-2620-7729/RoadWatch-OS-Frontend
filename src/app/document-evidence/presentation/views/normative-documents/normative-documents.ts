@@ -6,6 +6,7 @@ import { AuthStore } from '../../../../identity-access/application/auth.store';
 import { DocumentEvidenceStore } from '../../../application/document-evidence.store';
 import { ProjectPortfolioHttpService } from '../../../../project-management/infrastructure/project-portfolio-http.service';
 import { ProjectDashboardViewModel } from '../../../../project-management/presentation/model/project-dashboard.vm';
+import { NormativeDocumentVersion } from '../../../domain/model/normative-document-version';
 import {
   NormativeDocumentViewModel,
   toNormativeDocumentViewModel,
@@ -29,7 +30,6 @@ export class NormativeDocuments implements OnInit {
   private readonly projectPortfolio = inject(ProjectPortfolioHttpService);
   protected readonly selectedMilestone = signal('');
   protected readonly notification = signal('');
-  protected readonly selectedFile = signal<File | null>(null);
   protected readonly projects = signal<ProjectDashboardViewModel[]>([]);
   protected readonly selectedProjectId = signal('');
   protected readonly activeProjectId = computed(() => {
@@ -42,7 +42,8 @@ export class NormativeDocuments implements OnInit {
       this.documents().filter((document) => document.required && document.status === 'Falta')
         .length,
   );
-  protected readonly selectedDocument = signal<NormativeDocumentViewModel | null>(null);
+  protected readonly selectedDocument = signal<MilestoneDocumentViewModel | null>(null);
+  protected readonly selectedVersions = signal<NormativeDocumentVersion[]>([]);
   protected readonly milestones = computed(() => {
     const projectId = this.activeProjectId();
     const uploadedDocuments = new Set(
@@ -136,27 +137,6 @@ export class NormativeDocuments implements OnInit {
   protected chooseMilestone(name: string): void {
     this.selectedMilestone.set(name);
   }
-  protected onFileSelected(event: Event): void {
-    const file = (event.target as HTMLInputElement).files?.[0];
-    if (file) {
-      this.selectedFile.set(file);
-      this.notification.set(`Archivo “${file.name}” listo para registrar.`);
-    }
-  }
-  protected registerSelectedFile(): void {
-    const file = this.selectedFile();
-    const uploadedByUserId = this.auth.user()?.id;
-    const projectId = this.activeProjectId();
-    if (!file || !projectId || !uploadedByUserId || !this.canWrite()) return;
-
-    this.store.createNormativeDocument(projectId, file, uploadedByUserId).subscribe({
-      next: () => {
-        this.selectedFile.set(null);
-        this.notification.set(`${file.name} fue registrado correctamente.`);
-      },
-      error: () => this.notification.set('No se pudo registrar el documento.'),
-    });
-  }
   protected uploadMissing(document: MilestoneDocumentViewModel, event: Event): void {
     const file = (event.target as HTMLInputElement).files?.[0];
     const uploadedByUserId = this.auth.user()?.id;
@@ -178,6 +158,24 @@ export class NormativeDocuments implements OnInit {
         error: () => this.notification.set('No se pudo registrar el documento.'),
       });
   }
+  protected updateVersion(document: MilestoneDocumentViewModel, event: Event): void {
+    const file = (event.target as HTMLInputElement).files?.[0];
+    const uploadedByUserId = this.auth.user()?.id;
+    const documentId = document.sourceDocumentId;
+    if (!file || !uploadedByUserId || !documentId || !this.canWrite()) return;
+
+    this.store
+      .uploadNormativeDocumentVersion(documentId, file, uploadedByUserId)
+      .subscribe({
+        next: () => {
+          this.notification.set(`${document.name} fue actualizado correctamente.`);
+          if (this.selectedDocument()?.sourceDocumentId === documentId) {
+            this.loadVersionHistory(documentId);
+          }
+        },
+        error: () => this.notification.set('No se pudo actualizar el documento.'),
+      });
+  }
   protected download(document: NormativeDocumentViewModel): void {
     this.store.downloadNormativeDocument(document.id).subscribe({
       next: (download) => {
@@ -187,11 +185,16 @@ export class NormativeDocuments implements OnInit {
       error: () => this.notification.set('No se pudo descargar el documento.'),
     });
   }
-  protected openDocument(document: NormativeDocumentViewModel): void {
+  protected openDocument(document: MilestoneDocumentViewModel): void {
     this.selectedDocument.set(document);
+    this.selectedVersions.set([]);
+    if (document.sourceDocumentId) {
+      this.loadVersionHistory(document.sourceDocumentId);
+    }
   }
   protected closeDocument(): void {
     this.selectedDocument.set(null);
+    this.selectedVersions.set([]);
   }
   protected closeMilestone(): void {
     this.notification.set(
@@ -209,5 +212,16 @@ export class NormativeDocuments implements OnInit {
     link.click();
     link.remove();
     window.setTimeout(() => URL.revokeObjectURL(url), 100);
+  }
+  protected formatDate(value: string): string {
+    return new Intl.DateTimeFormat('es-PE', { dateStyle: 'short', timeStyle: 'short' }).format(
+      new Date(value),
+    );
+  }
+  private loadVersionHistory(documentId: string): void {
+    this.store.listNormativeDocumentVersions(documentId).subscribe({
+      next: (versions) => this.selectedVersions.set(versions),
+      error: () => this.selectedVersions.set([]),
+    });
   }
 }

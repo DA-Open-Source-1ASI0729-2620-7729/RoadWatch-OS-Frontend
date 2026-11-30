@@ -16,14 +16,6 @@
           ><a routerLink="/documents/required">Requeridos</a>
         </div>
       </div>
-      @if (canWrite()) {
-        <label class="primary-button"
-          ><span class="material-symbols-outlined">upload</span>Subir documento<input
-            type="file"
-            accept=".pdf,.doc,.docx,.xlsx"
-            (change)="onFileSelected($event)"
-        /></label>
-      }
     </div>
     <label class="project-selector"
       >Proyecto<select [value]="activeProjectId()" (change)="chooseProject($any($event.target).value)">
@@ -32,13 +24,6 @@
         }
       </select></label
     >
-    @if (selectedFile(); as file) {
-      <div class="file-ready">
-        <span class="material-symbols-outlined">attach_file</span>{{ file.name }}
-        <button class="register-file" (click)="registerSelectedFile()">Registrar documento</button
-        ><button (click)="selectedFile.set(null)">Quitar</button>
-      </div>
-    }
     <div class="documents-layout">
       <section class="milestones card">
         <h2>Hitos de auditoría</h2>
@@ -128,6 +113,16 @@
                         <span class="read-only">Pendiente de carga</span>
                       }
                     } @else {
+                      @if (canWrite()) {
+                        <input
+                          #updatedFile
+                          type="file"
+                          hidden
+                          accept=".pdf,.doc,.docx,.xlsx"
+                          (change)="updateVersion(document, $event)"
+                        />
+                        <button class="small-action" (click)="updatedFile.click()">Actualizar</button>
+                      }
                       <button
                         class="download"
                         (click)="download(document)"
@@ -192,12 +187,20 @@
           </dl>
           <section class="detail-versions">
             <h3>Historial de versiones</h3>
-            <p><strong>{{ document.version }}</strong> · versión actual</p>
-            <p>Las versiones anteriores permanecen registradas en el servicio documental.</p>
+            @for (version of selectedVersions(); track version.id) {
+              <p>
+                <strong>v{{ version.versionNumber }}</strong> · {{ version.uploadedByName ?? 'Usuario no disponible' }} ·
+                {{ formatDate(version.uploadedAt) }}
+              </p>
+            } @empty {
+              <p>Aún no hay versiones registradas para este documento.</p>
+            }
           </section>
-          <button class="detail-download" (click)="download(document)">
-            <span class="material-symbols-outlined">download</span>Descargar documento
-          </button>
+          @if (document.status === 'Cargado') {
+            <button class="detail-download" (click)="download(document)">
+              <span class="material-symbols-outlined">download</span>Descargar documento
+            </button>
+          }
         </aside>
       </div>
     }

@@ -7,4 +7,7 @@ export interface NormativeDocument {
   status: DocumentStatus;
   currentVersion: number;
   createdAt: string;
+  uploadedByUserId?: string;
+  uploadedByName?: string;
+  uploadedAt?: string;
 }

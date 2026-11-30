@@ -2,6 +2,7 @@ import { inject, Injectable, signal } from '@angular/core';
 import { Observable, switchMap, tap } from 'rxjs';
 import { Evidence } from '../domain/model/evidence';
 import { NormativeDocument } from '../domain/model/normative-document';
+import { NormativeDocumentVersion } from '../domain/model/normative-document-version';
 import { RequiredDocument } from '../domain/model/required-document';
 import { EvidenceGateway } from './evidence.gateway';
 import {
@@ -100,6 +101,10 @@ export class DocumentEvidenceStore {
 
   downloadNormativeDocument(documentId: string): Observable<DownloadedNormativeDocument> {
     return this.normativeDocumentGateway.downloadDocumentFile(documentId);
+  }
+
+  listNormativeDocumentVersions(documentId: string): Observable<NormativeDocumentVersion[]> {
+    return this.normativeDocumentGateway.listDocumentVersions(documentId);
   }
 
   createRequiredDocument(

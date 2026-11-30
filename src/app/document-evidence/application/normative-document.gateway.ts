@@ -1,5 +1,6 @@
 import { Observable } from 'rxjs';
 import { NormativeDocument } from '../domain/model/normative-document';
+import { NormativeDocumentVersion } from '../domain/model/normative-document-version';
 
 export interface DownloadedNormativeDocument {
   file: Blob;
@@ -14,5 +15,6 @@ export abstract class NormativeDocumentGateway {
     file: File,
     uploadedByUserId: string,
   ): Observable<NormativeDocument>;
+  abstract listDocumentVersions(documentId: string): Observable<NormativeDocumentVersion[]>;
   abstract downloadDocumentFile(documentId: string): Observable<DownloadedNormativeDocument>;
 }
