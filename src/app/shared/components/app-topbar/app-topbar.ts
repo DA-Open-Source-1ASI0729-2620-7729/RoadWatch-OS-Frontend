@@ -1,8 +1,9 @@
 import { Component, input } from '@angular/core';
-import { TranslateService } from '@ngx-translate/core';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-topbar',
+  imports: [TranslatePipe],
   styleUrl: './app-topbar.css',
   templateUrl: './app-topbar.html',
 })

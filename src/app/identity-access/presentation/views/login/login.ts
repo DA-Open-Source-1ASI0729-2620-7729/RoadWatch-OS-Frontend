@@ -1,15 +1,18 @@
 import { Component, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { AuthStore } from '../../../application/auth.store';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-login',
+  imports: [TranslatePipe],
   styleUrl: './login.css',
   templateUrl: './login.html',
 })
 export class Login {
   protected readonly store = inject(AuthStore);
   private readonly router = inject(Router);
+  protected readonly translate = inject(TranslateService);
   protected readonly email = signal('');
   protected readonly password = signal('');
 

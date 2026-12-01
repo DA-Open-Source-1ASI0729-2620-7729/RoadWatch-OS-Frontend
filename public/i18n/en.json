@@ -9,7 +9,13 @@
   "auth": {
     "signIn": "Sign in",
     "email": "Email address",
-    "password": "Password"
+    "password": "Password",
+    "eyebrow": "ENVIRONMENTAL MONITORING",
+    "headline": "Detect deviations before the fine.",
+    "description": "Manage projects, evidence, and environmental compliance in one place.",
+    "prompt": "Sign in with your corporate email.",
+    "loading": "Signing in...",
+    "submit": "Sign in"
   },
   "navigation": {
     "projects": "Projects",
@@ -17,5 +23,35 @@
     "incidents": "Incidents",
     "evidence": "Evidence and documents",
     "reports": "Project reports"
-  }
+  },
+  "OPERACIÓN": "OPERATIONS",
+  "FISCALIZACIÓN": "OVERSIGHT",
+  "ORGANIZACIÓN": "ORGANIZATION",
+  "NAVEGACIÓN": "NAVIGATION",
+  "Proyectos": "Projects",
+  "Monitoreo": "Monitoring",
+  "Incidencias": "Incidents",
+  "Evidencias y documentos": "Evidence and documents",
+  "Reportes de proyecto": "Project reports",
+  "Portafolio": "Portfolio",
+  "Historial de mediciones": "Measurement history",
+  "Incidencias críticas": "Critical incidents",
+  "Documentos normativos": "Regulatory documents",
+  "Reportes de auditoría": "Audit reports",
+  "Cumplimiento": "Compliance",
+  "Suscripción": "Subscription",
+  "Planes": "Plans",
+  "Plataforma de gestión ambiental": "Environmental management platform",
+  "Administrador": "Administrator",
+  "Gerente": "Manager",
+  "Auditor": "Auditor",
+  "Responsable ambiental": "Environmental officer",
+  "Sesión no iniciada": "Not signed in",
+  "No se pudo iniciar sesión. Inténtalo nuevamente.": "Could not sign in. Please try again.",
+  "No se pudo conectar con el servidor. Verifica tu conexión e inténtalo nuevamente.": "Could not connect to the server. Check your connection and try again.",
+  "No se pudo procesar la solicitud de inicio de sesión.": "Could not process the sign-in request.",
+  "Correo o contraseña inválidos.": "Invalid email or password.",
+  "No tienes autorización para acceder.": "You are not authorized to access this.",
+  "Demasiados intentos. Inténtalo más tarde.": "Too many attempts. Please try again later.",
+  "El servidor presenta problemas temporales. Inténtalo más tarde.": "The server is temporarily unavailable. Please try again later."
 }

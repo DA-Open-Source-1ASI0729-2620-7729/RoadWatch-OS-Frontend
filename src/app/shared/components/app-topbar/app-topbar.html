@@ -1,9 +1,13 @@
 <header>
-  <div class="breadcrumb">{{ breadcrumb() }}</div>
+  <div class="breadcrumb">
+    @for (part of breadcrumb().split(' › '); track $index; let last = $last) {
+      {{ part | translate }}@if (!last) { › }
+    }
+  </div>
   <label
     ><span class="material-symbols-outlined">search</span
-    ><input placeholder="Buscar proyecto, nodo o incidencia..." /></label
-  ><div class="language-selector" aria-label="Selector de idioma">
+    ><input [placeholder]="'common.search' | translate" /></label
+  ><div class="language-selector" [attr.aria-label]="'common.language' | translate">
     @for (language of languages; track language) {
       <button
         type="button"
@@ -16,7 +20,7 @@
       </button>
     }
   </div>
-  <button aria-label="Notificaciones">
+  <button [attr.aria-label]="'common.notifications' | translate">
     <span class="material-symbols-outlined">notifications</span><b>3</b></button
-  ><button aria-label="Ayuda"><span class="material-symbols-outlined">help</span></button>
+  ><button [attr.aria-label]="'common.help' | translate"><span class="material-symbols-outlined">help</span></button>
 </header>

@@ -1,34 +1,35 @@
 <main>
   <section>
     <img src="/brand/RoadWatchLogo.jpeg" alt="RoadWatch OS" />
-    <p class="eyebrow">MONITOREO AMBIENTAL</p>
-    <h1>Detecta la desviación antes de la multa.</h1>
-    <p>Gestiona proyectos, evidencias y cumplimiento ambiental desde un solo lugar.</p>
+    <p class="eyebrow">{{ 'auth.eyebrow' | translate }}</p>
+    <h1>{{ 'auth.headline' | translate }}</h1>
+    <p>{{ 'auth.description' | translate }}</p>
   </section>
 
   <form (submit)="$event.preventDefault(); submit()">
-    <h2>Iniciar sesión</h2>
-    <p>Ingresa con tu correo corporativo.</p>
+    <div><button type="button" (click)="translate.use('es')">ES</button> <button type="button" (click)="translate.use('en')">EN</button></div>
+    <h2>{{ 'auth.signIn' | translate }}</h2>
+    <p>{{ 'auth.prompt' | translate }}</p>
 
     <label
-      >Correo electrónico<input
+      >{{ 'auth.email' | translate }}<input
         type="email"
         required
         [value]="email()"
         (input)="email.set($any($event.target).value)"
     /></label>
     <label
-      >Contraseña<input
+      >{{ 'auth.password' | translate }}<input
         type="password"
         required
         [value]="password()"
         (input)="password.set($any($event.target).value)"
     /></label>
     @if (store.error()) {
-      <small class="error">{{ store.error() }}</small>
+      <small class="error">{{ store.error() | translate }}</small>
     }
     <button [disabled]="store.loading()">
-      {{ store.loading() ? 'Ingresando...' : 'Ingresar' }}
+      {{ (store.loading() ? 'auth.loading' : 'auth.submit') | translate }}
     </button>
   </form>
 </main>

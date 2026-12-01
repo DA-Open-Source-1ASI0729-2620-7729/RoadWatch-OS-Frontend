@@ -9,7 +9,13 @@
   "auth": {
     "signIn": "Iniciar sesión",
     "email": "Correo electrónico",
-    "password": "Contraseña"
+    "password": "Contraseña",
+    "eyebrow": "MONITOREO AMBIENTAL",
+    "headline": "Detecta la desviación antes de la multa.",
+    "description": "Gestiona proyectos, evidencias y cumplimiento ambiental desde un solo lugar.",
+    "prompt": "Ingresa con tu correo corporativo.",
+    "loading": "Ingresando...",
+    "submit": "Ingresar"
   },
   "navigation": {
     "projects": "Proyectos",
@@ -17,5 +23,35 @@
     "incidents": "Incidencias",
     "evidence": "Evidencias y documentos",
     "reports": "Reportes de proyecto"
-  }
+  },
+  "OPERACIÓN": "OPERACIÓN",
+  "FISCALIZACIÓN": "FISCALIZACIÓN",
+  "ORGANIZACIÓN": "ORGANIZACIÓN",
+  "NAVEGACIÓN": "NAVEGACIÓN",
+  "Proyectos": "Proyectos",
+  "Monitoreo": "Monitoreo",
+  "Incidencias": "Incidencias",
+  "Evidencias y documentos": "Evidencias y documentos",
+  "Reportes de proyecto": "Reportes de proyecto",
+  "Portafolio": "Portafolio",
+  "Historial de mediciones": "Historial de mediciones",
+  "Incidencias críticas": "Incidencias críticas",
+  "Documentos normativos": "Documentos normativos",
+  "Reportes de auditoría": "Reportes de auditoría",
+  "Cumplimiento": "Cumplimiento",
+  "Suscripción": "Suscripción",
+  "Planes": "Planes",
+  "Plataforma de gestión ambiental": "Plataforma de gestión ambiental",
+  "Administrador": "Administrador",
+  "Gerente": "Gerente",
+  "Auditor": "Auditor",
+  "Responsable ambiental": "Responsable ambiental",
+  "Sesión no iniciada": "Sesión no iniciada",
+  "No se pudo iniciar sesión. Inténtalo nuevamente.": "No se pudo iniciar sesión. Inténtalo nuevamente.",
+  "No se pudo conectar con el servidor. Verifica tu conexión e inténtalo nuevamente.": "No se pudo conectar con el servidor. Verifica tu conexión e inténtalo nuevamente.",
+  "No se pudo procesar la solicitud de inicio de sesión.": "No se pudo procesar la solicitud de inicio de sesión.",
+  "Correo o contraseña inválidos.": "Correo o contraseña inválidos.",
+  "No tienes autorización para acceder.": "No tienes autorización para acceder.",
+  "Demasiados intentos. Inténtalo más tarde.": "Demasiados intentos. Inténtalo más tarde.",
+  "El servidor presenta problemas temporales. Inténtalo más tarde.": "El servidor presenta problemas temporales. Inténtalo más tarde."
 }
