@@ -14,13 +14,13 @@ import { IncidentStore } from '../../application/incident.store';
     breadcrumb="Fiscalización › Incidencias críticas"
     ><div class="page">
       <h1>{{ 'modules.text49' | translate }}</h1>
-      <p>Consulta de incidencias que requieren revisión prioritaria.</p>
+      <p>{{ 'feedback.criticalIncidentsDescription' | translate }}</p>
       <section>
         <table>
           <thead>
             <tr>
-              <th>CÓDIGO</th>
-              <th>MEDICIÓN</th>
+              <th>{{ 'feedback.code' | translate }}</th>
+              <th>{{ 'feedback.measurement' | translate }}</th>
               <th>{{ 'modules.text20' | translate }}</th>
               <th>{{ 'modules.text26' | translate }}</th>
               <th></th>
@@ -33,15 +33,15 @@ import { IncidentStore } from '../../application/incident.store';
                   <strong>{{ item.id }}</strong>
                 </td>
                 <td>#{{ item.measurementId }}</td>
-                <td>{{ item.severity }}</td>
+                <td>{{ item.severity | translate }}</td>
                 <td>
-                  <span>{{ item.status }}</span>
+                  <span>{{ item.status | translate }}</span>
                 </td>
                 <td><a [routerLink]="['/incidents', item.id]">{{ 'modules.text16' | translate }}</a></td>
               </tr>
             } @empty {
               <tr>
-              <td colspan="5">No hay incidencias críticas.</td>
+              <td colspan="5">{{ 'feedback.noCriticalIncidents' | translate }}</td>
               </tr>
             }
           </tbody>

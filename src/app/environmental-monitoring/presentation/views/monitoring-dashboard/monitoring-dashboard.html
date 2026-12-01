@@ -59,7 +59,7 @@
                     class="status"
                     [class.warning]="measurement.status === 'WARNING'"
                     [class.danger]="measurement.status === 'NON_COMPLIANT'"
-                    >{{ store.labelFor(measurement.status) }}</span
+                    >{{ store.labelFor(measurement.status) | translate }}</span
                   >
                 </td>
               </tr>
@@ -78,7 +78,7 @@
         <div class="alerts">
           @for (alert of store.alerts(); track alert.id) {
             <div [class.critical]="alert.status === 'NON_COMPLIANT'">
-              <span>{{ alert.status === 'NON_COMPLIANT' ? 'Crítico' : 'Advertencia' }}</span
+              <span>{{ (alert.status === 'NON_COMPLIANT' ? 'measurementStatus.NON_COMPLIANT' : 'measurementStatus.WARNING') | translate }}</span
               ><strong>{{ alert.indicatorName }} · {{ alert.monitoringPointId }}</strong>
               <p>{{ alert.message }}</p>
             </div>

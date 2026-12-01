@@ -1,4 +1,4 @@
-import { TranslatePipe } from '@ngx-translate/core';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { Component, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ReportsStore } from '../../../application/reports.store';
@@ -15,6 +15,7 @@ import { AppNavigation } from '../../../../app-navigation';
 export class ReportList {
   protected readonly navigation = inject(AppNavigation).items;
   protected readonly store = inject(ReportsStore);
+  private readonly translate = inject(TranslateService);
   protected readonly selectedReport = signal<AuditReport | null>(null);
   protected readonly notification = signal('');
   protected readonly exportingReportId = signal<string | null>(null);
@@ -37,7 +38,7 @@ export class ReportList {
     this.notification.set('');
     this.store.getReport(report.id).subscribe({
       next: (detail) => this.selectedReport.set(detail),
-      error: () => this.notification.set('No se pudo obtener el detalle del reporte.'),
+      error: () => this.notification.set('feedback.reportDetailError'),
     });
   }
 
@@ -51,7 +52,15 @@ export class ReportList {
   }
 
   protected statusLabel(status: AuditReportStatus): string {
-    return status === 'REQUESTED' ? 'Solicitado' : status === 'GENERATED' ? 'Generado' : 'Fallido';
+    return status === 'REQUESTED'
+      ? this.translate.instant('feedback.reportRequested')
+      : status === 'GENERATED'
+        ? this.translate.instant('feedback.reportGeneratedStatus')
+        : this.translate.instant('feedback.reportFailed');
+  }
+
+  protected statusFilterLabel(status: AuditReportStatus | 'Todos'): string {
+    return status === 'Todos' ? this.translate.instant('modules.text5') : this.statusLabel(status);
   }
 
   protected exportPdf(report: AuditReport): void {
@@ -67,11 +76,11 @@ export class ReportList {
         link.remove();
         URL.revokeObjectURL(url);
         this.exportingReportId.set(null);
-        this.notification.set(`PDF de ${report.id} descargado.`);
+        this.notification.set(this.translate.instant('feedback.reportDownloaded', { id: report.id }));
       },
       error: () => {
         this.exportingReportId.set(null);
-        this.notification.set('No se pudo exportar el PDF. Inténtalo nuevamente.');
+        this.notification.set('feedback.reportExportError');
       },
     });
   }

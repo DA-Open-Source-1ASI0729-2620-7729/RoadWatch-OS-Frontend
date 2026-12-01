@@ -66,7 +66,7 @@ export class PortafolioTarjetas implements OnInit {
     return v >= 80 ? '#23A277' : v >= 60 ? '#E5A93C' : '#D64545';
   }
   getSaludLabel(v: number): string {
-    return v >= 80 ? 'Óptimo' : v >= 60 ? 'Moderado' : 'Crítico';
+    return v >= 80 ? 'feedback.healthOptimal' : v >= 60 ? 'feedback.healthModerate' : 'modules.text130';
   }
   getEstadoLabel(e: string): string {
     return (

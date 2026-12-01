@@ -15,9 +15,9 @@
         <article [class]="kpi.tone">
           <span class="material-symbols-outlined">{{ kpi.icon }}</span>
           <div>
-            <p>{{ kpi.label }}</p>
+            <p>{{ kpi.labelKey | translate: kpi.labelParams }}</p>
             <strong>{{ kpi.value }}</strong
-            ><small>{{ kpi.detail }}</small>
+            ><small>{{ kpi.detailKey | translate: kpi.detailParams }}</small>
           </div>
         </article>
       }
@@ -25,11 +25,11 @@
         <article class="neutral">
           <span class="material-symbols-outlined">analytics</span>
           <div>
-            <p>Mediciones · proyecto #{{ summary.projectId }}</p>
+            <p>{{ 'feedback.measurementsProject' | translate: { id: summary.projectId } }}</p>
             <strong
               >{{ summary.compliantMeasurements }} /
               {{ summary.compliantMeasurements + summary.nonCompliantMeasurements }}</strong
-            ><small>{{ summary.compliancePercentage }}% en cumplimiento</small>
+            ><small>{{ 'feedback.compliancePercentage' | translate: { percentage: summary.compliancePercentage } }}</small>
           </div>
         </article>
       }
@@ -55,17 +55,17 @@
         </div>
         <div>
           <button [class.selected]="selectedFilter() === 'all'" (click)="selectFilter('all')">
-            Todos</button
+            {{ 'modules.text5' | translate }}</button
           ><button
             [class.selected]="selectedFilter() === 'pending'"
             (click)="selectFilter('pending')"
           >
-            Con pendientes</button
+            {{ 'modules.text133' | translate }}</button
           ><button
             [class.selected]="selectedFilter() === 'critical'"
             (click)="selectFilter('critical')"
           >
-            Críticos
+            {{ 'modules.text134' | translate }}
           </button>
         </div>
       </div>
@@ -101,7 +101,7 @@
                 <td>{{ project.openIncidents }}</td>
                 <td>
                   <span class="status" [class]="statusClass(project)">{{
-                    statusLabel(project)
+                    statusLabel(project) | translate
                   }}</span>
                 </td>
                 <td><button class="review" (click)="review(project)">{{ 'modules.text139' | translate }}</button></td>

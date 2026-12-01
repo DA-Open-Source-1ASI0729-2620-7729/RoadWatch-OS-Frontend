@@ -1,4 +1,4 @@
-import { TranslatePipe } from '@ngx-translate/core';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { ActivatedRoute, RouterLink } from '@angular/router';
@@ -20,11 +20,11 @@ import { DocumentEvidenceStore } from '../../../document-evidence/application/do
       @if (store.selectedIncident(); as incident) {
         <header>
           <div>
-            <span>INCIDENCIA {{ incident.id }}</span>
+            <span>{{ 'feedback.incidentLabel' | translate }} {{ incident.id }}</span>
             <h1>{{ incident.title }}</h1>
-            <p>Medición ambiental asociada: #{{ incident.measurementId }}</p>
+            <p>{{ 'feedback.associatedMeasurement' | translate: { id: incident.measurementId } }}</p>
           </div>
-          <b>{{ incident.status }}</b>
+          <b>{{ incident.status | translate }}</b>
         </header>
         <div class="grid">
           <section>
@@ -43,7 +43,7 @@ import { DocumentEvidenceStore } from '../../../document-evidence/application/do
             @if (canWrite()) {
               <div class="action-form">
                 <label>
-                  Acción de mitigación
+                  {{ 'extra.label37' | translate }}
                   <input [(ngModel)]="actionDescription" [placeholder]="'pendingI18n.describeAction' | translate" />
                 </label>
                 <button [disabled]="savingAction()" (click)="registerAction()">
@@ -79,7 +79,7 @@ import { DocumentEvidenceStore } from '../../../document-evidence/application/do
                 <p class="empty-evidence">{{ 'extra.label41' | translate }}</p>
               }
               @if (evidenceMessage()) {
-                <p class="action-message">{{ evidenceMessage() }}</p>
+                <p class="action-message">{{ evidenceMessage() | translate }}</p>
               }
               @if (incidentEvidence().length) {
                 <ul class="evidence-list">
@@ -94,7 +94,7 @@ import { DocumentEvidenceStore } from '../../../document-evidence/application/do
           </section>
           <aside>
             <h2>{{ 'extra.label43' | translate }}</h2>
-            <strong>{{ incident.severity }}</strong>
+            <strong>{{ incident.severity | translate }}</strong>
             <p>{{ 'extra.label44' | translate }}</p>
             <a routerLink="/documents/evidence">{{ 'extra.label45' | translate }}</a>
           </aside>
@@ -289,6 +289,7 @@ export class IncidentDetailComponent implements OnInit {
   protected readonly store = inject(IncidentStore);
   private readonly evidenceStore = inject(DocumentEvidenceStore);
   private readonly auth = inject(AuthStore);
+  private readonly translate = inject(TranslateService);
   protected readonly canWrite = computed(() =>
     this.auth.user()?.role?.permissions.some((permission) => permission.code === 'incidents.write'),
   );
@@ -346,11 +347,11 @@ export class IncidentDetailComponent implements OnInit {
     this.evidenceStore.uploadEvidence(file, uploadedByUserId, incident.id).subscribe({
       next: () => {
         this.savingEvidence.set(false);
-        this.evidenceMessage.set(`${file.name} fue adjuntada a esta incidencia.`);
+        this.evidenceMessage.set(this.translate.instant('feedback.evidenceAttached', { name: file.name }));
       },
       error: () => {
         this.savingEvidence.set(false);
-        this.evidenceMessage.set('No se pudo adjuntar la evidencia.');
+        this.evidenceMessage.set('feedback.evidenceAttachError');
       },
     });
   }

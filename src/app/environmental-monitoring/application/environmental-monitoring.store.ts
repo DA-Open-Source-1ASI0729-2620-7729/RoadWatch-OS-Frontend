@@ -43,6 +43,6 @@ export class EnvironmentalMonitoringStore {
     });
   }
   labelFor(status: MeasurementStatus): string {
-    return status === 'COMPLIANT' ? 'En rango' : status === 'WARNING' ? 'Advertencia' : 'Crítico';
+    return `measurementStatus.${status}`;
   }
 }

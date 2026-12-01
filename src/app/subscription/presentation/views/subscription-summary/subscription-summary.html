@@ -7,8 +7,8 @@
         <div>
           <small>{{ 'extra.label3' | translate }}</small>
           <h2>{{ subscription.plan.name }}</h2>
-          <span>{{ subscription.status === 'ACTIVE' ? 'Activa' : subscription.status }}</span>
-          <p>Actualizada el {{ subscription.updatedAt }}</p>
+          <span>{{ (subscription.status === 'ACTIVE' ? 'ACTIVE' : subscription.status) | translate }}</span>
+          <p>{{ 'feedback.subscriptionUpdatedAt' | translate: { date: subscription.updatedAt } }}</p>
           <a routerLink="/subscription/plans">{{ 'extra.label4' | translate }}</a>
         </div>
       </section>

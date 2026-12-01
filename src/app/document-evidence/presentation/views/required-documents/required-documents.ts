@@ -1,4 +1,4 @@
-import { TranslatePipe } from '@ngx-translate/core';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { Component, computed, inject, signal } from '@angular/core';
 import { AppShell } from '../../../../shared/layout/app-shell/app-shell';
 import { AppNavigation } from '../../../../app-navigation';
@@ -16,6 +16,7 @@ export class RequiredDocuments {
   protected readonly navigation = inject(AppNavigation).items;
   private readonly store = inject(DocumentEvidenceStore);
   private readonly auth = inject(AuthStore);
+  private readonly translate = inject(TranslateService);
   protected readonly filter = signal<'Todos' | 'Obligatorio'>('Todos');
   protected readonly projectId = signal('');
   protected readonly milestoneName = signal('');
@@ -56,9 +57,9 @@ export class RequiredDocuments {
           this.documentName.set('');
           this.dueDate.set('');
           this.mandatory.set(true);
-          this.notification.set('Documento requerido registrado correctamente.');
+          this.notification.set(this.translate.instant('feedback.requiredDocumentRegistered'));
         },
-        error: () => this.notification.set('No se pudo registrar el documento requerido.'),
+        error: () => this.notification.set(this.translate.instant('feedback.requiredDocumentRegisterError')),
       });
   }
 }

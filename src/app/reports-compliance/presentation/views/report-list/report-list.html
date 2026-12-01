@@ -6,7 +6,7 @@
         <p>{{ 'modules.text112' | translate }}</p>
       </div>
       <div class="heading-actions">
-        <button (click)="filtersOpen.set(!filtersOpen())">Filtrar: {{ statusFilter() }}</button
+        <button (click)="filtersOpen.set(!filtersOpen())">{{ 'feedback.filter' | translate }}: {{ statusFilterLabel(statusFilter()) }}</button
         ><a routerLink="/reports/audit">{{ 'modules.text124' | translate }}</a>
       </div>
     </div>
@@ -14,13 +14,13 @@
       <div class="filter-menu">
         @for (status of reportStatuses; track status) {
           <button [class.selected]="statusFilter() === status" (click)="setStatusFilter(status)">
-            {{ status === 'Todos' ? status : statusLabel(status) }}
+            {{ status === 'Todos' ? ('modules.text5' | translate) : statusLabel(status) }}
           </button>
         }
       </div>
     }
     @if (notification()) {
-      <p class="notice">{{ notification() }}</p>
+      <p class="notice">{{ notification() | translate }}</p>
     }
     <div class="card">
       @if (store.loading()) {
@@ -41,10 +41,10 @@
               <tr>
                 <td>
                   <strong>{{ report.projectName }}</strong
-                  ><small>Expediente {{ report.id }}</small>
+                  ><small>{{ 'modules.text120' | translate }} {{ report.id }}</small>
                 </td>
                 <td>{{ report.periodStart }} — {{ report.periodEnd }}</td>
-                <td>{{ report.issuedAt ?? 'Pendiente' }}</td>
+                <td>{{ report.issuedAt ?? ('pendingI18n.pending' | translate) }}</td>
                 <td>
                   <span [class]="report.status.toLowerCase()">{{ statusLabel(report.status) }}</span>
                 </td>
@@ -77,9 +77,9 @@
             (click)="exportPdf(report)"
           >
             @if (exportingReportId() === report.id) {
-              Preparando PDF...
+              {{ 'feedback.preparingPdf' | translate }}
             } @else {
-              Descargar PDF
+              {{ 'feedback.downloadPdf' | translate }}
             }
           </button>
         </aside>

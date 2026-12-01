@@ -3,7 +3,7 @@
     <h1>{{ 'modules.text63' | translate }}</h1>
     <p class="subtitle">{{ 'modules.text99' | translate }}</p>
     @if (notification()) {
-      <p class="notice">{{ notification() }}</p>
+      <p class="notice">{{ notification() | translate }}</p>
     }
     @if (canWrite()) {
       <section class="create card">
@@ -46,7 +46,7 @@
     <div class="filters">
       <button [class.active]="filter() === 'Todos'" (click)="setFilter('Todos')">{{ 'modules.text5' | translate }}</button
       ><button [class.active]="filter() === 'Obligatorio'" (click)="setFilter('Obligatorio')">
-        Obligatorios
+        {{ 'modules.text105' | translate }}
       </button>
     </div>
     <div class="card">
@@ -67,10 +67,10 @@
                 <strong>{{ document.name }}</strong>
               </td>
               <td>{{ document.milestone }}</td>
-              <td>{{ document.type }}</td>
-              <td>{{ document.dueDate }}</td>
+              <td>{{ document.type | translate }}</td>
+              <td>{{ document.dueDate | translate }}</td>
               <td>
-                <span [class.pending]="document.status === 'Obligatorio'">{{ document.status }}</span>
+                <span [class.pending]="document.status === 'Obligatorio'">{{ document.status | translate }}</span>
               </td>
             </tr>
           }

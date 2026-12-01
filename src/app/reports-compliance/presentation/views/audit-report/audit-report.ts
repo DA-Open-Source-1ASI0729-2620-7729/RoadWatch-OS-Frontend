@@ -73,7 +73,7 @@ export class AuditReport implements OnInit {
     };
 
     if (!request.projectId || !request.periodStart || !request.periodEnd || !request.sections.length) {
-      this.notification.set('Completa el proyecto, el periodo y al menos una sección.');
+      this.notification.set('feedback.reportRequired');
       return;
     }
 
@@ -93,17 +93,17 @@ export class AuditReport implements OnInit {
             link.click();
             URL.revokeObjectURL(url);
             this.loading.set(false);
-            this.notification.set('Expediente generado y descargado en formato PDF.');
+            this.notification.set('feedback.reportGenerated');
           },
           error: () => {
             this.loading.set(false);
-            this.notification.set('El expediente fue creado, pero no se pudo descargar el PDF.');
+            this.notification.set('feedback.reportCreatedDownloadError');
           },
         });
       },
       error: () => {
         this.loading.set(false);
-        this.notification.set('No se pudo generar el expediente. Inténtalo nuevamente.');
+        this.notification.set('feedback.reportGenerateError');
       },
     });
   }

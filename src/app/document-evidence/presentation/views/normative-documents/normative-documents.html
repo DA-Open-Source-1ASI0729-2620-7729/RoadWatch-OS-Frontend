@@ -2,7 +2,7 @@
   <section class="content">
     @if (notification()) {
       <div class="toast">
-        <span class="material-symbols-outlined">check_circle</span>{{ notification()
+        <span class="material-symbols-outlined">check_circle</span>{{ notification() | translate
         }}<button (click)="notification.set('')">×</button>
       </div>
     }
@@ -74,7 +74,7 @@
                   <td class="document-name">
                     <span class="material-symbols-outlined">description</span>{{ document.name }}
                   </td>
-                  <td>{{ document.type }}</td>
+                  <td>{{ document.type | translate }}</td>
                   <td>
                     <span class="version"
                       ><span class="material-symbols-outlined">history</span
@@ -124,7 +124,7 @@
                       <button
                         class="download"
                         (click)="download(document)"
-                        aria-label="Descargar documento"
+                        [attr.aria-label]="'modules.text98' | translate"
                       >
                         <span class="material-symbols-outlined">download</span>
                       </button>
@@ -168,7 +168,7 @@
           <dl>
             <div>
               <dt>{{ 'modules.text93' | translate }}</dt>
-              <dd>{{ document.type }}</dd>
+              <dd>{{ document.type | translate }}</dd>
             </div>
             <div>
               <dt>{{ 'modules.text4' | translate }}</dt>
@@ -187,7 +187,7 @@
             <h3>{{ 'modules.text96' | translate }}</h3>
             @for (version of selectedVersions(); track version.id) {
               <p>
-                <strong>v{{ version.versionNumber }}</strong> · {{ version.uploadedByName ?? 'Usuario no disponible' }} ·
+                <strong>v{{ version.versionNumber }}</strong> · {{ version.uploadedByName ?? ('feedback.userUnavailable' | translate) }} ·
                 {{ formatDate(version.uploadedAt) }}
               </p>
             } @empty {

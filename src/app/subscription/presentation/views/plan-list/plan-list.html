@@ -8,8 +8,8 @@
           <h2>{{ plan.name }}</h2>
           <p>{{ plan.description }}</p>
           <ul>
-            <li>Proyectos: {{ plan.maxProjects ?? 'Sin límite' }}</li>
-            <li>Usuarios: {{ plan.maxUsers ?? 'Sin límite' }}</li>
+            <li>{{ 'feedback.projectLimit' | translate }}: {{ plan.maxProjects ?? ('feedback.unlimited' | translate) }}</li>
+            <li>{{ 'feedback.userLimit' | translate }}: {{ plan.maxUsers ?? ('feedback.unlimited' | translate) }}</li>
           </ul>
           <button
             [disabled]="
@@ -22,15 +22,15 @@
             (click)="select(plan)"
           >
             @if (store.subscription()?.plan.id === plan.id) {
-              Plan actual
+              {{ 'feedback.currentPlan' | translate }}
             } @else if (store.changing()) {
-              Cambiando plan...
+              {{ 'feedback.changingPlan' | translate }}
             } @else if (!store.subscription()) {
-              Suscripción no disponible
+              {{ 'feedback.subscriptionUnavailable' | translate }}
             } @else if (canChangePlan()) {
-              Cambiar a este plan
+              {{ 'feedback.changeToPlan' | translate }}
             } @else {
-              Solo administradores pueden cambiar el plan
+              {{ 'feedback.onlyAdministratorsChangePlan' | translate }}
             }
           </button>
         </article>

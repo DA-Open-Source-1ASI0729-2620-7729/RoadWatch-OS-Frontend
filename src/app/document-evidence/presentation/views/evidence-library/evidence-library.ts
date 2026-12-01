@@ -1,4 +1,4 @@
-import { TranslatePipe } from '@ngx-translate/core';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
@@ -21,6 +21,7 @@ export class EvidenceLibrary implements OnInit {
   private readonly store = inject(DocumentEvidenceStore);
   private readonly auth = inject(AuthStore);
   private readonly incidentGateway = inject(IncidentGateway);
+  private readonly translate = inject(TranslateService);
   protected readonly notification = signal('');
   protected readonly evidence = computed(() => this.store.evidence().map(toEvidenceViewModel));
   protected readonly incidents = signal<EnvironmentalIncident[]>([]);
@@ -41,8 +42,8 @@ export class EvidenceLibrary implements OnInit {
     const file = (event.target as HTMLInputElement).files?.[0];
     if (!file || !this.canWrite()) return;
     this.store.uploadEvidence(file, this.auth.user()?.id ?? '').subscribe({
-      next: () => this.notification.set(`Evidencia “${file.name}” registrada sin asociación.`),
-      error: () => this.notification.set('No se pudo registrar la evidencia.'),
+      next: () => this.notification.set(this.translate.instant('feedback.evidenceRegistered', { name: file.name })),
+      error: () => this.notification.set(this.translate.instant('feedback.evidenceRegisterError')),
     });
   }
 
@@ -61,14 +62,14 @@ export class EvidenceLibrary implements OnInit {
     this.store.associateEvidenceWithIncident(item.id, incidentId).subscribe({
       next: () => {
         this.associationDrafts.update((drafts) => ({ ...drafts, [item.id]: incidentId }));
-        this.notification.set(`${item.name} fue asociada a la incidencia #${incidentId}.`);
+        this.notification.set(this.translate.instant('feedback.evidenceAssociated', { name: item.name, incidentId }));
       },
-      error: () => this.notification.set('No se pudo asociar la evidencia a la incidencia.'),
+      error: () => this.notification.set(this.translate.instant('feedback.evidenceAssociationError')),
     });
   }
 
   protected download(item: EvidenceViewModel): void {
-    this.notification.set(`Preparando la descarga de ${item.name}.`);
+    this.notification.set(this.translate.instant('feedback.evidencePreparingDownload', { name: item.name }));
     this.store.downloadEvidence(item.id).subscribe({
       next: (file) => {
         const url = URL.createObjectURL(file);
@@ -79,9 +80,9 @@ export class EvidenceLibrary implements OnInit {
         link.click();
         link.remove();
         window.setTimeout(() => URL.revokeObjectURL(url), 100);
-        this.notification.set(`${item.name} fue descargado correctamente.`);
+        this.notification.set(this.translate.instant('feedback.evidenceDownloaded', { name: item.name }));
       },
-      error: () => this.notification.set('No se pudo descargar la evidencia.'),
+      error: () => this.notification.set(this.translate.instant('feedback.evidenceDownloadError')),
     });
   }
 }

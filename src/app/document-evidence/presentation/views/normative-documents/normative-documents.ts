@@ -1,4 +1,4 @@
-import { TranslatePipe } from '@ngx-translate/core';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { AppShell } from '../../../../shared/layout/app-shell/app-shell';
@@ -29,6 +29,7 @@ export class NormativeDocuments implements OnInit {
   private readonly store = inject(DocumentEvidenceStore);
   private readonly auth = inject(AuthStore);
   private readonly projectPortfolio = inject(ProjectPortfolioHttpService);
+  private readonly translate = inject(TranslateService);
   protected readonly selectedMilestone = signal('');
   protected readonly notification = signal('');
   protected readonly projects = signal<ProjectDashboardViewModel[]>([]);
@@ -146,8 +147,8 @@ export class NormativeDocuments implements OnInit {
       this.store
         .uploadNormativeDocumentVersion(document.sourceDocumentId, file, uploadedByUserId)
         .subscribe({
-        next: () => this.notification.set(`${document.name} fue cargado correctamente.`),
-        error: () => this.notification.set('No se pudo cargar la versión del documento.'),
+        next: () => this.notification.set(this.translate.instant('feedback.documentUploaded', { name: document.name })),
+        error: () => this.notification.set(this.translate.instant('feedback.documentUploadError')),
       });
       return;
     }
@@ -155,8 +156,8 @@ export class NormativeDocuments implements OnInit {
     this.store
       .uploadRequiredNormativeDocument(document.projectId, document.name, file, uploadedByUserId)
       .subscribe({
-        next: () => this.notification.set(`${document.name} fue cargado correctamente.`),
-        error: () => this.notification.set('No se pudo registrar el documento.'),
+        next: () => this.notification.set(this.translate.instant('feedback.documentUploaded', { name: document.name })),
+        error: () => this.notification.set(this.translate.instant('feedback.documentRegisterError')),
       });
   }
   protected updateVersion(document: MilestoneDocumentViewModel, event: Event): void {
@@ -169,21 +170,21 @@ export class NormativeDocuments implements OnInit {
       .uploadNormativeDocumentVersion(documentId, file, uploadedByUserId)
       .subscribe({
         next: () => {
-          this.notification.set(`${document.name} fue actualizado correctamente.`);
+          this.notification.set(this.translate.instant('feedback.documentUpdated', { name: document.name }));
           if (this.selectedDocument()?.sourceDocumentId === documentId) {
             this.loadVersionHistory(documentId);
           }
         },
-        error: () => this.notification.set('No se pudo actualizar el documento.'),
+        error: () => this.notification.set(this.translate.instant('feedback.documentUpdateError')),
       });
   }
   protected download(document: NormativeDocumentViewModel): void {
     this.store.downloadNormativeDocument(document.id).subscribe({
       next: (download) => {
         this.saveFile(download.file, download.fileName);
-        this.notification.set(`${download.fileName} fue descargado correctamente.`);
+        this.notification.set(this.translate.instant('feedback.documentDownloaded', { name: download.fileName }));
       },
-      error: () => this.notification.set('No se pudo descargar el documento.'),
+      error: () => this.notification.set(this.translate.instant('feedback.documentDownloadError')),
     });
   }
   protected openDocument(document: MilestoneDocumentViewModel): void {
@@ -200,8 +201,8 @@ export class NormativeDocuments implements OnInit {
   protected closeMilestone(): void {
     this.notification.set(
       this.pendingCount()
-        ? 'Completa los documentos requeridos antes de cerrar este hito.'
-        : 'El hito está listo para cerrarse.',
+        ? this.translate.instant('feedback.milestonePendingDocuments')
+        : this.translate.instant('feedback.milestoneReady'),
     );
   }
   private saveFile(file: Blob, fileName: string): void {

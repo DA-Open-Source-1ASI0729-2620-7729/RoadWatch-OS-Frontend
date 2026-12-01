@@ -32,10 +32,10 @@ export class ComplianceSummary {
     project.criticalIncidents > 0 ? 'danger' : project.pendingDocuments > 0 ? 'warning' : 'success';
   protected readonly statusLabel = (project: ProjectReport): string =>
     project.criticalIncidents > 0
-      ? 'Crítico'
+      ? 'modules.text130'
       : project.pendingDocuments > 0
-        ? 'En observación'
-        : 'En norma';
+        ? 'modules.text129'
+        : 'modules.text128';
   protected readonly selectFilter = (filter: 'all' | 'pending' | 'critical'): void =>
     this.selectedFilter.set(filter);
   protected readonly review = (project: ProjectReport): void => {

@@ -50,7 +50,7 @@
               </td>
               <td>
                 @if (item.incidentId) {
-                  <span class="linked-incident">{{ item.relation }}</span>
+                  <span class="linked-incident">{{ 'feedback.incidentRelation' | translate: { id: item.incidentId } }}</span>
                 } @else if (canWrite()) {
                   <div class="association">
                     <select
@@ -67,13 +67,13 @@
                     }
                   </div>
                 } @else {
-                  Sin asociar
+                  {{ 'modules.text67' | translate }}
                 }
               </td>
-              <td>{{ item.type }}</td>
+              <td>{{ item.type | translate }}</td>
               <td>{{ item.author }}</td>
               <td>
-                <span [class.review]="item.status === 'En revisión'">{{ item.status }}</span>
+                <span [class.review]="item.status === 'En revisión'">{{ item.status | translate }}</span>
               </td>
               <td><button (click)="download(item)">{{ 'modules.text74' | translate }}</button></td>
             </tr>

@@ -25,8 +25,8 @@
           <strong>{{ item.name }}</strong
           ><span>{{ item.author }} · {{ item.createdAt }}</span>
           <div>
-            <small [class.review]="item.status === 'En revisión'">{{ item.status }}</small
-            ><button (click)="downloadRequested.emit(item)" aria-label="Descargar evidencia">
+            <small [class.review]="item.status === 'En revisión'">{{ item.status | translate }}</small
+            ><button (click)="downloadRequested.emit(item)" [attr.aria-label]="'modules.text74' | translate">
               <span class="material-symbols-outlined">download</span>
             </button>
           </div>

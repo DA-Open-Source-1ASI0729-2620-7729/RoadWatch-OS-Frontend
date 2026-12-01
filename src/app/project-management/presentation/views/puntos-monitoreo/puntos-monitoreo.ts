@@ -11,7 +11,7 @@ import { AuthStore } from '../../../../identity-access/application/auth.store';
 
 @Component({
   selector: 'app-puntos-monitoreo',
-  imports: [TranslatePipe,FormsModule, AppShell],
+  imports: [TranslatePipe, FormsModule, AppShell],
   template: `<app-shell [navigation]="navigation()" breadcrumb="Proyectos › Puntos de monitoreo"
     ><div class="page">
       <h1>{{ 'extra.label23' | translate }}</h1>
@@ -23,7 +23,7 @@ import { AuthStore } from '../../../../identity-access/application/auth.store';
             <p>{{ 'extra.label26' | translate }}</p>
           </div>
           <div class="form-grid">
-            <label>{{ 'extra.label27' | translate }}<input [(ngModel)]="name" placeholder="Ej. Estación ambiental norte" /></label>
+            <label>{{ 'extra.label27' | translate }}<input [(ngModel)]="name" [placeholder]="'feedback.monitoringPointExample' | translate" /></label>
             <label>{{ 'extra.label28' | translate }}<input type="number" step="any" [(ngModel)]="latitude" /></label>
             <label>{{ 'extra.label29' | translate }}<input type="number" step="any" [(ngModel)]="longitude" /></label>
             <label
@@ -31,17 +31,17 @@ import { AuthStore } from '../../../../identity-access/application/auth.store';
                 <option value="">{{ 'extra.label31' | translate }}</option>
                 @for (threshold of environmentalStore.thresholds(); track threshold.id) {
                   <option [value]="threshold.id">
-                    {{ threshold.indicatorName }} · máximo {{ threshold.maximumLimit }} {{ threshold.unit }}
+                    {{ 'feedback.thresholdMaximum' | translate: { indicator: threshold.indicatorName, value: threshold.maximumLimit, unit: threshold.unit } }}
                   </option>
                 }
               </select></label
             >
           </div>
           @if (message()) {
-            <p class="message">{{ message() }}</p>
+            <p class="message">{{ message() | translate }}</p>
           }
           <button [disabled]="saving()" (click)="savePoint()">
-            {{ saving() ? 'Guardando...' : 'Agregar punto' }}
+            {{ (saving() ? 'projectForm.saving' : 'feedback.addMonitoringPoint') | translate }}
           </button>
         </section>
       }
@@ -50,7 +50,7 @@ import { AuthStore } from '../../../../identity-access/application/auth.store';
           <article>
             <strong>{{ point.id }} · {{ point.nombre }}</strong
             ><span>{{ point.progresiva }}</span
-            ><small>{{ point.descripcion || 'Sin descripción' }}</small>
+            ><small>{{ point.descripcion || ('feedback.noDescription' | translate) }}</small>
           </article>
         } @empty {
           <p>{{ 'extra.label32' | translate }}</p>
@@ -189,7 +189,7 @@ export class PuntosMonitoreo implements OnInit {
     const projectId = this.route.snapshot.paramMap.get('id');
     if (!projectId || !this.canWrite()) return;
     if (!this.name.trim() || this.latitude === null || this.longitude === null) {
-      this.message.set('Completa el nombre, la latitud y la longitud del punto.');
+      this.message.set('feedback.monitoringPointRequired');
       return;
     }
 
@@ -210,11 +210,11 @@ export class PuntosMonitoreo implements OnInit {
           this.longitude = null;
           this.normativeThresholdId = '';
           this.saving.set(false);
-          this.message.set('Punto de monitoreo registrado correctamente.');
+          this.message.set('feedback.monitoringPointSaved');
         },
         error: () => {
           this.saving.set(false);
-          this.message.set('No se pudo registrar el punto de monitoreo.');
+          this.message.set('feedback.monitoringPointError');
         },
       });
   }

@@ -2,7 +2,7 @@
   <section class="content">
     @if (notification()) {
       <div class="toast">
-        <span class="material-symbols-outlined">check_circle</span>{{ notification() }}
+        <span class="material-symbols-outlined">check_circle</span>{{ notification() | translate }}
       </div>
     }
     <div class="page-title">
@@ -87,12 +87,12 @@
           </div>
           @if (generated()) {
             <div class="paper-content">
-              <h2>{{ selectedProject()?.name ?? 'Proyecto' }}</h2>
+              <h2>{{ selectedProject()?.name ?? ('modules.text11' | translate) }}</h2>
               <p>{{ periodStart() }} — {{ periodEnd() }}</p>
               <div class="paper-rule"></div>
-              <p>{{ selectedCount() }} secciones incluidas</p>
+              <p>{{ 'feedback.includedSections' | translate: { count: selectedCount() } }}</p>
               @if (generatedReport(); as report) {
-                <p>{{ report.id }} · {{ report.status }}</p>
+                <p>{{ report.id }} · {{ report.status | translate }}</p>
               }
               <div class="paper-lines"><i></i><i></i><i></i><i></i></div>
             </div>

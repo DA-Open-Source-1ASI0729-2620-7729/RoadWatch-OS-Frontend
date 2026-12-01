@@ -15,10 +15,10 @@
           <input matInput [(ngModel)]="searchQuery" [placeholder]="'pendingI18n.projectSearchShort' | translate" />
         </mat-form-field>
         <div class="view-toggle">
-          <button mat-icon-button class="toggle-active" matTooltip="Tarjetas">
+          <button mat-icon-button class="toggle-active" [matTooltip]="'feedback.cardsView' | translate">
             <mat-icon>grid_view</mat-icon>
           </button>
-          <button mat-icon-button routerLink="/projects" matTooltip="Lista">
+          <button mat-icon-button routerLink="/projects" [matTooltip]="'feedback.listView' | translate">
             <mat-icon>view_list</mat-icon>
           </button>
         </div>
@@ -72,7 +72,7 @@
             <div>
               <p class="salud-label">{{ 'modules.text13' | translate }}</p>
               <span [style.color]="getSaludColor(p.saludAmbiental)" style="font-weight: 600">
-                {{ getSaludLabel(p.saludAmbiental) }}
+                {{ getSaludLabel(p.saludAmbiental) | translate }}
               </span>
             </div>
           </div>

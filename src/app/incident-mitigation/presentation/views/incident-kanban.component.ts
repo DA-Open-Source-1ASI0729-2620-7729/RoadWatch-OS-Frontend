@@ -76,11 +76,11 @@ import { ProjectDashboardViewModel } from '../../../project-management/presentat
                     ><div>
                       <small>{{ incident.id }}</small
                       ><b [class.critical]="incident.severity === 'CRITICAL'">{{
-                        incident.severity
+                        incident.severity | translate
                       }}</b>
                     </div>
                     <h3>{{ incident.title }}</h3>
-                    <p>Medición asociada: #{{ incident.measurementId }}</p>
+                    <p>{{ 'feedback.associatedMeasurement' | translate: { id: incident.measurementId } }}</p>
                     <footer>
                       <span>{{ 'modules.text58' | translate }}</span><span>{{ incident.updatedAt | date: 'dd/MM HH:mm' }}</span>
                     </footer></a

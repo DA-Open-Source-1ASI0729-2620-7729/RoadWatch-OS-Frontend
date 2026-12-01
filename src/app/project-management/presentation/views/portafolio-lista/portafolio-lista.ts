@@ -4,7 +4,7 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { MatTableModule, MatTableDataSource } from '@angular/material/table';
 import { MatSortModule, MatSort } from '@angular/material/sort';
-import { MatPaginatorModule, MatPaginator } from '@angular/material/paginator';
+import { MatPaginatorModule, MatPaginator, MatPaginatorIntl } from '@angular/material/paginator';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
@@ -18,10 +18,12 @@ import { ProjectPortfolioHttpService } from '../../../infrastructure/project-por
 import { AppShell } from '../../../../shared/layout/app-shell/app-shell';
 import { AppNavigation } from '../../../../app-navigation';
 import { AuthStore } from '../../../../identity-access/application/auth.store';
+import { TranslatePaginatorIntl } from '../../../../shared/translate-paginator-intl';
 
 @Component({
   selector: 'app-portafolio-lista',
   standalone: true,
+  providers: [{ provide: MatPaginatorIntl, useClass: TranslatePaginatorIntl }],
   imports: [TranslatePipe,
     CommonModule,
     FormsModule,
@@ -106,7 +108,7 @@ export class PortafolioLista implements OnInit, AfterViewInit {
   }
 
   getSaludLabel(v: number): string {
-    return v >= 80 ? 'Óptimo' : v >= 60 ? 'Moderado' : 'Crítico';
+    return v >= 80 ? 'feedback.healthOptimal' : v >= 60 ? 'feedback.healthModerate' : 'modules.text130';
   }
 
   getEstadoLabel(e: string): string {
