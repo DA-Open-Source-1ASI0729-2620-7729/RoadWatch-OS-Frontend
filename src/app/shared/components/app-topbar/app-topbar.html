@@ -3,7 +3,20 @@
   <label
     ><span class="material-symbols-outlined">search</span
     ><input placeholder="Buscar proyecto, nodo o incidencia..." /></label
-  ><button aria-label="Notificaciones">
+  ><div class="language-selector" aria-label="Selector de idioma">
+    @for (language of languages; track language) {
+      <button
+        type="button"
+        class="language-option"
+        [class.active]="currentLang === language"
+        [attr.aria-label]="language"
+        (click)="useLanguage(language)"
+      >
+        {{ language.toUpperCase() }}
+      </button>
+    }
+  </div>
+  <button aria-label="Notificaciones">
     <span class="material-symbols-outlined">notifications</span><b>3</b></button
   ><button aria-label="Ayuda"><span class="material-symbols-outlined">help</span></button>
 </header>

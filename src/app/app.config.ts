@@ -6,6 +6,8 @@ import {
 } from '@angular/core';
 import { provideHttpClient } from '@angular/common/http';
 import { provideRouter } from '@angular/router';
+import { provideTranslateService } from '@ngx-translate/core';
+import { provideTranslateHttpLoader } from '@ngx-translate/http-loader';
 import { routes } from './app.routes';
 import { ProjectManagementGateway } from './project-management/application/project-management.gateway';
 import { ProjectManagementHttpAdapter } from './project-management/infrastructure/project-management-http.adapter';
@@ -52,6 +54,11 @@ export const appConfig: ApplicationConfig = {
     provideBrowserGlobalErrorListeners(),
     provideHttpClient(),
     provideRouter(routes),
+    provideTranslateService({
+      loader: provideTranslateHttpLoader({ prefix: './i18n/', suffix: '.json' }),
+      fallbackLang: 'es',
+      lang: 'es',
+    }),
     {
       provide: APP_SHELL_PROFILE,
       useFactory: () => {

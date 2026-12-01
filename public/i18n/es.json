@@ -1,0 +1,21 @@
+{
+  "common": {
+    "language": "Idioma",
+    "search": "Buscar proyecto, nodo o incidencia...",
+    "notifications": "Notificaciones",
+    "help": "Ayuda",
+    "logout": "Cerrar sesión"
+  },
+  "auth": {
+    "signIn": "Iniciar sesión",
+    "email": "Correo electrónico",
+    "password": "Contraseña"
+  },
+  "navigation": {
+    "projects": "Proyectos",
+    "monitoring": "Monitoreo",
+    "incidents": "Incidencias",
+    "evidence": "Evidencias y documentos",
+    "reports": "Reportes de proyecto"
+  }
+}

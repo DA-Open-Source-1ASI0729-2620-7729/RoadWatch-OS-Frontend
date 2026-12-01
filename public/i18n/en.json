@@ -1,0 +1,21 @@
+{
+  "common": {
+    "language": "Language",
+    "search": "Search project, node or incident...",
+    "notifications": "Notifications",
+    "help": "Help",
+    "logout": "Sign out"
+  },
+  "auth": {
+    "signIn": "Sign in",
+    "email": "Email address",
+    "password": "Password"
+  },
+  "navigation": {
+    "projects": "Projects",
+    "monitoring": "Monitoring",
+    "incidents": "Incidents",
+    "evidence": "Evidence and documents",
+    "reports": "Project reports"
+  }
+}
