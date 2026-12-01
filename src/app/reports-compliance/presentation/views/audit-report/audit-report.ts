@@ -1,3 +1,4 @@
+import { TranslatePipe } from '@ngx-translate/core';
 import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { AuditReport as AuditReportModel } from '../../../domain/model/audit-report';
 import { ReportExportRequest } from '../../../domain/model/report-export-request';
@@ -15,7 +16,7 @@ interface ReportSection {
 
 @Component({
   selector: 'app-audit-report',
-  imports: [AppShell],
+  imports: [TranslatePipe, AppShell],
   styleUrl: './audit-report.css',
   templateUrl: './audit-report.html',
 })

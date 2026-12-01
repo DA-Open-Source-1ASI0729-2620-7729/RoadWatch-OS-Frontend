@@ -2,15 +2,15 @@
   ><div class="page">
     <div class="title">
       <div>
-        <h1>Evidencias</h1>
-        <p>Archivos asociados a incidencias, proyectos y auditorías.</p>
+        <h1>{{ 'modules.text59' | translate }}</h1>
+        <p>{{ 'modules.text60' | translate }}</p>
       </div>
       @if (canWrite()) {
         <div class="actions">
-          <a class="requirements-link" routerLink="/documents/normative">Documentos normativos</a>
-          <a class="requirements-link" routerLink="/documents/required">Documentos requeridos</a>
+          <a class="requirements-link" routerLink="/documents/normative">{{ 'modules.text62' | translate }}</a>
+          <a class="requirements-link" routerLink="/documents/required">{{ 'modules.text63' | translate }}</a>
           <label class="upload"
-            >Subir evidencia<input
+            >{{ 'modules.text64' | translate }}<input
               type="file"
               accept="image/*,.pdf,.doc,.docx"
               (change)="upload($event)"
@@ -24,20 +24,20 @@
     <div class="summary">
       <article>
         <strong>{{ evidence().length }}</strong
-        ><span>Evidencias registradas</span>
+        ><span>{{ 'modules.text66' | translate }}</span>
       </article>
-      <article><strong>{{ evidence().length - associatedEvidenceCount() }}</strong><span>Sin asociar</span></article>
-      <article><strong>{{ associatedEvidenceCount() }}</strong><span>Incidencias vinculadas</span></article>
+      <article><strong>{{ evidence().length - associatedEvidenceCount() }}</strong><span>{{ 'modules.text67' | translate }}</span></article>
+      <article><strong>{{ associatedEvidenceCount() }}</strong><span>{{ 'modules.text68' | translate }}</span></article>
     </div>
     <div class="card">
       <table>
         <thead>
           <tr>
-            <th>EVIDENCIA</th>
-            <th>ASOCIADA A</th>
-            <th>TIPO</th>
-            <th>SUBIDA POR</th>
-            <th>ESTADO</th>
+            <th>{{ 'modules.text69' | translate }}</th>
+            <th>{{ 'modules.text70' | translate }}</th>
+            <th>{{ 'modules.text71' | translate }}</th>
+            <th>{{ 'modules.text72' | translate }}</th>
+            <th>{{ 'modules.text26' | translate }}</th>
             <th></th>
           </tr>
         </thead>
@@ -57,13 +57,13 @@
                       [ngModel]="selectedIncidentId(item)"
                       (change)="setIncidentAssociation(item.id, $any($event.target).value)"
                     >
-                      <option value="">Sin asociar</option>
+                      <option value="">{{ 'modules.text67' | translate }}</option>
                       @for (incident of incidents(); track incident.id) {
                         <option [value]="incident.id">#{{ incident.id }} · {{ incident.title }}</option>
                       }
                     </select>
                     @if (selectedIncidentId(item) && selectedIncidentId(item) !== item.incidentId) {
-                      <button (click)="associateWithIncident(item)">Asociar</button>
+                      <button (click)="associateWithIncident(item)">{{ 'modules.text73' | translate }}</button>
                     }
                   </div>
                 } @else {
@@ -75,7 +75,7 @@
               <td>
                 <span [class.review]="item.status === 'En revisión'">{{ item.status }}</span>
               </td>
-              <td><button (click)="download(item)">Descargar</button></td>
+              <td><button (click)="download(item)">{{ 'modules.text74' | translate }}</button></td>
             </tr>
           }
         </tbody>

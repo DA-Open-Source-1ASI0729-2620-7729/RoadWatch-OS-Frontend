@@ -1,4 +1,5 @@
 import { Component, computed, inject, signal } from '@angular/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { AppNavigation } from '../../../../app-navigation';
 import { AppShell } from '../../../../shared/layout/app-shell/app-shell';
 import { AuthStore } from '../../../../identity-access/application/auth.store';
@@ -7,7 +8,7 @@ import { IndicatorType } from '../../../domain/model/indicator-type';
 
 @Component({
   selector: 'app-measurement-form',
-  imports: [AppShell],
+  imports: [AppShell, TranslatePipe],
   templateUrl: './measurement-form.html',
   styleUrl: './measurement-form.css',
 })

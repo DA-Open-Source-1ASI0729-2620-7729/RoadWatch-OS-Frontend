@@ -1,3 +1,4 @@
+import { TranslatePipe } from '@ngx-translate/core';
 import { Component, computed, inject, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { ProjectReport } from '../../../domain/model/project-report';
@@ -8,7 +9,7 @@ import { toEnvironmentalKpiViewModels } from '../../models/environmental-kpi-vie
 
 @Component({
   selector: 'app-compliance-summary',
-  imports: [RouterLink, AppShell],
+  imports: [TranslatePipe, RouterLink, AppShell],
   styleUrl: './compliance-summary.css',
   templateUrl: './compliance-summary.html',
 })

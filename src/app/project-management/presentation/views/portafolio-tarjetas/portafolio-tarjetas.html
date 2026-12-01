@@ -4,13 +4,13 @@
       <div class="header-title">
         <mat-icon class="header-icon">dashboard</mat-icon>
         <div>
-          <h1 class="page-title">Portafolio de Proyectos</h1>
+          <h1 class="page-title">{{ 'modules.text1' | translate }}</h1>
           <p class="page-subtitle">{{ proyectosFiltrados.length }} proyectos</p>
         </div>
       </div>
       <div class="header-actions">
         <mat-form-field appearance="outline" class="search-field">
-          <mat-label>Buscar</mat-label>
+          <mat-label>{{ 'modules.text3' | translate }}</mat-label>
           <mat-icon matPrefix>search</mat-icon>
           <input matInput [(ngModel)]="searchQuery" placeholder="Nombre, ubicación..." />
         </mat-form-field>
@@ -70,7 +70,7 @@
               </text>
             </svg>
             <div>
-              <p class="salud-label">Salud ambiental</p>
+              <p class="salud-label">{{ 'modules.text13' | translate }}</p>
               <span [style.color]="getSaludColor(p.saludAmbiental)" style="font-weight: 600">
                 {{ getSaludLabel(p.saludAmbiental) }}
               </span>
@@ -80,15 +80,15 @@
           <div class="metricas">
             <div class="metrica">
               <mat-icon>notifications_active</mat-icon><b>{{ p.alertasActivas }}</b
-              ><small>Alertas</small>
+              ><small>{{ 'modules.text14' | translate }}</small>
             </div>
             <div class="metrica">
               <mat-icon>report_problem</mat-icon><b>{{ p.incidentes }}</b
-              ><small>Incidentes</small>
+              ><small>{{ 'modules.text15' | translate }}</small>
             </div>
             <div class="metrica">
               <mat-icon>person</mat-icon><b>{{ p.supervisor.split(' ')[0] }}</b
-              ><small>Supervisor</small>
+              ><small>{{ 'modules.text12' | translate }}</small>
             </div>
           </div>
         </mat-card-content>

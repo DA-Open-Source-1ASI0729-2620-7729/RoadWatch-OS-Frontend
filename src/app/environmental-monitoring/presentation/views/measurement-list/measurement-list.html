@@ -2,13 +2,13 @@
   <div class="page">
     <div class="heading">
       <div>
-        <h1>Mediciones registradas</h1>
-        <p>Consulta operativa de lecturas ambientales recientes.</p>
+        <h1>{{ 'modules.text42' | translate }}</h1>
+        <p>{{ 'modules.text43' | translate }}</p>
       </div>
-      <a routerLink="/monitoring/measurements/new">Registrar medición</a>
+      <a routerLink="/monitoring/measurements/new">{{ 'modules.text44' | translate }}</a>
     </div>
     <div class="filters">
-      <button [class.active]="filter() === 'ALL'" (click)="filter.set('ALL')">Todas</button
+      <button [class.active]="filter() === 'ALL'" (click)="filter.set('ALL')">{{ 'modules.text6' | translate }}</button
       ><button [class.active]="filter() === 'COMPLIANT'" (click)="filter.set('COMPLIANT')">
         En rango</button
       ><button [class.active]="filter() === 'WARNING'" (click)="filter.set('WARNING')">
@@ -21,11 +21,11 @@
       <table>
         <thead>
           <tr>
-            <th>FECHA</th>
-            <th>PUNTO</th>
-            <th>INDICADOR</th>
-            <th>VALOR</th>
-            <th>ESTADO</th>
+            <th>{{ 'modules.text24' | translate }}</th>
+            <th>{{ 'modules.text22' | translate }}</th>
+            <th>{{ 'modules.text21' | translate }}</th>
+            <th>{{ 'modules.text25' | translate }}</th>
+            <th>{{ 'modules.text26' | translate }}</th>
           </tr>
         </thead>
         <tbody>
@@ -45,7 +45,7 @@
             </tr>
           } @empty {
             <tr>
-              <td colspan="5">No hay mediciones para este filtro.</td>
+              <td colspan="5">{{ 'modules.text45' | translate }}</td>
             </tr>
           }
         </tbody>
@@ -53,7 +53,7 @@
     </section>
     <p class="note">
       Listado operativo reciente. Para evolución temporal usa
-      <a routerLink="/monitoring/history">Historial ambiental</a>.
+      <a routerLink="/monitoring/history">{{ 'modules.text46' | translate }}</a>.
     </p>
   </div>
 </app-shell>

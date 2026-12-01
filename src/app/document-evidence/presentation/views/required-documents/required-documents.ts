@@ -1,3 +1,4 @@
+import { TranslatePipe } from '@ngx-translate/core';
 import { Component, computed, inject, signal } from '@angular/core';
 import { AppShell } from '../../../../shared/layout/app-shell/app-shell';
 import { AppNavigation } from '../../../../app-navigation';
@@ -7,7 +8,7 @@ import { toRequiredDocumentViewModel } from '../../models/document-view-models';
 
 @Component({
   selector: 'app-required-documents',
-  imports: [AppShell],
+  imports: [TranslatePipe, AppShell],
   styleUrl: './required-documents.css',
   templateUrl: './required-documents.html',
 })

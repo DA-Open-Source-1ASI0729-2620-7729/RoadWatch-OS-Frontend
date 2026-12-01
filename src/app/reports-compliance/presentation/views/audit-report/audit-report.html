@@ -6,7 +6,7 @@
       </div>
     }
     <div class="page-title">
-      <h1>Generar expediente de auditoría</h1>
+      <h1>{{ 'modules.text115' | translate }}</h1>
       <p>
         Consolida lecturas, incidencias y evidencias del periodo en un PDF con estructura normativa.
       </p>
@@ -16,11 +16,11 @@
         <div class="step">
           <span>1</span>
           <div>
-            <h2>Proyecto</h2>
+            <h2>{{ 'modules.text11' | translate }}</h2>
             <label class="select-control"
               ><span class="material-symbols-outlined">route</span
               ><select [value]="projectId()" (change)="projectId.set($any($event.target).value)">
-                <option value="" disabled>Selecciona un proyecto</option>
+                <option value="" disabled>{{ 'modules.text116' | translate }}</option>
                 @for (project of projects(); track project.id) {
                   <option [value]="project.id">{{ project.name }} · {{ project.location }}</option>
                 }
@@ -31,7 +31,7 @@
         <div class="step">
           <span>2</span>
           <div>
-            <h2>Periodo</h2>
+            <h2>{{ 'modules.text117' | translate }}</h2>
             <label class="select-control"
               ><span class="material-symbols-outlined">calendar_month</span
               ><input
@@ -47,7 +47,7 @@
         <div class="step content-step">
           <span>3</span>
           <div>
-            <h2>Contenido del expediente</h2>
+            <h2>{{ 'modules.text118' | translate }}</h2>
             @for (section of sections(); track section.id) {
               <label class="check-row"
                 ><input
@@ -80,10 +80,10 @@
         </button>
       </section>
       <section class="preview-card">
-        <div class="preview-label">Vista previa del PDF</div>
+        <div class="preview-label">{{ 'modules.text119' | translate }}</div>
         <div class="paper" [class.generated]="generated()">
           <div class="paper-head">
-            <span>RoadWatch OS</span><strong>Expediente de auditoría</strong>
+            <span>RoadWatch OS</span><strong>{{ 'modules.text120' | translate }}</strong>
           </div>
           @if (generated()) {
             <div class="paper-content">
@@ -98,7 +98,7 @@
             </div>
           } @else {
             <span class="material-symbols-outlined">description</span>
-            <p>Configura el contenido para previsualizar tu reporte.</p>
+            <p>{{ 'modules.text121' | translate }}</p>
           }
         </div>
       </section>

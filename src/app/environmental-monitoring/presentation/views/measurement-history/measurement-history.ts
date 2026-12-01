@@ -1,3 +1,4 @@
+import { TranslatePipe } from '@ngx-translate/core';
 import { Component, computed, inject, signal } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { AppNavigation } from '../../../../app-navigation';
@@ -7,7 +8,7 @@ import { IndicatorType } from '../../../domain/model/indicator-type';
 
 @Component({
   selector: 'app-measurement-history',
-  imports: [AppShell, DatePipe],
+  imports: [TranslatePipe, AppShell, DatePipe],
   templateUrl: './measurement-history.html',
   styleUrl: './measurement-history.css',
 })

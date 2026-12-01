@@ -1,3 +1,4 @@
+import { TranslatePipe } from '@ngx-translate/core';
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -17,7 +18,7 @@ import { AppNavigation } from '../../../../app-navigation';
 @Component({
   selector: 'app-portafolio-tarjetas',
   standalone: true,
-  imports: [
+  imports: [TranslatePipe,
     CommonModule,
     FormsModule,
     RouterModule,

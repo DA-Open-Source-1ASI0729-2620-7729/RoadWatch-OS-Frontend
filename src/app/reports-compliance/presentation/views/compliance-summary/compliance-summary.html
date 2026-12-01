@@ -2,10 +2,10 @@
   <section class="content">
     <div class="title">
       <div>
-        <h1>Resumen de cumplimiento</h1>
-        <p>Estado consolidado de requisitos ambientales, hallazgos y expedientes por proyecto.</p>
+        <h1>{{ 'modules.text122' | translate }}</h1>
+        <p>{{ 'modules.text123' | translate }}</p>
       </div>
-      <a routerLink="/reports/audit">Generar reporte</a>
+      <a routerLink="/reports/audit">{{ 'modules.text124' | translate }}</a>
     </div>
     @if (notification()) {
       <p class="notice">{{ notification() }}</p>
@@ -36,22 +36,22 @@
     </div>
     <section class="health">
       <div>
-        <h2>Salud ambiental del portafolio</h2>
-        <p>Porcentaje de requisitos dentro de norma en los proyectos supervisados.</p>
+        <h2>{{ 'modules.text125' | translate }}</h2>
+        <p>{{ 'modules.text126' | translate }}</p>
       </div>
       <div class="score">
-        <strong>{{ store.averageHealth() }}%</strong><span>salud global</span>
+        <strong>{{ store.averageHealth() }}%</strong><span>{{ 'modules.text127' | translate }}</span>
       </div>
       <div class="legend">
-        <span><i class="ok"></i>En norma</span><span><i class="warning"></i>En observación</span
-        ><span><i class="critical"></i>Crítico</span>
+        <span><i class="ok"></i>{{ 'modules.text128' | translate }}</span><span><i class="warning"></i>{{ 'modules.text129' | translate }}</span
+        ><span><i class="critical"></i>{{ 'modules.text130' | translate }}</span>
       </div>
     </section>
     <section class="table-card">
       <div class="table-head">
         <div>
-          <h2>Proyectos supervisados</h2>
-          <p>Prioriza los proyectos con documentos pendientes o hallazgos críticos.</p>
+          <h2>{{ 'modules.text131' | translate }}</h2>
+          <p>{{ 'modules.text132' | translate }}</p>
         </div>
         <div>
           <button [class.selected]="selectedFilter() === 'all'" (click)="selectFilter('all')">
@@ -73,11 +73,11 @@
         <table>
           <thead>
             <tr>
-              <th>PROYECTO</th>
-              <th>SALUD AMBIENTAL</th>
-              <th>DOCUMENTOS</th>
-              <th>HALLAZGOS ABIERTOS</th>
-              <th>ESTADO</th>
+              <th>{{ 'modules.text135' | translate }}</th>
+              <th>{{ 'modules.text136' | translate }}</th>
+              <th>{{ 'modules.text137' | translate }}</th>
+              <th>{{ 'modules.text138' | translate }}</th>
+              <th>{{ 'modules.text26' | translate }}</th>
               <th></th>
             </tr>
           </thead>
@@ -104,12 +104,12 @@
                     statusLabel(project)
                   }}</span>
                 </td>
-                <td><button class="review" (click)="review(project)">Revisar</button></td>
+                <td><button class="review" (click)="review(project)">{{ 'modules.text139' | translate }}</button></td>
               </tr>
             }
             @if (!filteredProjects().length) {
               <tr>
-                <td colspan="6" class="empty">No hay proyectos con este filtro.</td>
+                <td colspan="6" class="empty">{{ 'modules.text140' | translate }}</td>
               </tr>
             }
           </tbody>

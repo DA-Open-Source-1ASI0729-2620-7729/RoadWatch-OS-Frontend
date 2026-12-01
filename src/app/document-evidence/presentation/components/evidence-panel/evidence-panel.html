@@ -1,12 +1,12 @@
 <section class="evidence-panel">
   <div class="panel-heading">
     <div>
-      <h2>Evidencias</h2>
-      <p>Archivos asociados a la incidencia, auditoría o proyecto.</p>
+      <h2>{{ 'modules.text59' | translate }}</h2>
+      <p>{{ 'modules.text61' | translate }}</p>
     </div>
     @if (canUpload()) {
       <label class="upload"
-        ><span class="material-symbols-outlined">upload</span>Agregar evidencia<input
+        ><span class="material-symbols-outlined">upload</span>{{ 'modules.text65' | translate }}<input
           type="file"
           accept="image/*,.pdf,.doc,.docx"
           (change)="selectFile($event)"
@@ -33,7 +33,7 @@
         </div>
       </article>
     } @empty {
-      <p class="empty">Aún no hay evidencias registradas.</p>
+      <p class="empty">{{ 'modules.text75' | translate }}</p>
     }
   </div>
 </section>

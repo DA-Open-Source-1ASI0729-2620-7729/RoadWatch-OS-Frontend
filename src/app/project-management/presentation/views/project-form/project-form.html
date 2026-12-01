@@ -1,18 +1,18 @@
 <app-shell [navigation]="navigation()" breadcrumb="Operación › Nuevo proyecto">
   <div class="page">
-    <a routerLink="/projects" class="back">← Volver al portafolio</a>
-    <h1>Registrar proyecto</h1>
-    <p>Completa la información básica para incorporar un proyecto al portafolio.</p>
+    <a routerLink="/projects" class="back">{{ 'projectForm.back' | translate }}</a>
+    <h1>{{ 'projectForm.title' | translate }}</h1>
+    <p>{{ 'projectForm.description' | translate }}</p>
 
     <section>
-      <label>Nombre<input [(ngModel)]="name" /></label>
-      <label>Ubicación<input [(ngModel)]="location" /></label>
-      <label>Descripción<textarea [(ngModel)]="description" rows="4"></textarea></label>
+      <label>{{ 'projectForm.name' | translate }}<input [(ngModel)]="name" /></label>
+      <label>{{ 'projectForm.location' | translate }}<input [(ngModel)]="location" /></label>
+      <label>{{ 'projectForm.descriptionLabel' | translate }}<textarea [(ngModel)]="description" rows="4"></textarea></label>
       @if (message()) {
-        <p class="message">{{ message() }}</p>
+        <p class="message">{{ message() | translate }}</p>
       }
       <button [disabled]="saving()" (click)="save()">
-        {{ saving() ? 'Guardando...' : 'Registrar proyecto' }}
+        {{ (saving() ? 'projectForm.saving' : 'projectForm.title') | translate }}
       </button>
     </section>
   </div>

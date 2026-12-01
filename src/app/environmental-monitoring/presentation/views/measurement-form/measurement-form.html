@@ -1,18 +1,18 @@
 <app-shell [navigation]="navigation()" breadcrumb="Operación › Registrar medición">
   <div class="page">
-    <h1>Registrar medición manual</h1>
+    <h1>{{ 'measurementForm.title' | translate }}</h1>
     <p class="subtitle">
-      Registra una medición ambiental asociada a un punto existente del proyecto.
+      {{ 'measurementForm.description' | translate }}
     </p>
     @if (readOnly()) {
-      <p class="readonly">Perfil de consulta: no tienes permiso para registrar mediciones.</p>
+      <p class="readonly">{{ 'measurementForm.readOnly' | translate }}</p>
     }
     @if (saved()) {
-      <p class="success">Medición registrada.</p>
+      <p class="success">{{ 'measurementForm.saved' | translate }}</p>
     }
     <div class="layout">
       <section class="card">
-        <h2>Datos de la medición</h2>
+        <h2>{{ 'measurementForm.details' | translate }}</h2>
         <div class="indicator-grid">
           @for (item of store.thresholds(); track item.indicatorName) {
             <button
@@ -25,20 +25,20 @@
           }
         </div>
         <label
-          >Punto de monitoreo<input
+          >{{ 'measurementForm.point' | translate }}<input
             type="number"
             min="1"
             [value]="monitoringPointId()"
             [disabled]="readOnly()"
             (input)="monitoringPointId.set($any($event.target).value)" /></label
         ><label
-          >Valor medido<input
+          >{{ 'measurementForm.value' | translate }}<input
             type="number"
             [value]="value()"
             [disabled]="readOnly()"
             (input)="value.set($any($event.target).valueAsNumber)" /></label
         ><label
-          >Fecha y hora<input
+          >{{ 'measurementForm.date' | translate }}<input
             type="datetime-local"
             [value]="measuredAt()"
             [disabled]="readOnly()"
@@ -48,26 +48,26 @@
           [disabled]="readOnly() || !reference() || !monitoringPointId()"
           (click)="save()"
         >
-          Guardar medición
+          {{ 'measurementForm.save' | translate }}
         </button>
       </section>
       <aside class="card reference">
-        <h2>Referencia de evaluación</h2>
+        <h2>{{ 'measurementForm.reference' | translate }}</h2>
         @if (reference(); as item) {
           <strong>{{ item.indicatorName }} · {{ item.unit }}</strong>
           <p>{{ item.referenceLabel }}</p>
           <dl>
             <div>
-              <dt>Advertencia</dt>
+              <dt>{{ 'measurementForm.warning' | translate }}</dt>
               <dd>{{ item.warningLimit }} {{ item.unit }}</dd>
             </div>
             <div>
-              <dt>Máximo</dt>
+              <dt>{{ 'measurementForm.maximum' | translate }}</dt>
               <dd>{{ item.maximumLimit }} {{ item.unit }}</dd>
             </div>
           </dl>
         } @else {
-          <p>Cargando parámetros...</p>
+          <p>{{ 'measurementForm.loading' | translate }}</p>
         }
       </aside>
     </div>

@@ -1,3 +1,4 @@
+import { TranslatePipe } from '@ngx-translate/core';
 import { Component, input, output } from '@angular/core';
 
 export interface EvidenceItem {
@@ -11,6 +12,7 @@ export interface EvidenceItem {
 
 @Component({
   selector: 'app-evidence-panel',
+  imports: [TranslatePipe],
   styleUrl: './evidence-panel.css',
   templateUrl: './evidence-panel.html',
 })

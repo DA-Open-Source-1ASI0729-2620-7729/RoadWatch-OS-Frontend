@@ -2,12 +2,12 @@
   <div class="page">
     <div class="heading">
       <div>
-        <h1>Reportes emitidos</h1>
-        <p>Expedientes de auditoría y reportes por proyecto.</p>
+        <h1>{{ 'modules.text111' | translate }}</h1>
+        <p>{{ 'modules.text112' | translate }}</p>
       </div>
       <div class="heading-actions">
         <button (click)="filtersOpen.set(!filtersOpen())">Filtrar: {{ statusFilter() }}</button
-        ><a routerLink="/reports/audit">Generar reporte</a>
+        ><a routerLink="/reports/audit">{{ 'modules.text124' | translate }}</a>
       </div>
     </div>
     @if (filtersOpen()) {
@@ -31,8 +31,8 @@
             <tr>
               <th>REPORTE</th>
               <th>PERÍODO</th>
-              <th>EMITIDO</th>
-              <th>ESTADO</th>
+              <th>{{ 'modules.text113' | translate }}</th>
+              <th>{{ 'modules.text26' | translate }}</th>
               <th></th>
             </tr>
           </thead>
@@ -48,13 +48,13 @@
                 <td>
                   <span [class]="report.status.toLowerCase()">{{ statusLabel(report.status) }}</span>
                 </td>
-                <td><button (click)="open(report)">Ver detalle</button></td>
+                <td><button (click)="open(report)">{{ 'modules.text16' | translate }}</button></td>
               </tr>
             }
           </tbody>
         </table>
         @if (!filteredReports().length) {
-          <p class="empty">No hay reportes con este estado.</p>
+          <p class="empty">{{ 'modules.text114' | translate }}</p>
         }
       }
     </div>

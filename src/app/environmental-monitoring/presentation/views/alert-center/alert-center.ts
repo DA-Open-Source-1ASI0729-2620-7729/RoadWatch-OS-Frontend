@@ -1,3 +1,4 @@
+import { TranslatePipe } from '@ngx-translate/core';
 import { Component, computed, inject, signal } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { AppNavigation } from '../../../../app-navigation';
@@ -6,7 +7,7 @@ import { EnvironmentalMonitoringStore } from '../../../application/environmental
 
 @Component({
   selector: 'app-alert-center',
-  imports: [AppShell, DatePipe],
+  imports: [TranslatePipe, AppShell, DatePipe],
   templateUrl: './alert-center.html',
   styleUrl: './alert-center.css',
 })

@@ -1,3 +1,4 @@
+import { TranslatePipe } from '@ngx-translate/core';
 import { Component, OnInit, ViewChild, AfterViewInit, computed, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -21,7 +22,7 @@ import { AuthStore } from '../../../../identity-access/application/auth.store';
 @Component({
   selector: 'app-portafolio-lista',
   standalone: true,
-  imports: [
+  imports: [TranslatePipe,
     CommonModule,
     FormsModule,
     RouterModule,

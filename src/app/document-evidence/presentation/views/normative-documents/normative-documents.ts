@@ -1,3 +1,4 @@
+import { TranslatePipe } from '@ngx-translate/core';
 import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { AppShell } from '../../../../shared/layout/app-shell/app-shell';
@@ -19,7 +20,7 @@ interface MilestoneDocumentViewModel extends NormativeDocumentViewModel {
 
 @Component({
   selector: 'app-normative-documents',
-  imports: [RouterLink, RouterLinkActive, AppShell],
+  imports: [TranslatePipe, RouterLink, RouterLinkActive, AppShell],
   styleUrl: './normative-documents.css',
   templateUrl: './normative-documents.html',
 })

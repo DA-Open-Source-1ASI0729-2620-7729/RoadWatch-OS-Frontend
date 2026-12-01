@@ -8,17 +8,17 @@
     }
     <div class="page-title">
       <div>
-        <h1>Documentos normativos</h1>
-        <p>Instrumentos de gestión ambiental y documentos obligatorios por hito de auditoría.</p>
+        <h1>{{ 'modules.text62' | translate }}</h1>
+        <p>{{ 'modules.text76' | translate }}</p>
         <div class="module-links">
-          <a routerLink="/documents/normative" routerLinkActive="active">Normativos</a
-          ><a routerLink="/documents/evidence">Evidencias</a
-          ><a routerLink="/documents/required">Requeridos</a>
+          <a routerLink="/documents/normative" routerLinkActive="active">{{ 'modules.text77' | translate }}</a
+          ><a routerLink="/documents/evidence">{{ 'modules.text59' | translate }}</a
+          ><a routerLink="/documents/required">{{ 'modules.text78' | translate }}</a>
         </div>
       </div>
     </div>
     <label class="project-selector"
-      >Proyecto<select [value]="activeProjectId()" (change)="chooseProject($any($event.target).value)">
+      >{{ 'modules.text11' | translate }}<select [value]="activeProjectId()" (change)="chooseProject($any($event.target).value)">
         @for (project of projects(); track project.id) {
           <option [value]="project.id">{{ project.nombre }}</option>
         }
@@ -26,7 +26,7 @@
     >
     <div class="documents-layout">
       <section class="milestones card">
-        <h2>Hitos de auditoría</h2>
+        <h2>{{ 'modules.text79' | translate }}</h2>
         @for (milestone of milestones(); track milestone.name) {
           <button
             class="milestone"
@@ -61,12 +61,12 @@
           <table>
             <thead>
               <tr>
-                <th>DOCUMENTO</th>
-                <th>TIPO</th>
-                <th>VERSIÓN</th>
-                <th>SUBIDO POR</th>
-                <th>REQUERIDO</th>
-                <th>ESTADO</th>
+                <th>{{ 'modules.text80' | translate }}</th>
+                <th>{{ 'modules.text71' | translate }}</th>
+                <th>{{ 'modules.text81' | translate }}</th>
+                <th>{{ 'modules.text82' | translate }}</th>
+                <th>{{ 'modules.text83' | translate }}</th>
+                <th>{{ 'modules.text26' | translate }}</th>
                 <th></th>
               </tr>
             </thead>
@@ -98,7 +98,7 @@
                     >
                   </td>
                   <td>
-                    <button class="view-document" (click)="openDocument(document)">Ver</button>
+                    <button class="view-document" (click)="openDocument(document)">{{ 'modules.text84' | translate }}</button>
                     @if (document.status === 'Falta') {
                       @if (canWrite()) {
                         <input
@@ -108,9 +108,9 @@
                           accept=".pdf,.doc,.docx,.xlsx"
                           (change)="uploadMissing(document, $event)"
                         />
-                        <button class="small-action" (click)="missingFile.click()">Subir</button>
+                        <button class="small-action" (click)="missingFile.click()">{{ 'modules.text85' | translate }}</button>
                       } @else {
-                        <span class="read-only">Pendiente de carga</span>
+                        <span class="read-only">{{ 'modules.text86' | translate }}</span>
                       }
                     } @else {
                       @if (canWrite()) {
@@ -121,7 +121,7 @@
                           accept=".pdf,.doc,.docx,.xlsx"
                           (change)="updateVersion(document, $event)"
                         />
-                        <button class="small-action" (click)="updatedFile.click()">Actualizar</button>
+                        <button class="small-action" (click)="updatedFile.click()">{{ 'modules.text87' | translate }}</button>
                       }
                       <button
                         class="download"
@@ -140,8 +140,8 @@
         <div class="version-history">
           <span class="material-symbols-outlined">history</span>
           <div>
-            <strong>Versiones del documento seleccionado</strong>
-            <p>La versión actual se muestra en la tabla y las versiones previas se conservan.</p>
+            <strong>{{ 'modules.text88' | translate }}</strong>
+            <p>{{ 'modules.text89' | translate }}</p>
           </div>
         </div>
         <div class="card-footer">
@@ -156,7 +156,7 @@
         <aside class="document-detail" (click)="$event.stopPropagation()">
           <div class="detail-title">
             <div>
-              <span>DETALLE DEL DOCUMENTO</span>
+              <span>{{ 'modules.text91' | translate }}</span>
               <h2>{{ document.name }}</h2>
             </div>
             <button (click)="closeDocument()">
@@ -165,35 +165,35 @@
           </div>
           <div class="document-preview">
             <span class="material-symbols-outlined">description</span>
-            <p>Vista previa del archivo</p>
+            <p>{{ 'modules.text92' | translate }}</p>
           </div>
           <dl>
             <div>
-              <dt>Tipo</dt>
+              <dt>{{ 'modules.text93' | translate }}</dt>
               <dd>{{ document.type }}</dd>
             </div>
             <div>
-              <dt>Estado</dt>
+              <dt>{{ 'modules.text4' | translate }}</dt>
               <dd>{{ document.status }}</dd>
             </div>
             <div>
-              <dt>Versión actual</dt>
+              <dt>{{ 'modules.text94' | translate }}</dt>
               <dd>{{ document.version }}</dd>
             </div>
             <div>
-              <dt>Registrado por</dt>
+              <dt>{{ 'modules.text95' | translate }}</dt>
               <dd>{{ document.uploadedBy }}</dd>
             </div>
           </dl>
           <section class="detail-versions">
-            <h3>Historial de versiones</h3>
+            <h3>{{ 'modules.text96' | translate }}</h3>
             @for (version of selectedVersions(); track version.id) {
               <p>
                 <strong>v{{ version.versionNumber }}</strong> · {{ version.uploadedByName ?? 'Usuario no disponible' }} ·
                 {{ formatDate(version.uploadedAt) }}
               </p>
             } @empty {
-              <p>Aún no hay versiones registradas para este documento.</p>
+              <p>{{ 'modules.text97' | translate }}</p>
             }
           </section>
           @if (document.status === 'Cargado') {

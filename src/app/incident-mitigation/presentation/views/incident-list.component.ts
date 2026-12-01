@@ -1,3 +1,4 @@
+import { TranslatePipe } from '@ngx-translate/core';
 import { Component, computed, inject, OnInit } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { AppNavigation } from '../../../app-navigation';
@@ -7,12 +8,12 @@ import { IncidentStore } from '../../application/incident.store';
 @Component({
   selector: 'app-incident-list',
   standalone: true,
-  imports: [RouterLink, AppShell],
+  imports: [TranslatePipe, RouterLink, AppShell],
   template: `<app-shell
     [navigation]="navigation()"
     breadcrumb="Fiscalización › Incidencias críticas"
     ><div class="page">
-      <h1>Incidencias críticas</h1>
+      <h1>{{ 'modules.text49' | translate }}</h1>
       <p>Consulta de incidencias que requieren revisión prioritaria.</p>
       <section>
         <table>
@@ -20,8 +21,8 @@ import { IncidentStore } from '../../application/incident.store';
             <tr>
               <th>CÓDIGO</th>
               <th>MEDICIÓN</th>
-              <th>SEVERIDAD</th>
-              <th>ESTADO</th>
+              <th>{{ 'modules.text20' | translate }}</th>
+              <th>{{ 'modules.text26' | translate }}</th>
               <th></th>
             </tr>
           </thead>
@@ -36,7 +37,7 @@ import { IncidentStore } from '../../application/incident.store';
                 <td>
                   <span>{{ item.status }}</span>
                 </td>
-                <td><a [routerLink]="['/incidents', item.id]">Ver detalle</a></td>
+                <td><a [routerLink]="['/incidents', item.id]">{{ 'modules.text16' | translate }}</a></td>
               </tr>
             } @empty {
               <tr>

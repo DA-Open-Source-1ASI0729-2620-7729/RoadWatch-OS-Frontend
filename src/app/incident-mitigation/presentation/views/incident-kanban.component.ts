@@ -1,3 +1,4 @@
+import { TranslatePipe } from '@ngx-translate/core';
 import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { DragDropModule, CdkDragDrop } from '@angular/cdk/drag-drop';
@@ -20,40 +21,40 @@ import { ProjectDashboardViewModel } from '../../../project-management/presentat
 @Component({
   selector: 'app-incident-kanban',
   standalone: true,
-  imports: [CommonModule, DragDropModule, FormsModule, RouterLink, AppShell],
+  imports: [TranslatePipe, CommonModule, DragDropModule, FormsModule, RouterLink, AppShell],
   template: `<app-shell [navigation]="navigation()" breadcrumb="Operación › Incidencias"
     ><div class="page">
       <header>
         <div>
-          <h1>Incidencias ambientales</h1>
-          <p>Organiza el seguimiento y las acciones de mitigación.</p>
+          <h1>{{ 'modules.text47' | translate }}</h1>
+          <p>{{ 'modules.text48' | translate }}</p>
         </div>
-        <a routerLink="/incidents/list">Incidencias críticas</a>
+        <a routerLink="/incidents/list">{{ 'modules.text49' | translate }}</a>
       </header>
       <section class="filters">
         <label
-          >Proyecto<select [ngModel]="projectId() ?? ''" (ngModelChange)="selectProject($event)">
-            <option value="">Todos los proyectos</option>
+          >{{ 'modules.text11' | translate }}<select [ngModel]="projectId() ?? ''" (ngModelChange)="selectProject($event)">
+            <option value="">{{ 'modules.text50' | translate }}</option>
             @for (project of projects(); track project.id) {
               <option [value]="project.id">{{ project.nombre }}</option>
             }
           </select></label
         >
         <label
-          >Severidad<select
+          >{{ 'modules.text51' | translate }}<select
             [ngModel]="severityFilter()"
             (ngModelChange)="severityFilter.set($event)"
           >
-            <option value="ALL">Todas las severidades</option>
-            <option value="LOW">Baja</option>
-            <option value="MEDIUM">Media</option>
-            <option value="HIGH">Alta</option>
-            <option value="CRITICAL">Crítica</option>
+            <option value="ALL">{{ 'modules.text52' | translate }}</option>
+            <option value="LOW">{{ 'modules.text53' | translate }}</option>
+            <option value="MEDIUM">{{ 'modules.text54' | translate }}</option>
+            <option value="HIGH">{{ 'modules.text55' | translate }}</option>
+            <option value="CRITICAL">{{ 'modules.text56' | translate }}</option>
           </select></label
         >
       </section>
       @if (store.loading()) {
-        <p>Cargando incidencias...</p>
+        <p>{{ 'modules.text57' | translate }}</p>
       } @else {
         <section class="board" cdkDropListGroup>
           @for (column of columns; track column.status) {
@@ -81,7 +82,7 @@ import { ProjectDashboardViewModel } from '../../../project-management/presentat
                     <h3>{{ incident.title }}</h3>
                     <p>Medición asociada: #{{ incident.measurementId }}</p>
                     <footer>
-                      <span>Actualizada</span><span>{{ incident.updatedAt | date: 'dd/MM HH:mm' }}</span>
+                      <span>{{ 'modules.text58' | translate }}</span><span>{{ incident.updatedAt | date: 'dd/MM HH:mm' }}</span>
                     </footer></a
                   >
                 }

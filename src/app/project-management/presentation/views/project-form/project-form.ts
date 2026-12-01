@@ -1,5 +1,6 @@
 import { Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { TranslatePipe } from '@ngx-translate/core';
 import { Router, RouterLink } from '@angular/router';
 import { AppNavigation } from '../../../../app-navigation';
 import { AppShell } from '../../../../shared/layout/app-shell/app-shell';
@@ -7,7 +8,7 @@ import { ProjectManagementStore } from '../../../application/project-management.
 
 @Component({
   selector: 'app-project-form',
-  imports: [FormsModule, RouterLink, AppShell],
+  imports: [FormsModule, RouterLink, AppShell, TranslatePipe],
   templateUrl: './project-form.html',
   styleUrl: './project-form.css',
 })
@@ -24,7 +25,7 @@ export class ProjectForm {
 
   protected save(): void {
     if (!this.name.trim() || !this.location.trim()) {
-      this.message.set('Completa el nombre y la ubicación del proyecto.');
+      this.message.set('projectForm.required');
       return;
     }
 
@@ -34,7 +35,7 @@ export class ProjectForm {
       next: (project) => this.router.navigate(['/projects', project.id]),
       error: () => {
         this.saving.set(false);
-        this.message.set('No se pudo registrar el proyecto. Inténtalo nuevamente.');
+        this.message.set('projectForm.error');
       },
     });
   }

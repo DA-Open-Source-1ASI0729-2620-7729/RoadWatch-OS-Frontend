@@ -1,17 +1,17 @@
 <app-shell [navigation]="navigation()" breadcrumb="Fiscalización › Historial ambiental">
   <div class="page">
-    <h1>Historial de mediciones</h1>
-    <p>Consulta temporal de tendencias e indicadores ambientales registrados.</p>
+    <h1>{{ 'modules.text28' | translate }}</h1>
+    <p>{{ 'modules.text29' | translate }}</p>
     <div class="filters">
-      <button [class.active]="type() === 'ALL'" (click)="type.set('ALL')">Todos</button
-      ><button [class.active]="type() === 'AIR'" (click)="type.set('AIR')">Aire</button
-      ><button [class.active]="type() === 'NOISE'" (click)="type.set('NOISE')">Ruido</button
-      ><button [class.active]="type() === 'WATER'" (click)="type.set('WATER')">Agua</button>
+      <button [class.active]="type() === 'ALL'" (click)="type.set('ALL')">{{ 'modules.text5' | translate }}</button
+      ><button [class.active]="type() === 'AIR'" (click)="type.set('AIR')">{{ 'modules.text30' | translate }}</button
+      ><button [class.active]="type() === 'NOISE'" (click)="type.set('NOISE')">{{ 'modules.text31' | translate }}</button
+      ><button [class.active]="type() === 'WATER'" (click)="type.set('WATER')">{{ 'modules.text32' | translate }}</button>
     </div>
     <div class="layout">
       <section class="card trend">
-        <h2>Evolución temporal</h2>
-        <p>Evolución de las mediciones disponibles.</p>
+        <h2>{{ 'modules.text33' | translate }}</h2>
+        <p>{{ 'modules.text34' | translate }}</p>
         <div class="bars">
           @for (item of history(); track item.id) {
             <div>
@@ -19,24 +19,24 @@
               ><small>{{ item.indicatorName }}</small>
             </div>
           } @empty {
-            <p>No hay datos para el filtro.</p>
+            <p>{{ 'modules.text35' | translate }}</p>
           }
         </div>
-        <p class="legend">Valores registrados durante el período.</p>
+        <p class="legend">{{ 'modules.text36' | translate }}</p>
       </section>
       <aside>
         <article class="metric">
-          <small>Promedio del período</small><strong>{{ average() }}</strong>
-          <p>promedio calculado</p>
+          <small>{{ 'modules.text37' | translate }}</small><strong>{{ average() }}</strong>
+          <p>{{ 'modules.text38' | translate }}</p>
         </article>
         <article class="metric">
-          <small>Registros consultados</small><strong>{{ history().length }}</strong>
-          <p>mediciones históricas</p>
+          <small>{{ 'modules.text39' | translate }}</small><strong>{{ history().length }}</strong>
+          <p>{{ 'modules.text40' | translate }}</p>
         </article>
       </aside>
     </div>
     <section class="card list">
-      <h2>Secuencia histórica</h2>
+      <h2>{{ 'modules.text41' | translate }}</h2>
       @for (item of history(); track item.id) {
         <div>
           <strong>{{ item.measuredAt | date: 'dd/MM HH:mm' }}</strong

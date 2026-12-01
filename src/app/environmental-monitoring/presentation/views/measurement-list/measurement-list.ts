@@ -1,3 +1,4 @@
+import { TranslatePipe } from '@ngx-translate/core';
 import { Component, computed, inject, signal } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
@@ -8,7 +9,7 @@ import { MeasurementStatus } from '../../../domain/model/measurement-status';
 
 @Component({
   selector: 'app-measurement-list',
-  imports: [AppShell, RouterLink, DatePipe],
+  imports: [TranslatePipe, AppShell, RouterLink, DatePipe],
   templateUrl: './measurement-list.html',
   styleUrl: './measurement-list.css',
 })

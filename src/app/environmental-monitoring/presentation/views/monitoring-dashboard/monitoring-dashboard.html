@@ -2,50 +2,50 @@
   <div class="page">
     <div class="heading">
       <div>
-        <p class="eyebrow">MONITOREO AMBIENTAL</p>
-        <h1>Dashboard operativo</h1>
-        <p>Estado reciente de mediciones y alertas ambientales.</p>
+        <p class="eyebrow">{{ 'auth.eyebrow' | translate }}</p>
+        <h1>{{ 'monitoringDashboard.title' | translate }}</h1>
+        <p>{{ 'monitoringDashboard.description' | translate }}</p>
       </div>
-      <a routerLink="/monitoring/measurements/new" class="primary">Registrar medición</a>
+      <a routerLink="/monitoring/measurements/new" class="primary">{{ 'monitoringDashboard.register' | translate }}</a>
     </div>
     <div class="metrics">
       <article>
-        <span class="icon">✓</span><small>En rango</small
+        <span class="icon">✓</span><small>{{ 'monitoringDashboard.inRange' | translate }}</small
         ><strong>{{ store.statusCounts().COMPLIANT }}</strong>
-        <p>mediciones recientes</p>
+        <p>{{ 'monitoringDashboard.recentMeasurements' | translate }}</p>
       </article>
       <article class="warning">
-        <span class="icon">!</span><small>Advertencias</small
+        <span class="icon">!</span><small>{{ 'monitoringDashboard.warnings' | translate }}</small
         ><strong>{{ store.statusCounts().WARNING }}</strong>
-        <p>requieren seguimiento</p>
+        <p>{{ 'monitoringDashboard.followUp' | translate }}</p>
       </article>
       <article class="danger">
-        <span class="icon">!</span><small>Críticas</small
+        <span class="icon">!</span><small>{{ 'monitoringDashboard.critical' | translate }}</small
         ><strong>{{ store.statusCounts().NON_COMPLIANT }}</strong>
-        <p>requieren atención</p>
+        <p>{{ 'monitoringDashboard.attention' | translate }}</p>
       </article>
       <article>
-        <span class="icon">↗</span><small>Alertas activas</small
+        <span class="icon">↗</span><small>{{ 'monitoringDashboard.activeAlerts' | translate }}</small
         ><strong>{{ store.alerts().length }}</strong>
-        <p>condiciones ambientales</p>
+        <p>{{ 'monitoringDashboard.conditions' | translate }}</p>
       </article>
     </div>
     <div class="grid">
       <section class="card">
         <div class="card-title">
           <div>
-            <h2>Últimas mediciones</h2>
-            <p>Registro operativo reciente</p>
+            <h2>{{ 'monitoringDashboard.latest' | translate }}</h2>
+            <p>{{ 'monitoringDashboard.recentRecords' | translate }}</p>
           </div>
-          <a routerLink="/monitoring/measurements">Ver todas</a>
+          <a routerLink="/monitoring/measurements">{{ 'monitoringDashboard.viewAll' | translate }}</a>
         </div>
         <table>
           <thead>
             <tr>
-              <th>PUNTO</th>
-              <th>INDICADOR</th>
-              <th>VALOR</th>
-              <th>ESTADO</th>
+              <th>{{ 'monitoringDashboard.point' | translate }}</th>
+              <th>{{ 'monitoringDashboard.indicator' | translate }}</th>
+              <th>{{ 'monitoringDashboard.value' | translate }}</th>
+              <th>{{ 'monitoringDashboard.status' | translate }}</th>
             </tr>
           </thead>
           <tbody>
@@ -70,10 +70,10 @@
       <section class="card">
         <div class="card-title">
           <div>
-            <h2>Alertas recientes</h2>
-            <p>Seguimiento reciente</p>
+            <h2>{{ 'monitoringDashboard.recentAlerts' | translate }}</h2>
+            <p>{{ 'monitoringDashboard.recentFollowUp' | translate }}</p>
           </div>
-          <a routerLink="/monitoring/alerts">Ver alertas</a>
+          <a routerLink="/monitoring/alerts">{{ 'monitoringDashboard.viewAlerts' | translate }}</a>
         </div>
         <div class="alerts">
           @for (alert of store.alerts(); track alert.id) {
@@ -83,7 +83,7 @@
               <p>{{ alert.message }}</p>
             </div>
           } @empty {
-            <p>No hay alertas activas.</p>
+            <p>{{ 'monitoringDashboard.noAlerts' | translate }}</p>
           }
         </div>
       </section>

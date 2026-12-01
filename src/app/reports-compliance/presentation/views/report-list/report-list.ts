@@ -1,3 +1,4 @@
+import { TranslatePipe } from '@ngx-translate/core';
 import { Component, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ReportsStore } from '../../../application/reports.store';
@@ -7,7 +8,7 @@ import { AppNavigation } from '../../../../app-navigation';
 
 @Component({
   selector: 'app-report-list',
-  imports: [RouterLink, AppShell],
+  imports: [TranslatePipe, RouterLink, AppShell],
   styleUrl: './report-list.css',
   templateUrl: './report-list.html',
 })
