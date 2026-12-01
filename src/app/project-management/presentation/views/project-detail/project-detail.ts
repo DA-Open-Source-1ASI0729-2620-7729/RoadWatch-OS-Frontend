@@ -1,3 +1,4 @@
+import { TranslatePipe } from '@ngx-translate/core';
 import { Component, inject, OnInit, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { AppNavigation } from '../../../../app-navigation';
@@ -7,10 +8,10 @@ import { ProjectDashboardViewModel } from '../../model/project-dashboard.vm';
 
 @Component({
   selector: 'app-project-detail',
-  imports: [AppShell, RouterLink],
+  imports: [TranslatePipe,AppShell, RouterLink],
   template: `<app-shell [navigation]="navigation()" breadcrumb="Proyectos › Detalle"
     ><div class="page">
-      <a routerLink="/projects" class="back">← Volver al portafolio</a>
+      <a routerLink="/projects" class="back">{{ 'extra.label11' | translate }}</a>
       @if (project(); as item) {
         <header>
           <div>
@@ -22,51 +23,51 @@ import { ProjectDashboardViewModel } from '../../model/project-dashboard.vm';
         </header>
         <div class="metrics">
           <article>
-            <small>Salud ambiental</small><strong>{{ item.saludAmbiental }}%</strong>
+            <small>{{ 'modules.text13' | translate }}</small><strong>{{ item.saludAmbiental }}%</strong>
           </article>
           <article>
-            <small>Alertas activas</small><strong>{{ item.alertasActivas }}</strong>
+            <small>{{ 'monitoringDashboard.activeAlerts' | translate }}</small><strong>{{ item.alertasActivas }}</strong>
           </article>
           <article>
-            <small>Incidencias críticas</small><strong>{{ item.incidenciasCriticas }}</strong>
+            <small>{{ 'extra.label37' | translate }}</small><strong>{{ item.incidenciasCriticas }}</strong>
           </article>
         </div>
         <div class="grid">
           <section>
-            <h2>Información del proyecto</h2>
+            <h2>{{ 'extra.label12' | translate }}</h2>
             <dl>
               <div>
-                <dt>Constructora</dt>
+                <dt>{{ 'extra.label13' | translate }}</dt>
                 <dd>{{ item.constructora }}</dd>
               </div>
               <div>
-                <dt>Supervisora</dt>
+                <dt>{{ 'extra.label14' | translate }}</dt>
                 <dd>{{ item.supervisor }}</dd>
               </div>
               <div>
-                <dt>Inicio</dt>
+                <dt>{{ 'extra.label15' | translate }}</dt>
                 <dd>{{ item.fechaInicio }}</dd>
               </div>
               <div>
-                <dt>Fin estimado</dt>
+                <dt>{{ 'extra.label16' | translate }}</dt>
                 <dd>{{ item.fechaFin }}</dd>
               </div>
             </dl>
           </section>
           <section>
-            <h2>Responsable asignado</h2>
+            <h2>{{ 'extra.label17' | translate }}</h2>
             <div class="person">
-              <strong>{{ item.supervisor }}</strong><span>Responsable del proyecto</span>
+              <strong>{{ item.supervisor }}</strong><span>{{ 'extra.label18' | translate }}</span>
             </div>
           </section>
         </div>
         <section class="actions">
-          <a [routerLink]="['/projects', item.id, 'monitoring-points']">Ver puntos de monitoreo</a
-          ><a routerLink="/incidents" [queryParams]="{ projectId: item.id }">Ver incidencias</a
-          ><a routerLink="/reports">Ver reportes</a>
+          <a [routerLink]="['/projects', item.id, 'monitoring-points']">{{ 'extra.label19' | translate }}</a
+          ><a routerLink="/incidents" [queryParams]="{ projectId: item.id }">{{ 'extra.label20' | translate }}</a
+          ><a routerLink="/reports">{{ 'extra.label21' | translate }}</a>
         </section>
       } @else {
-        <p>Cargando proyecto...</p>
+        <p>{{ 'extra.label22' | translate }}</p>
       }
     </div></app-shell
   >`,

@@ -1,3 +1,4 @@
+import { TranslatePipe } from '@ngx-translate/core';
 import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { ActivatedRoute, RouterLink } from '@angular/router';
@@ -12,10 +13,10 @@ import { DocumentEvidenceStore } from '../../../document-evidence/application/do
 @Component({
   selector: 'app-incident-detail',
   standalone: true,
-  imports: [RouterLink, AppShell, DatePipe, FormsModule],
+  imports: [TranslatePipe,RouterLink, AppShell, DatePipe, FormsModule],
   template: `<app-shell [navigation]="navigation()" breadcrumb="Operación › Incidencias › Detalle"
     ><div class="page">
-      <a routerLink="/incidents" class="back">← Volver al tablero</a>
+      <a routerLink="/incidents" class="back">{{ 'extra.label33' | translate }}</a>
       @if (store.selectedIncident(); as incident) {
         <header>
           <div>
@@ -27,15 +28,15 @@ import { DocumentEvidenceStore } from '../../../document-evidence/application/do
         </header>
         <div class="grid">
           <section>
-            <h2>Descripción y seguimiento</h2>
+            <h2>{{ 'extra.label34' | translate }}</h2>
             <p>{{ incident.description }}</p>
             <dl>
               <div>
-                <dt>Registrada</dt>
+                <dt>{{ 'extra.label35' | translate }}</dt>
                 <dd>{{ incident.createdAt | date: 'dd/MM/yyyy HH:mm' }}</dd>
               </div>
               <div>
-                <dt>Última actualización</dt>
+                <dt>{{ 'extra.label36' | translate }}</dt>
                 <dd>{{ incident.updatedAt | date: 'dd/MM/yyyy HH:mm' }}</dd>
               </div>
             </dl>
@@ -43,39 +44,39 @@ import { DocumentEvidenceStore } from '../../../document-evidence/application/do
               <div class="action-form">
                 <label>
                   Acción de mitigación
-                  <input [(ngModel)]="actionDescription" placeholder="Describe la acción a realizar" />
+                  <input [(ngModel)]="actionDescription" [placeholder]="'pendingI18n.describeAction' | translate" />
                 </label>
                 <button [disabled]="savingAction()" (click)="registerAction()">
-                  {{ savingAction() ? 'Registrando...' : 'Registrar acción de mitigación' }}
+                  {{ (savingAction() ? 'pendingI18n.registering' : 'pendingI18n.registerAction') | translate }}
                 </button>
                 @if (actionMessage()) {
-                  <p class="action-message">{{ actionMessage() }}</p>
+                  <p class="action-message">{{ actionMessage() | translate }}</p>
                 }
               </div>
             }
             @if (mitigationActions().length) {
               <div class="action-list">
-                <h2>Acciones de mitigación registradas</h2>
+                <h2>{{ 'extra.label38' | translate }}</h2>
                 @for (action of mitigationActions(); track action.id) {
                   <article>
                     <p>{{ action.description }}</p>
-                    <small>{{ action.createdAt | date: 'dd/MM/yyyy HH:mm' }} · {{ action.completed ? 'Completada' : 'Pendiente' }}</small>
+                    <small>{{ action.createdAt | date: 'dd/MM/yyyy HH:mm' }} · {{ (action.completed ? 'pendingI18n.completed' : 'pendingI18n.pending') | translate }}</small>
                   </article>
                 }
               </div>
             }
             <div class="evidence-section">
-              <h2>Evidencias de la incidencia</h2>
+              <h2>{{ 'extra.label39' | translate }}</h2>
               @if (canWrite()) {
                 <label class="evidence-upload"
-                  ><span class="material-symbols-outlined">attach_file</span>Adjuntar evidencia<input
+                  ><span class="material-symbols-outlined">attach_file</span>{{ 'extra.label40' | translate }}<input
                     type="file"
                     accept="image/*,.pdf,.doc,.docx"
                     (change)="attachEvidence($event)"
                 /></label>
               }
               @if (savingEvidence()) {
-                <p class="empty-evidence">Adjuntando evidencia...</p>
+                <p class="empty-evidence">{{ 'extra.label41' | translate }}</p>
               }
               @if (evidenceMessage()) {
                 <p class="action-message">{{ evidenceMessage() }}</p>
@@ -87,19 +88,19 @@ import { DocumentEvidenceStore } from '../../../document-evidence/application/do
                   }
                 </ul>
               } @else {
-                <p class="empty-evidence">Aún no hay evidencias adjuntas a esta incidencia.</p>
+                <p class="empty-evidence">{{ 'extra.label42' | translate }}</p>
               }
             </div>
           </section>
           <aside>
-            <h2>Seguimiento</h2>
+            <h2>{{ 'extra.label43' | translate }}</h2>
             <strong>{{ incident.severity }}</strong>
-            <p>Las evidencias y acciones de mitigación se administran en sus módulos respectivos.</p>
-            <a routerLink="/documents/evidence">Abrir evidencias</a>
+            <p>{{ 'extra.label44' | translate }}</p>
+            <a routerLink="/documents/evidence">{{ 'extra.label45' | translate }}</a>
           </aside>
         </div>
       } @else {
-        <p>Cargando incidencia...</p>
+        <p>{{ 'extra.label46' | translate }}</p>
       }
     </div></app-shell
   >`,
@@ -312,7 +313,7 @@ export class IncidentDetailComponent implements OnInit {
     const incident = this.store.selectedIncident();
     const responsibleUserId = this.auth.user()?.id;
     if (!incident || !responsibleUserId || !this.actionDescription.trim()) {
-      this.actionMessage.set('Describe la acción de mitigación para registrarla.');
+      this.actionMessage.set('pendingI18n.actionRequired');
       return;
     }
 
@@ -325,11 +326,11 @@ export class IncidentDetailComponent implements OnInit {
           this.mitigationActions.update((actions) => [action, ...actions]);
           this.actionDescription = '';
           this.savingAction.set(false);
-          this.actionMessage.set('Acción de mitigación registrada.');
+          this.actionMessage.set('pendingI18n.actionSaved');
         },
         error: () => {
           this.savingAction.set(false);
-          this.actionMessage.set('No se pudo registrar la acción. Inténtalo nuevamente.');
+          this.actionMessage.set('pendingI18n.actionError');
         },
       });
   }

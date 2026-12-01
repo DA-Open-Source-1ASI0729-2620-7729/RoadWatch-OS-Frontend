@@ -5,14 +5,14 @@
         <mat-icon class="header-icon">dashboard</mat-icon>
         <div>
           <h1 class="page-title">{{ 'modules.text1' | translate }}</h1>
-          <p class="page-subtitle">{{ proyectosFiltrados.length }} proyectos</p>
+          <p class="page-subtitle">{{ 'pendingI18n.projectCount' | translate: { count: proyectosFiltrados.length } }}</p>
         </div>
       </div>
       <div class="header-actions">
         <mat-form-field appearance="outline" class="search-field">
           <mat-label>{{ 'modules.text3' | translate }}</mat-label>
           <mat-icon matPrefix>search</mat-icon>
-          <input matInput [(ngModel)]="searchQuery" placeholder="Nombre, ubicación..." />
+          <input matInput [(ngModel)]="searchQuery" [placeholder]="'pendingI18n.projectSearchShort' | translate" />
         </mat-form-field>
         <div class="view-toggle">
           <button mat-icon-button class="toggle-active" matTooltip="Tarjetas">
@@ -36,7 +36,7 @@
           <div class="card-header-row">
             <span class="proyecto-id">{{ p.id }}</span>
             <span class="estado-chip" [ngClass]="'estado-' + p.estado">{{
-              getEstadoLabel(p.estado)
+              getEstadoLabel(p.estado) | translate
             }}</span>
           </div>
           <mat-card-title>{{ p.nombre }}</mat-card-title>
@@ -95,7 +95,7 @@
 
         <mat-card-actions>
           <button mat-stroked-button color="primary" [routerLink]="['/projects', p.id]">
-            <mat-icon>open_in_new</mat-icon> Ver detalle
+            <mat-icon>open_in_new</mat-icon> {{ 'extra.label62' | translate }}
           </button>
         </mat-card-actions>
       </mat-card>

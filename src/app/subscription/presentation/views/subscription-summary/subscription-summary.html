@@ -1,26 +1,26 @@
 <app-shell [navigation]="navigation()" breadcrumb="Cuenta › Suscripción"
   ><div class="page">
     @if (store.subscription(); as subscription) {
-      <h1>Tu suscripción</h1>
-      <p>Administra tu plan y sus límites operativos.</p>
+      <h1>{{ 'extra.label1' | translate }}</h1>
+      <p>{{ 'extra.label2' | translate }}</p>
       <section>
         <div>
-          <small>PLAN ACTUAL</small>
+          <small>{{ 'extra.label3' | translate }}</small>
           <h2>{{ subscription.plan.name }}</h2>
           <span>{{ subscription.status === 'ACTIVE' ? 'Activa' : subscription.status }}</span>
           <p>Actualizada el {{ subscription.updatedAt }}</p>
-          <a routerLink="/subscription/plans">Ver planes</a>
+          <a routerLink="/subscription/plans">{{ 'extra.label4' | translate }}</a>
         </div>
       </section>
     } @else {
-      <h1>Tu suscripción</h1>
-      <p>La suscripción de la cuenta estará disponible cuando se complete su vinculación.</p>
+      <h1>{{ 'extra.label1' | translate }}</h1>
+      <p>{{ 'extra.label5' | translate }}</p>
       <section>
         <div>
-          <small>SUSCRIPCIÓN</small>
-          <h2>Información no disponible</h2>
-          <p>Mientras tanto, puedes consultar los planes disponibles.</p>
-          <a routerLink="/subscription/plans">Ver planes</a>
+          <small>{{ 'extra.label6' | translate }}</small>
+          <h2>{{ 'extra.label7' | translate }}</h2>
+          <p>{{ 'extra.label8' | translate }}</p>
+          <a routerLink="/subscription/plans">{{ 'extra.label4' | translate }}</a>
         </div>
       </section>
     }

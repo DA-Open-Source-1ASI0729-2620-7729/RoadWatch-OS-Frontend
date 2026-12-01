@@ -1,3 +1,4 @@
+import { TranslatePipe } from '@ngx-translate/core';
 import { Component, computed, inject } from '@angular/core';
 import { SubscriptionStore } from '../../../application/subscription.store';
 import { AuthStore } from '../../../../identity-access/application/auth.store';
@@ -7,7 +8,7 @@ import { Plan } from '../../../domain/model/plan';
 
 @Component({
   selector: 'app-plan-list',
-  imports: [AppShell],
+  imports: [TranslatePipe,AppShell],
   styleUrl: './plan-list.css',
   templateUrl: './plan-list.html',
 })

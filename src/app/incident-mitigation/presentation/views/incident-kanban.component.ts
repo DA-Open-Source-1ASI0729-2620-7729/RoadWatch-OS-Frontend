@@ -60,7 +60,7 @@ import { ProjectDashboardViewModel } from '../../../project-management/presentat
           @for (column of columns; track column.status) {
             <article>
               <div class="column-title">
-                <h2>{{ column.label }}</h2>
+                <h2>{{ column.label | translate }}</h2>
                 <span>{{ items(column.status).length }}</span>
               </div>
               <div

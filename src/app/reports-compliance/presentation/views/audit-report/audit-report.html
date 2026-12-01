@@ -8,7 +8,7 @@
     <div class="page-title">
       <h1>{{ 'modules.text115' | translate }}</h1>
       <p>
-        Consolida lecturas, incidencias y evidencias del periodo en un PDF con estructura normativa.
+        {{ 'pendingI18n.reportDescription' | translate }}
       </p>
     </div>
     <div class="workspace">
@@ -54,7 +54,7 @@
                   type="checkbox"
                   [checked]="section.checked"
                   (change)="toggleSection(section.id)"
-                /><span>{{ section.label }}</span></label
+                /><span>{{ section.label | translate }}</span></label
               >
             }
           </div>
@@ -62,7 +62,7 @@
         <div class="step">
           <span>4</span>
           <div>
-            <h2>Formato</h2>
+            <h2>{{ 'extra.label55' | translate }}</h2>
             <div class="format-toggle">
               <button class="selected">
                 <span class="material-symbols-outlined">picture_as_pdf</span>PDF
@@ -73,9 +73,9 @@
         <button class="generate" [disabled]="loading()" (click)="generate()">
           <span class="material-symbols-outlined">file_download</span>
           @if (loading()) {
-            Generando expediente...
+            {{ 'pendingI18n.generating' | translate }}
           } @else {
-            Generar y descargar PDF
+            {{ 'pendingI18n.generateDownload' | translate }}
           }
         </button>
       </section>

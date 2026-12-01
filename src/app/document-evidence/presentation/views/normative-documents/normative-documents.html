@@ -48,13 +48,11 @@
           <div>
             <h2>{{ currentMilestone() }}</h2>
             <p>
-              El hito no se puede cerrar mientras falten documentos marcados como “Requerido”.
+              {{ 'pendingI18n.milestoneHelp' | translate }}
             </p>
           </div>
           <span class="warning-pill"
-            ><span class="material-symbols-outlined">warning</span>{{ pendingCount() }} pendiente{{
-              pendingCount() === 1 ? '' : 's'
-            }}</span
+            ><span class="material-symbols-outlined">warning</span>{{ 'pendingI18n.pendingCount' | translate: { count: pendingCount() } }}</span
           >
         </div>
         <div class="table-wrap">
@@ -86,7 +84,7 @@
                   <td>{{ document.uploadedBy }}</td>
                   <td>
                     <span class="required" [class.optional]="!document.required">{{
-                      document.required ? 'Requerido' : 'Opcional'
+                      (document.required ? 'pendingI18n.required' : 'pendingI18n.optional') | translate
                     }}</span>
                   </td>
                   <td>
@@ -94,7 +92,7 @@
                       ><span class="material-symbols-outlined">{{
                         document.status === 'Falta' ? 'error' : 'check_circle'
                       }}</span
-                      >{{ document.status }}</span
+                      >{{ (document.status === 'Falta' ? 'pendingI18n.missing' : 'pendingI18n.uploaded') | translate }}</span
                     >
                   </td>
                   <td>
@@ -146,7 +144,7 @@
         </div>
         <div class="card-footer">
           <button class="close-button" (click)="closeMilestone()">
-            <span class="material-symbols-outlined">lock</span>Cerrar hito
+            <span class="material-symbols-outlined">lock</span>{{ 'extra.label56' | translate }}
           </button>
         </div>
       </section>
@@ -174,7 +172,7 @@
             </div>
             <div>
               <dt>{{ 'modules.text4' | translate }}</dt>
-              <dd>{{ document.status }}</dd>
+              <dd>{{ (document.status === 'Falta' ? 'pendingI18n.missing' : 'pendingI18n.uploaded') | translate }}</dd>
             </div>
             <div>
               <dt>{{ 'modules.text94' | translate }}</dt>
@@ -198,7 +196,7 @@
           </section>
           @if (document.status === 'Cargado') {
             <button class="detail-download" (click)="download(document)">
-              <span class="material-symbols-outlined">download</span>Descargar documento
+              <span class="material-symbols-outlined">download</span>{{ 'extra.label57' | translate }}
             </button>
           }
         </aside>

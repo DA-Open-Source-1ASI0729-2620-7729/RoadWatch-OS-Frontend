@@ -1,7 +1,7 @@
 <app-shell [navigation]="navigation()" breadcrumb="Cuenta › Planes">
   <div class="page">
-    <h1>Planes disponibles</h1>
-    <p>Consulta los planes y sus límites operativos.</p>
+    <h1>{{ 'extra.label9' | translate }}</h1>
+    <p>{{ 'extra.label10' | translate }}</p>
     <div class="plans">
       @for (plan of store.plans(); track plan.type) {
         <article [class.current]="store.subscription()?.plan.id === plan.id">

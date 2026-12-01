@@ -1,3 +1,4 @@
+import { TranslatePipe } from '@ngx-translate/core';
 import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { toMonitoringPointViewModel } from '../../model/project-dashboard.vm';
@@ -10,24 +11,24 @@ import { AuthStore } from '../../../../identity-access/application/auth.store';
 
 @Component({
   selector: 'app-puntos-monitoreo',
-  imports: [FormsModule, AppShell],
+  imports: [TranslatePipe,FormsModule, AppShell],
   template: `<app-shell [navigation]="navigation()" breadcrumb="Proyectos › Puntos de monitoreo"
     ><div class="page">
-      <h1>Puntos de monitoreo</h1>
-      <p>Ubicaciones registradas para el proyecto.</p>
+      <h1>{{ 'extra.label23' | translate }}</h1>
+      <p>{{ 'extra.label24' | translate }}</p>
       @if (canWrite()) {
         <section class="create-point">
           <div>
-            <h2>Agregar punto de monitoreo</h2>
-            <p>Define el lugar donde se registrarán las mediciones ambientales.</p>
+            <h2>{{ 'extra.label25' | translate }}</h2>
+            <p>{{ 'extra.label26' | translate }}</p>
           </div>
           <div class="form-grid">
-            <label>Nombre<input [(ngModel)]="name" placeholder="Ej. Estación ambiental norte" /></label>
-            <label>Latitud<input type="number" step="any" [(ngModel)]="latitude" /></label>
-            <label>Longitud<input type="number" step="any" [(ngModel)]="longitude" /></label>
+            <label>{{ 'extra.label27' | translate }}<input [(ngModel)]="name" placeholder="Ej. Estación ambiental norte" /></label>
+            <label>{{ 'extra.label28' | translate }}<input type="number" step="any" [(ngModel)]="latitude" /></label>
+            <label>{{ 'extra.label29' | translate }}<input type="number" step="any" [(ngModel)]="longitude" /></label>
             <label
-              >Umbral normativo<select [(ngModel)]="normativeThresholdId">
-                <option value="">Sin umbral asignado</option>
+              >{{ 'extra.label30' | translate }}<select [(ngModel)]="normativeThresholdId">
+                <option value="">{{ 'extra.label31' | translate }}</option>
                 @for (threshold of environmentalStore.thresholds(); track threshold.id) {
                   <option [value]="threshold.id">
                     {{ threshold.indicatorName }} · máximo {{ threshold.maximumLimit }} {{ threshold.unit }}
@@ -52,7 +53,7 @@ import { AuthStore } from '../../../../identity-access/application/auth.store';
             ><small>{{ point.descripcion || 'Sin descripción' }}</small>
           </article>
         } @empty {
-          <p>No hay puntos registrados para este proyecto.</p>
+          <p>{{ 'extra.label32' | translate }}</p>
         }
       </section>
     </div></app-shell

@@ -24,13 +24,13 @@
     }
     <div class="card">
       @if (store.loading()) {
-        <p class="empty">Cargando reportes...</p>
+        <p class="empty">{{ 'extra.label50' | translate }}</p>
       } @else {
         <table>
           <thead>
             <tr>
-              <th>REPORTE</th>
-              <th>PERÍODO</th>
+              <th>{{ 'extra.label51' | translate }}</th>
+              <th>{{ 'extra.label52' | translate }}</th>
               <th>{{ 'modules.text113' | translate }}</th>
               <th>{{ 'modules.text26' | translate }}</th>
               <th></th>
@@ -61,11 +61,11 @@
     @if (selectedReport(); as report) {
       <div class="backdrop" (click)="close()">
         <aside class="drawer" (click)="$event.stopPropagation()">
-          <button class="close" (click)="close()">×</button><small>REPORTE DE AUDITORÍA</small>
+          <button class="close" (click)="close()">×</button><small>{{ 'extra.label53' | translate }}</small>
           <h2>{{ report.projectName }}</h2>
           <p>{{ report.periodStart }} — {{ report.periodEnd }}</p>
           <div class="state">{{ statusLabel(report.status) }}</div>
-          <h3>Contenido incluido</h3>
+          <h3>{{ 'extra.label54' | translate }}</h3>
           <ul>
             @for (section of report.sections; track section) {
               <li>{{ section }}</li>
